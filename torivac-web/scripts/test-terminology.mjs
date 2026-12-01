@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // [TEST-TERMINOLOGY] Pruebas de las correcciones de terminología (site/lib/terminology.mjs y data/catalog/terminology.curated.json): una regla solo toca su idioma, su destino y sus
 // frases; avisa de lo que ya no aparece; y con el catálogo real todas las reglas surten efecto, el castellano, el francés, el alemán y las URL quedan como estaban, y en inglés ya no
-// hay «inverter» ni «variable speed drive» donde el castellano dice «variador de tensión».
+// hay «inverter» ni «variable speed drive» donde el castellano dice «variador de tensión». Además, las URL renombradas (applyPathFixes): una redirección por cada una, original → final,
+// enlaces internos al día, idiomas ajenos intactos y ninguna ruta repetida.
 //   node scripts/test-terminology.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyTerminology } from '../site/lib/terminology.mjs';
+import { applyTerminology, applyPathFixes } from '../site/lib/terminology.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CAT = path.join(ROOT, 'data', 'catalog');
@@ -66,6 +67,59 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error('  �
   ok(!/Toroidal shocks/.test(JSON.stringify(pages.en['/en/'])), 'portada: «Toroidal shocks» ya es «Toroidal chokes»');
   // lo que SÍ es inversor o variador de velocidad se queda
   ok(/inverter/i.test(byId(products, 973).name.en) && /Frequency inverters/.test(byId(products, 968).name.en), 'los inversores fotovoltaicos y de frecuencia siguen llamándose inverter');
+}
+
+// ── URL renombradas, con datos sintéticos
+{
+  const products = [{ id: 1, slug: { en: 'a-inverter', fr: 'a-onduleur' }, path: { es: '/product/a/', en: '/en/product/a-inverter/', fr: '/fr/product/a-onduleur/' } }];
+  const categories = [{ id: 7, slug: { en: 'drives' }, path: { en: '/en/cat/drives/' } }, { id: 8, slug: { en: 'old-slug' }, path: { en: '/en/cat/drives/old-slug/' } }, { id: 9, slug: { en: 'x' }, path: { en: '/en/cat/x/' } }];
+  const pages = { en: { '/en/': { blocks: [{ h: '<a href="https://grupotorivac.com/en/cat/drives/old-slug/">y</a> <a href="https://grupotorivac.com/en/cat/drives/">x</a>' }] } }, fr: { '/fr/': { h: '/en/cat/drives/' } } };
+  const rules = [
+    { scope: 'product', ids: [1], lang: 'en', pairs: [['a-inverter', 'a-voltage-variator']] },
+    { scope: 'category', ids: [7, 8], lang: 'en', pairs: [['drives', 'voltage-variators']] },
+    { scope: 'category', ids: [8], lang: 'en', pairs: [['old-slug', 'new-slug']] },
+    { scope: 'category', ids: [99], lang: 'en', pairs: [['x', 'y']] },
+    { scope: 'category', ids: [9], lang: 'en', pairs: [['no-existe', 'y']] },
+  ];
+  const r = applyPathFixes({ rules, products, categories, pages });
+  ok(products[0].path.en === '/en/product/a-voltage-variator/' && products[0].slug.en === 'a-voltage-variator', 'URL: producto con ruta y slug nuevos');
+  ok(products[0].path.es === '/product/a/' && products[0].path.fr === '/fr/product/a-onduleur/' && products[0].slug.fr === 'a-onduleur', 'URL: castellano y francés intactos');
+  ok(categories[1].path.en === '/en/cat/voltage-variators/new-slug/', 'URL: reglas encadenadas sobre la misma categoría (padre e hija)');
+  ok(JSON.stringify(r.redirects.find((x) => x[1].endsWith('/new-slug/'))) === '["/en/cat/drives/old-slug/","/en/cat/voltage-variators/new-slug/"]', 'URL: una sola redirección original → final (no «a medio camino»)');
+  ok(r.redirects.length === 3 && new Set(r.redirects.map((x) => x[0])).size === 3, 'URL: tres redirecciones, sin repetidas');
+  const h = pages.en['/en/'].blocks[0].h;
+  ok(h.includes('/en/cat/voltage-variators/new-slug/"') && h.includes('/en/cat/voltage-variators/"') && !h.includes('drives'), 'URL: enlaces internos al día (primero los más largos)');
+  ok(pages.fr['/fr/'].h === '/en/cat/voltage-variators/', 'URL: los enlaces se reescriben en todos los idiomas de las páginas');
+  ok(r.missing.some((m) => m.rule === 'category:99/en') && r.missing.some((m) => m.from === 'no-existe') && categories[2].path.en === '/en/cat/x/', 'URL: destino que no existe y tramo que no aparece se avisan y no tocan nada');
+}
+
+// ── URL renombradas, con el catálogo real
+{
+  const products = load('products.json'), categories = load('categories.json'), pages = load('pages.json');
+  const before = clone({ products, categories, pages });
+  const paths = load('terminology.curated.json').paths;
+  ok(Array.isArray(paths) && paths.length > 0 && paths.every((x) => x.lang === 'en'), 'URL: hay reglas y todas son del inglés');
+  const r = applyPathFixes({ rules: paths, products, categories, pages });
+  ok(r.missing.length === 0, 'URL: todas las reglas surten efecto' + (r.missing.length ? ': ' + JSON.stringify(r.missing) : ''));
+  ok(r.redirects.length === 7, `URL: 7 redirecciones (1 producto y 6 categorías), salen ${r.redirects.length}`);
+  /** Elemento de una lista de productos o categorías por su id. */
+  const byId = (a, id) => a.find((x) => x.id === id);
+  for (const [old, nuevo] of r.redirects) {
+    const orig = [...before.products, ...before.categories].some((x) => x.path?.en === old);
+    ok(orig, `URL: la redirección parte de una URL original del catálogo (${old})`);
+    ok(!/inverter|three-phase-drives|trifasicos/.test(nuevo) && /\/en\//.test(nuevo), `URL: la nueva ya no dice inverter/drives/trifásicos (${nuevo})`);
+  }
+  ok(byId(products, 326).path.en === '/en/product/manual-three-phase-voltage-variator/' && byId(products, 326).slug.en === 'manual-three-phase-voltage-variator', 'URL: producto 326 con ruta y slug nuevos');
+  ok(byId(categories, 38).path.en === '/en/categoria-producto/voltage-variators-adjustable-autotransformers/single-phase-voltage-variators/single-phase-manual/', 'URL: categoría 38 (monofásico manual) sin «trifásicos»');
+  ok(byId(categories, 43).path.en.endsWith('/single-phase-voltage-variators/single-phase-motorized/') && byId(categories, 42).path.en.endsWith('/three-phase-voltage-variators/three-phase-motorized/'), 'URL: las subcategorías heredan el tramo nuevo del padre');
+  // castellano, francés y alemán no se tocan (siguen con su URL y sus slugs)
+  const same = ['es', 'fr', 'de'].every((l) => [...products.map((x) => [x.path?.[l], x.slug?.[l]]), ...categories.map((x) => [x.path?.[l], x.slug?.[l]])].join('|') === [...before.products.map((x) => [x.path?.[l], x.slug?.[l]]), ...before.categories.map((x) => [x.path?.[l], x.slug?.[l]])].join('|'));
+  ok(same, 'URL: castellano, francés y alemán intactos');
+  // ninguna ruta repetida dentro de cada idioma, y los enlaces de las páginas ya no apuntan a una ruta vieja
+  for (const l of ['en']) { const all = [...products, ...categories].map((x) => x.path?.[l]).filter(Boolean); ok(new Set(all).size === all.length, `URL: ninguna ruta repetida en ${l}`); }
+  const html = JSON.stringify(pages);
+  ok(!r.redirects.some(([old]) => html.includes(old)), 'URL: ninguna página enlaza ya a una URL antigua');
+  ok(r.links >= 2 && html.includes('/single-phase-voltage-variators/') && html.includes('/three-phase-voltage-variators/'), `URL: los enlaces de la portada pasan a la ruta nueva (${r.links} actualizados)`);
 }
 
 console.log(`\n${fail ? '✗' : '✓'} terminología: ${pass} comprobaciones correctas${fail ? `, ${fail} FALLAN` : ''}`);

@@ -49,6 +49,10 @@ TEXT_EXT = {".html", ".js", ".css", ".json", ".php", ".txt", ".xml", ".htaccess"
 API_ALLOWED = re.compile(r"^api/(index\.php|page\.php|\.htaccess|cron\.php|config\.sample\.php|lib/[A-Za-z0-9_]+\.php|tools/[a-z0-9\-]+\.php|generated/(catalog|admin-data|build|newcontent)\.json|generated/blog-shell\.(es|en|fr|de)\.json)$")
 
 
+# Tamaño máximo de un PDF para ir en el paquete (el mismo límite que site/build.mjs: pdfLocal).
+PDF_MAX_BYTES = 14 * 1048576
+
+
 def run(cmd, **kw):
     """ejecuta y devuelve (código, salida combinada)"""
     p = subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -292,6 +296,21 @@ def verify(www: Path, base: str, staging: bool, embed_prices: bool, theme: str =
         for r in ("sitemap.xml", "llms.txt", "llms-full.txt"):
             if r not in rel:
                 errs.append(f"falta {r} (producción)")
+    # PDF técnicos: los que build.mjs empaqueta (≤ 14 MB, según data/raw/manifest.json) tienen que ir DENTRO del paquete, en assets/pdf. `data/raw/pdf` no está en git (se recupera con
+    # scripts/restore_pdfs.py): si falta, los enlaces quedan apuntando a /wp-content/uploads de la web antigua y, retirado WordPress, las fichas técnicas dan 404. En producción es un error.
+    try:
+        manifest = json.loads((ROOT / "data" / "raw" / "manifest.json").read_text(encoding="utf-8"))["pdfs"]
+    except (OSError, ValueError, KeyError):
+        manifest = []
+    dentro = {Path(r).name for r in rel if r.startswith("assets/pdf/")}
+    faltan = sorted({Path(x["file"]).name for x in manifest if x.get("bytes", 0) <= PDF_MAX_BYTES} - dentro)
+    if faltan:
+        msg = (f"faltan {len(faltan)} PDF técnicos en assets/pdf (ejemplo: {faltan[0]}): no está data/raw/pdf. Recupéralo con `python3 -I scripts/restore_pdfs.py --from=<carpeta con los PDF>` "
+               "(ver docs/DESPLIEGUE-CPANEL.md §«PDF técnicos»)")
+        (warns if staging else errs).append(msg)
+    grandes = sorted({Path(x["file"]).name for x in manifest if x.get("bytes", 0) > PDF_MAX_BYTES})
+    if grandes and not staging:
+        warns.append(f"{len(grandes)} PDF de más de 14 MB no se empaquetan y siguen en su URL de /wp-content/uploads ({', '.join(grandes)}): esa carpeta tiene que existir en el hosting")
     for r, p in rel.items():
         if r in FORBIDDEN_NAMES or r.startswith(FORBIDDEN_DIRS) or p.suffix.lower() in FORBIDDEN_EXT:
             errs.append(f"no debe ir en el paquete: {r}")

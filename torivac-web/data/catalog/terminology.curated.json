@@ -375,5 +375,67 @@
    ],
    "why": "Listado de productos: textos de las categorías 37, 40 y 19. variador de tensión = voltage variator (variable autotransformer), no inverter ni variable speed drive"
   }
+ ],
+ "paths": [
+  {
+   "scope": "product",
+   "ids": [
+    326
+   ],
+   "lang": "en",
+   "pairs": [
+    [
+     "manual-three-phase-inverter",
+     "manual-three-phase-voltage-variator"
+    ]
+   ],
+   "why": "«Manual Three-Phase Inverter» era «Variador trifásico manual»: un variador de tensión no es un inversor."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    37,
+    38,
+    43
+   ],
+   "lang": "en",
+   "pairs": [
+    [
+     "single-phase-inverters",
+     "single-phase-voltage-variators"
+    ]
+   ],
+   "why": "Categoría «Variadores monofásicos» (y sus dos subcategorías): la URL decía «inverters»."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    40,
+    41,
+    42
+   ],
+   "lang": "en",
+   "pairs": [
+    [
+     "three-phase-drives",
+     "three-phase-voltage-variators"
+    ]
+   ],
+   "why": "Categoría «Variadores trifásicos» (y sus dos subcategorías): la URL decía «drives» (accionamientos)."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    38
+   ],
+   "lang": "en",
+   "pairs": [
+    [
+     "trifasicos-manual",
+     "single-phase-manual"
+    ]
+   ],
+   "why": "La subcategoría monofásica manual tenía el tramo «trifasicos-manual» (trifásicos) dentro de «monofásico»; hermana de «single-phase-motorized»."
+  }
  ]
 }

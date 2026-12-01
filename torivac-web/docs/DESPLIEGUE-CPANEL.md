@@ -154,6 +154,11 @@ Genera un `.zip` nuevo (paso 3) y **extrae encima** del anterior. El paquete **n
 5. HSTS (un año) solo se activa en producción: asegúrate de que HTTPS funciona en todo antes de cambiar el DNS.
 6. **Blog**: las entradas que escribiste en el subdominio de pruebas están en *su* carpeta de datos y no pasan a producción; escribe allí las definitivas (guía [`BLOG.md`](BLOG.md)). En producción el blog también aparece en `sitemap.xml` y en `llms.txt`/`llms-full.txt` (en pruebas no hay, porque no se indexa).
 
+7. **PDF técnicos** (fichas, catálogos). El paquete lleva dentro los PDF de hasta 14 MB (`assets/pdf/`) y redirige con 301 las URL antiguas de `/wp-content/uploads/`. Esos PDF salen de `data/raw/pdf`, que **no está en git**:
+   si falta (entorno nuevo, otro ordenador), recupérala con `python3 -I scripts/restore_pdfs.py --from=<carpeta con los PDF, p. ej. https://pruebas…/assets/pdf/>` (comprueba el sha256 de cada uno contra `data/raw/manifest.json`).
+   El empaquetado de producción **se niega** a generar el `.zip` si faltan. Hay un PDF de más de 14 MB (`catalogue-torivac-DE.pdf`, 33 MB) que no se empaqueta y sigue en su URL original: si se retira WordPress,
+   mantén en el hosting la carpeta `wp-content/uploads` (solo esa, no plugins ni temas; el `.htaccess` ya cierra el resto) o ese enlace dará 404.
+
 **Con GitHub**: copia `ci/deploy.yml` a `.github/workflows/deploy-cpanel.yml`; el flujo empaqueta, verifica y sube por SSH/rsync (con *simulacro* previo) o deja el `.zip` como artefacto para subirlo a mano. Secretos y variables: cabecera del fichero.
 
 ## 13. Copias de seguridad

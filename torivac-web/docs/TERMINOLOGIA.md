@@ -28,9 +28,26 @@ Además se corrigieron los textos de las fichas 328, 874, 882, 886, 888 y 965, l
 resistencias de frenado, *drive* en «drive shaft» ni los verbos («drives growth»).
 
 ## Lo que NO cambia
-- **Las URL y los slugs** siguen siendo los de la web original (`/en/product/manual-three-phase-inverter/`, `/en/product-category/…/single-phase-inverters/`,
-  `…/three-phase-drives/`), para no romper enlaces ni posicionamiento. Si se quiere que también la URL diga «voltage variator», hay que cambiar el slug y añadir una
-  redirección 301 desde la antigua (decisión pendiente).
+- **Las URL en castellano, francés y alemán** siguen siendo las de la web original. En francés y alemán también dicen «onduleur» / «Wechselrichter» (ver abajo): se cambian junto con sus textos, cuando una persona los valide.
+
+## URL en inglés renombradas (1 dic 2026)
+Siete URL en inglés decían «inverter» o «drives». Se renombraron (`terminology.curated.json › paths`, `applyPathFixes` en `site/lib/terminology.mjs`); la antigua **redirige con 301** a la nueva
+(`.htaccess` + página de redirección con `canonical`), y los enlaces internos de la portada ya apuntan a la nueva. Menú, sitemap, hreflang y `llms.txt` salen con la ruta nueva.
+
+| Antes (`/en/…`) | Ahora |
+|---|---|
+| `product/manual-three-phase-inverter/` | `product/manual-three-phase-voltage-variator/` |
+| `categoria-producto/voltage-variators-adjustable-autotransformers/single-phase-inverters/` | `…/single-phase-voltage-variators/` |
+| `…/single-phase-inverters/trifasicos-manual/` | `…/single-phase-voltage-variators/single-phase-manual/` |
+| `…/single-phase-inverters/single-phase-motorized/` | `…/single-phase-voltage-variators/single-phase-motorized/` |
+| `…/three-phase-drives/` | `…/three-phase-voltage-variators/` |
+| `…/three-phase-drives/manual/` | `…/three-phase-voltage-variators/manual/` |
+| `…/three-phase-drives/three-phase-motorized/` | `…/three-phase-voltage-variators/three-phase-motorized/` |
+
+La subcategoría monofásica manual tenía además el tramo `trifasicos-manual` (trifásicos) dentro de «monofásico»; ahora es `single-phase-manual`, hermana de `single-phase-motorized`.
+Tras publicarlo: enviar de nuevo `sitemap.xml` en Search Console. Las 301 conservan el posicionamiento; puede haber unos días de movimiento en esas siete páginas.
+Para revertir una: borrar su regla de `paths` (el build deja de renombrarla y de redirigir).
+
 - **El castellano**, que es la fuente. Ojo: algunos textos de la ficha 328 en castellano mezclan «variador» de tensión con variador de velocidad («controlan la velocidad
   de los motores de inducción», «Alimenta, regula y controla un motor de CA», «los variadores suelen tener una eficiencia entre el 95 % y…»). Se tradujeron fielmente; el
   contenido en sí conviene que lo revise Torivac.

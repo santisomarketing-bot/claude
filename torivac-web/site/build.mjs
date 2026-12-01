@@ -16,7 +16,7 @@ import { cookieTitle } from './lib/cookies.mjs';
 import { THEMES, themeBootJs } from './lib/themes.mjs';
 import { plainTextScript, blogMarkdownScript } from './lib/shared-client.mjs';
 import { applyApproved } from './lib/proposals-apply.mjs';
-import { applyTerminology } from './lib/terminology.mjs';
+import { applyTerminology, applyPathFixes } from './lib/terminology.mjs';
 import { loadNewContent, applyNewContent } from './lib/newcontent.mjs';
 import { blogShell, splitIndex, llmsHeads } from './lib/blog-shell.mjs';
 import crypto from 'node:crypto';
@@ -114,7 +114,7 @@ for (const o of jl('content-overrides.json', { overrides: [] }).overrides) {
   }
   console.log(`[OVERRIDE] ${p.name.es}: tabla oculta en ${hidden} idioma(s) · ${o.why.slice(0, 70)}…`);
 }
-// [TERMINOLOGY] correcciones de terminología por idioma (data/catalog/terminology.curated.json): «variador de tensión» no es «inverter» ni «variable speed drive». Se aplican en memoria; las URL y los slugs no cambian.
+// [TERMINOLOGY] correcciones de terminología por idioma (data/catalog/terminology.curated.json): «variador de tensión» no es «inverter» ni «variable speed drive». Se aplican en memoria. Las URL solo cambian con las reglas `paths` de ese mismo archivo (bloque [URL-FIXES], más abajo), y siempre con 301.
 {
   const rep = applyTerminology({ rules: jl('terminology.curated.json', { rules: [] }).rules, products, categories: [...byId.values()], pages });
   console.log(`[TERMINOLOGÍA] ${rep.applied.length} regla(s), ${rep.applied.reduce((n, a) => n + a.hits, 0)} sustitución(es)`);
@@ -130,6 +130,15 @@ for (const o of jl('content-overrides.json', { overrides: [] }).overrides) {
     for (const n of rep.notFound) console.warn(`[PROPUESTA] ${n.id} NO se aplicó: ${n.why}`);
     if (rep.manual.length) console.log(`[PROPUESTA] ${rep.manual.length} aprobada(s) esperan trabajo a mano (${rep.manual.map((m) => m.id).join(', ')})`);
   }
+}
+// [URL-FIXES] URL renombradas (data/catalog/terminology.curated.json › paths): se cambia la ruta en el idioma indicado, la antigua queda como redirección 301 y los enlaces internos pasan a la nueva.
+//   Va DESPUÉS de las propuestas aprobadas (que localizan categorías por su ruta original) y ANTES de construir el árbol, de modo que menú, sitemap, hreflang y llms.txt ya usan la ruta nueva.
+const pathRedirects = [];
+{
+  const rep = applyPathFixes({ rules: jl('terminology.curated.json', { paths: [] }).paths || [], products, categories: [...byId.values()], pages });
+  pathRedirects.push(...rep.redirects);
+  console.log(`[URL] ${rep.redirects.length} URL(s) renombrada(s) con 301 · ${rep.links} enlace(s) interno(s) actualizado(s)`);
+  for (const m of rep.missing) console.warn(`[URL] sin efecto: ${m.rule} · «${m.from}»`);
 }
 const nodes = new Map();
 for (const c of byId.values()) {
@@ -153,6 +162,7 @@ const flatVisible = []; (function w(a, trail = []) { for (const c of a) { c.trai
 const catById = new Map(flatVisible.map((c) => [c.id, c]));
 const aliases = new Map();       // ruta antigua → ruta canónica (se emiten como páginas de redirección)
 for (const a of aliasPaths) { const to = catById.get(a.to); if (!to) continue; for (const l of LANGS) if (a.from[l] && a.from[l] !== to.pathFor[l]) aliases.set(a.from[l], to.pathFor[l]); }
+for (const [from, to] of pathRedirects) aliases.set(from, to);   // URL renombradas ([URL-FIXES]): la antigua redirige a la nueva
 
 // ───────────────────────────────────────────────────────────── [PRODUCTS] rutas por idioma, categoría principal
 for (const p of products) {

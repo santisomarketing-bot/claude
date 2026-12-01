@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2462/2462 funciones descritas (100 %) · 246/246 archivos con cabecera.
+**Cobertura**: 2467/2467 funciones descritas (100 %) · 247/247 archivos con cabecera.
 
 
 ## `site/`
@@ -11,7 +11,7 @@
 
 [BUILD] Generador del sitio estático Torivac (demo).  Uso:  node site/build.mjs [--base=https://dominio] [--out=carpeta] Lee data/catalog/*.json (fuente única de verdad) y escribe dist/ (HTML por idioma + assets + datos para JS). Secciones: [LOAD] [CATS] [PRODUCTS] [SITE] [EMIT] [DATA] [ASSETS]
 
-Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EMIT]` · `[DATA]` · `[ASSETS]` · `[THEME]` · `[NEWCONTENT]` · `[LIVE]` · `[GOOGLE]` · `[SEO-OVERRIDES]` · `[OVERRIDES]` · `[TERMINOLOGY]` · `[PROPOSALS-APPLIED]` · `[DRAWINGS]` · `[ORIGINAL]` · `[SEO]` · `[BLOG]` · `[WORKER]` · `[ADMIN]` · `[PRICE-SHEET]` · `[PLAIN-TEXT]` · `[CSS]` · `[SEO-FILES]` · `[HOSTING]` · `[VERSIONES]`
+Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EMIT]` · `[DATA]` · `[ASSETS]` · `[THEME]` · `[NEWCONTENT]` · `[LIVE]` · `[GOOGLE]` · `[SEO-OVERRIDES]` · `[OVERRIDES]` · `[TERMINOLOGY]` · `[URL-FIXES]` · `[PROPOSALS-APPLIED]` · `[DRAWINGS]` · `[ORIGINAL]` · `[SEO]` · `[BLOG]` · `[WORKER]` · `[ADMIN]` · `[PRICE-SHEET]` · `[PLAIN-TEXT]` · `[CSS]` · `[SEO-FILES]` · `[HOSTING]` · `[VERSIONES]`
 
 - `arg0` (l. 27) — Valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
 - `arg` (l. 30) — Igual que arg0: valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
@@ -19,30 +19,30 @@ Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EM
 - `normName` (l. 82) — Normaliza un nombre de categoría para detectar duplicados: minúsculas, sin tildes ni signos y con las palabras en singular.
 - `depthOf` (l. 86) — Profundidad de una categoría en el árbol (0 = raíz), subiendo por `parent`.
 - `canon` (l. 89) — Id de la categoría que se conserva tras fusionar duplicados (el mismo `id` si no se fusionó).
-- `subtreeIds` (l. 142) — Ids de una categoría y de todas sus descendientes.
-- `prodIdsOf` (l. 144) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
-- `visible` (l. 148) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
-- `prune` (l. 150) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
-- `pth` (l. 171) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
-- `pickCats` (l. 232) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
-- `groupEquiv` (l. 252) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
-- `emit` (l. 263) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
-- `mkctx` (l. 265) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
-- `fitTitle` (l. 270) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
-- `crumbHome` (l. 272) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
-- `crumbProducts` (l. 274) — Miga de pan «Productos» del idioma `lang`: { name, path }.
-- `pickAlt` (l. 276) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
-- `absImg` (l. 278) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
-- `alts` (l. 285) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
-- `a` (l. 471) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
-- `copyDir` (l. 489) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
-- `css` (l. 499) — Texto del archivo site/assets/css/<n>.css.
-- `xml` (l. 519) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
-- `url` (l. 521) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
-- `sec` (l. 533) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
-- `t` (l. 560) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
-- `hashOf` (l. 578) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
-- `walk` (l. 588) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
+- `subtreeIds` (l. 151) — Ids de una categoría y de todas sus descendientes.
+- `prodIdsOf` (l. 153) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
+- `visible` (l. 157) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
+- `prune` (l. 159) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
+- `pth` (l. 181) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
+- `pickCats` (l. 242) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
+- `groupEquiv` (l. 262) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
+- `emit` (l. 273) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
+- `mkctx` (l. 275) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
+- `fitTitle` (l. 280) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
+- `crumbHome` (l. 282) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
+- `crumbProducts` (l. 284) — Miga de pan «Productos» del idioma `lang`: { name, path }.
+- `pickAlt` (l. 286) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
+- `absImg` (l. 288) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
+- `alts` (l. 295) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
+- `a` (l. 481) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
+- `copyDir` (l. 499) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
+- `css` (l. 509) — Texto del archivo site/assets/css/<n>.css.
+- `xml` (l. 529) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
+- `url` (l. 531) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
+- `sec` (l. 543) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
+- `t` (l. 570) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
+- `hashOf` (l. 588) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
+- `walk` (l. 598) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
 
 ### `templates.mjs`
 
@@ -273,9 +273,10 @@ Secciones: `[SHARED-CLIENT]`
 
 Secciones: `[TERMINOLOGY]`
 
-- `replaceDeep` (l. 13) — Sustituye `de` por `a` en todas las cadenas de `v` (cadena, lista u objeto); devuelve [nuevoValor, número de sustituciones].
-- `slot` (l. 21) — Lee el campo `field` de `target` en el idioma `lang` → { get(), set(valor) } (null si no existe).
-- `applyTerminology` (l. 28) — Aplica las reglas sobre los datos en memoria y cuenta las sustituciones de cada una.
+- `replaceDeep` (l. 14) — Sustituye `de` por `a` en todas las cadenas de `v` (cadena, lista u objeto); devuelve [nuevoValor, número de sustituciones].
+- `slot` (l. 22) — Lee el campo `field` de `target` en el idioma `lang` → { get(), set(valor) } (null si no existe).
+- `applyTerminology` (l. 29) — Aplica las reglas sobre los datos en memoria y cuenta las sustituciones de cada una.
+- `applyPathFixes` (l. 56) — Cambia en memoria la URL de productos y categorías en un idioma; devuelve las redirecciones 301 (antigua → nueva) y cuántos enlaces internos se actualizaron.
 
 ### `themes.mjs`
 
@@ -1222,21 +1223,21 @@ Sesión 1 · Mapa de traducciones y lotes de trabajo (determinista).    python3 
 
 [PACKAGE-CPANEL] Paquete .zip para subir a un hosting con cPanel o Plesk (Apache + PHP; web estática + API PHP), verificado antes de entregarlo. (El nombre del script es histórico: el paquete es el mismo para cualquier hosting con Apache y PHP 7.4+.)
 
-- `run` (l. 52) — ejecuta y devuelve (código, salida combinada)
-- `git_version` (l. 58) — → (versión, fecha del commit, limpio): hash corto del commit actual, su fecha y si el árbol de trabajo no tiene cambios sin commitear; ('sin-git', '', True) si no hay git.
-- `write_build_info` (l. 68) — escribe api/generated/build.json: qué versión es este paquete (sin hora de compilación, para que el mismo commit dé el mismo .zip)
-- `build_site` (l. 75) — compila la web de producción (la salida se cuenta línea a línea en la consola de build); `switch` None = el valor por defecto del compilador (sí en pruebas, no en producción)
-- `copy_api` (l. 83) — copia SOLO los archivos permitidos del API PHP (lista blanca API_ALLOWED): sin pruebas, sin almacén de datos, sin copias de seguridad y sin la configuración real (config.php lleva claves y la crea quien despliega)
-- `shown` (l. 94) — ruta legible: relativa al proyecto si está dentro, absoluta si no
-- `files` (l. 102) — Todos los ficheros de la carpeta, ordenados (incluye los ocultos como .htaccess).
-- `check_versions` (l. 107) — Actualizar sin caché vieja: todo CSS y JS local de cada página lleva «?v=<10 hex>» igual a la huella (SHA-256) del archivo, y no queda ningún marcador sin resolver.
-- `check_csp` (l. 150) — Política de seguridad de contenido: script-src sin 'unsafe-inline' y cada script en línea ejecutable de cada página con su huella SHA-256 en la cabecera (los bloques de datos application/json y ld+json no se ejecutan).
-- `check_google` (l. 182) — Google (Analytics/Ads/Search Console): el paquete lleva el aviso y consent.js en modo «runtime» (los IDs los da el servidor, desde el panel); la CSP abre los dominios de Google SOLO en producción; los IDs ficticios del paquete de pruebas no llegan a producción; el entorno de pruebas no se verifica en Search Console.
-- `check_wp_probes` (l. 225) — El .htaccess corta con 410 los sondeos de WordPress (wp-login.php, xmlrpc.php, wp-admin…) sin tocar las fotos y PDF antiguos de wp-content/uploads ni las páginas de la web: se prueba la expresión con rutas de ejemplo.
-- `check_blog` (l. 246) — Blog del panel: las cuatro plantillas del servidor (api/generated/blog-shell.<idioma>.json) se leen, son de ESTA compilación (misma base y mismo modo pruebas/producción), traen todas las marcas que rellena PHP,
-- `verify` (l. 284) — → (errores, avisos). Un error impide entregar el paquete.
-- `make_zip` (l. 398) — comprime la carpeta (con ficheros ocultos como .htaccess) y devuelve el SHA-256
-- `main` (l. 410) — Compila, copia el API, verifica y comprime; si la verificación falla no genera el .zip.
+- `run` (l. 56) — ejecuta y devuelve (código, salida combinada)
+- `git_version` (l. 62) — → (versión, fecha del commit, limpio): hash corto del commit actual, su fecha y si el árbol de trabajo no tiene cambios sin commitear; ('sin-git', '', True) si no hay git.
+- `write_build_info` (l. 72) — escribe api/generated/build.json: qué versión es este paquete (sin hora de compilación, para que el mismo commit dé el mismo .zip)
+- `build_site` (l. 79) — compila la web de producción (la salida se cuenta línea a línea en la consola de build); `switch` None = el valor por defecto del compilador (sí en pruebas, no en producción)
+- `copy_api` (l. 87) — copia SOLO los archivos permitidos del API PHP (lista blanca API_ALLOWED): sin pruebas, sin almacén de datos, sin copias de seguridad y sin la configuración real (config.php lleva claves y la crea quien despliega)
+- `shown` (l. 98) — ruta legible: relativa al proyecto si está dentro, absoluta si no
+- `files` (l. 106) — Todos los ficheros de la carpeta, ordenados (incluye los ocultos como .htaccess).
+- `check_versions` (l. 111) — Actualizar sin caché vieja: todo CSS y JS local de cada página lleva «?v=<10 hex>» igual a la huella (SHA-256) del archivo, y no queda ningún marcador sin resolver.
+- `check_csp` (l. 154) — Política de seguridad de contenido: script-src sin 'unsafe-inline' y cada script en línea ejecutable de cada página con su huella SHA-256 en la cabecera (los bloques de datos application/json y ld+json no se ejecutan).
+- `check_google` (l. 186) — Google (Analytics/Ads/Search Console): el paquete lleva el aviso y consent.js en modo «runtime» (los IDs los da el servidor, desde el panel); la CSP abre los dominios de Google SOLO en producción; los IDs ficticios del paquete de pruebas no llegan a producción; el entorno de pruebas no se verifica en Search Console.
+- `check_wp_probes` (l. 229) — El .htaccess corta con 410 los sondeos de WordPress (wp-login.php, xmlrpc.php, wp-admin…) sin tocar las fotos y PDF antiguos de wp-content/uploads ni las páginas de la web: se prueba la expresión con rutas de ejemplo.
+- `check_blog` (l. 250) — Blog del panel: las cuatro plantillas del servidor (api/generated/blog-shell.<idioma>.json) se leen, son de ESTA compilación (misma base y mismo modo pruebas/producción), traen todas las marcas que rellena PHP,
+- `verify` (l. 288) — → (errores, avisos). Un error impide entregar el paquete.
+- `make_zip` (l. 417) — comprime la carpeta (con ficheros ocultos como .htaccess) y devuelve el SHA-256
+- `main` (l. 429) — Compila, copia el API, verifica y comprime; si la verificación falla no genera el .zip.
 
 ### `pdf_jobs.py`
 
@@ -1273,6 +1274,14 @@ Sesión 1 · Preparación determinista para el análisis.    python3 -I scripts/
 - `mine` (l. 25) — Texto del main de una página generada, sin script, style, aside, nav ni form (barra lateral, migas y formularios fuera).
 - `orig` (l. 32) — Texto original de una página (data/analysis/pages), sin el bloque de contacto de las fichas ni «Explora productos similares».
 - `orig_clean` (l. 47) — Texto original sin las líneas de plantilla (las que se repiten en más de 8 páginas del idioma: menú, cookies, widgets).
+
+### `restore_pdfs.py`
+
+[RESTORE-PDFS] Recupera `data/raw/pdf` (los PDF técnicos de la web original), que NO está en git.  Sin esa carpeta el build no puede empaquetar las fichas técnicas: los enlaces quedan apuntando a /wp-content/uploads de la web antigua y, retirado WordPress, dan 404.
+
+- `sha256` (l. 28) — Huella sha256 de un archivo.
+- `download` (l. 37) — Descarga `url` en `out` con curl (usa el proxy y los certificados del entorno); True si responde 200 y el archivo no está vacío.
+- `main` (l. 43) — Recorre el manifiesto, descarga lo que falta, verifica el sha256 y cuenta el resultado.
 
 ### `secret_scan.py`
 
@@ -1589,9 +1598,9 @@ Secciones: `[QA-CUSTOMERS]`
 Secciones: `[QA-DRAWINGS]`
 
 - `ok` (l. 21) — Anota una comprobación: ✓ o ✗ con su descripción.
-- `pathOf` (l. 36) — Ruta de la ficha de un producto en un idioma (la misma regla que site/build.mjs: la de la web original o /<idioma>/product/<slug>/).
-- `unesc` (l. 39) — Deshace las entidades HTML básicas (&quot; &amp; &lt; &gt; &#39;) del atributo alt para compararlo con el texto plano.
-- `pick` (l. 75) — Rutas de la ficha del producto `id` en cada idioma, para abrirla en el navegador.
+- `pathOf` (l. 38) — Ruta de la ficha de un producto en un idioma (la misma regla que site/build.mjs: la de la web original o /<idioma>/product/<slug>/).
+- `unesc` (l. 41) — Deshace las entidades HTML básicas (&quot; &amp; &lt; &gt; &#39;) del atributo alt para compararlo con el texto plano.
+- `pick` (l. 77) — Rutas de la ficha del producto `id` en cada idioma, para abrirla en el navegador.
 
 ### `qa-google.mjs`
 
@@ -1885,14 +1894,15 @@ Secciones: `[TEST-PROPOSALS]`
 
 ### `test-terminology.mjs`
 
-[TEST-TERMINOLOGY] Pruebas de las correcciones de terminología (site/lib/terminology.mjs y data/catalog/terminology.curated.json): una regla solo toca su idioma, su destino y sus frases; avisa de lo que ya no aparece; y con el catálogo real todas las reglas surten efecto, el castellano, el francés, el alemán y las URL quedan como estaban, y en inglés ya no hay «inverter» ni «variable speed drive» donde el castellano dice «variador de tensión».
+[TEST-TERMINOLOGY] Pruebas de las correcciones de terminología (site/lib/terminology.mjs y data/catalog/terminology.curated.json): una regla solo toca su idioma, su destino y sus frases; avisa de lo que ya no aparece; y con el catálogo real todas las reglas surten efecto, el castellano, el francés, el alemán y las URL quedan como estaban, y en inglés ya no hay «inverter» ni «variable speed drive» donde el castellano dice «variador de tensión». Además, las URL renombradas (applyPathFixes): una redirección por cada una, original → final,
 
 Secciones: `[TEST-TERMINOLOGY]`
 
-- `load` (l. 14) — Lee un JSON de data/catalog.
-- `clone` (l. 16) — Copia profunda de datos JSON.
-- `ok` (l. 19) — Anota una comprobación: correcta, o fallo con su mensaje.
-- `byId` (l. 55) — Elemento de una lista de productos o categorías por su id.
+- `load` (l. 15) — Lee un JSON de data/catalog.
+- `clone` (l. 17) — Copia profunda de datos JSON.
+- `ok` (l. 20) — Anota una comprobación: correcta, o fallo con su mensaje.
+- `byId` (l. 56) — Elemento de una lista de productos o categorías por su id.
+- `byId` (l. 106) — Elemento de una lista de productos o categorías por su id.
 
 ### `qa-all.sh`
 
