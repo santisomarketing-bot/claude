@@ -119,7 +119,12 @@ export function layout(ctx, { title, description, body, template, alts = {}, scr
   if (!dyn) description = metaDescription(description, body, site.homeMeta?.[lang]);
   const alt = (l) => (l === lang ? ctx.path : (alts[l] || site.home[l]));         // selector de idioma: sin traducción cae a la portada de ese idioma
   // registro de páginas indexables → sitemap (con hreflang e imágenes) y llms.txt; ver site/build.mjs [SEO-FILES]
-  if (!noindex && !dyn && site.registry) site.registry.push({ path: ctx.path, lang, template, title, description: description || '', alts: Object.fromEntries(LANGS.filter((l) => alts[l]).map((l) => [l, alts[l]])), images });
+  if (!noindex && !dyn && site.registry) {
+    // Una ruta se anota UNA vez: si una página se vuelve a generar (p. ej. la política de cookies propia sustituye a la de WordPress), manda la última, que es la que queda en disco; así el sitemap y llms.txt no repiten URL.
+    const entry = { path: ctx.path, lang, template, title, description: description || '', alts: Object.fromEntries(LANGS.filter((l) => alts[l]).map((l) => [l, alts[l]])), images };
+    const prev = site.registry.findIndex((r) => r.path === ctx.path);
+    if (prev >= 0) site.registry[prev] = entry; else site.registry.push(entry);
+  }
   // [NAV] menú principal: mismos 7 ítems y etiquetas que la web original (por idioma). `section` marca el activo.
   const nav = site.navItems[lang].map((n) => ({ label: n.label, pdf: n.key === 'catalog', shop: n.key === 'shop', current: n.key !== 'catalog' && (n.path === ctx.path || (n.key === ctx.section && ['products', 'blog'].includes(n.key))), href: n.key === 'catalog' ? (n.pdfFile ? ctx.asset('assets/pdf/' + n.pdfFile) : n.pdfUrl) : ctx.href(n.path) }));
   const langLinks = LANGS.map((l) => `<a href="${attr(ctx.href(alt(l)))}" hreflang="${l}" lang="${l}" ${l === lang ? 'aria-current="true"' : ''} title="${NAMES[l]}" data-set-lang="${l}"${l !== lang && !alts[l] ? ' class="no-tr"' : ''}>${l.toUpperCase()}</a>`).join('');
