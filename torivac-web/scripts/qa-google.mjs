@@ -57,7 +57,9 @@ console.log('1) compilación (web estática sola, sin servidor)');
 {
   console.log('   sin IDs (como se entrega)');
   const b = build(null);
-  ok(b.code === 0 && /GOOGLE: sin IDs/.test(b.out), 'compila y lo dice: «sin IDs (no se carga nada de Google)»');
+  // «Como se entrega» (site/google.config.json): sin IDs de medición, solo el archivo de verificación de Search Console de la propiedad ya verificada (se publica con cada paquete).
+  ok(b.code === 0 && /GOOGLE: (?:sin IDs|solo verificación de Search Console \(sin medición ni aviso de cookies\))/.test(b.out), 'compila y lo dice: «sin IDs (no se carga nada de Google)»');
+  { const cfgSc = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/google.config.json'), 'utf8')).searchConsole || {}; if (cfgSc.htmlFile) ok(rd(b, cfgSc.htmlFile) === `google-site-verification: ${cfgSc.htmlFile}`, `el archivo de verificación de Search Console (${cfgSc.htmlFile}) sale con el contenido exacto que Google exige`); }
   const home = rd(b, 'index.html');
   ok(!/tv-google|consent\.js|tv-cookies|google-site-verification|data-cookie-settings/.test(home), 'la portada no lleva aviso, ni script, ni etiqueta, ni botón de cookies');
   ok(!GH.test(csp(b)) && !fs.existsSync(path.join(b.dir, 'assets/js/consent.js')) === false, 'la CSP no abre nada de Google (consent.js viaja en el paquete pero ninguna página lo carga)');
