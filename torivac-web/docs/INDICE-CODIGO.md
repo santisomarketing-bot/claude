@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2467/2467 funciones descritas (100 %) · 247/247 archivos con cabecera.
+**Cobertura**: 2484/2484 funciones descritas (100 %) · 250/250 archivos con cabecera.
 
 
 ## `site/`
@@ -1239,6 +1239,18 @@ Sesión 1 · Mapa de traducciones y lotes de trabajo (determinista).    python3 
 - `make_zip` (l. 417) — comprime la carpeta (con ficheros ocultos como .htaccess) y devuelve el SHA-256
 - `main` (l. 429) — Compila, copia el API, verifica y comprime; si la verificación falla no genera el .zip.
 
+### `package_updater.py`
+
+[PACKAGE-UPDATER] «Actualizador»: un .zip con SOLO los ficheros que cambian entre dos paquetes de producción (el que ya está subido y el nuevo).  Para qué sirve. Extraer el paquete completo encima de la web publicada es seguro (no lleva `api/config.php`, ni la carpeta de datos, ni `.well-known/`), pero sustituye cientos de ficheros y,
+
+- `sha` (l. 31) — Huella SHA-256 de unos bytes.
+- `contenido` (l. 36) — { nombre: (ZipInfo, bytes) } de todos los ficheros (no carpetas) de un .zip; los nombres con `..` o absolutos se rechazan.
+- `prohibido` (l. 53) — ¿Es un fichero que nunca debe viajar en un paquete ni en un actualizador?
+- `elegir` (l. 61) — (nombres a incluir, nombres sin tocar, aviso o '') comparando byte a byte: lo nuevo y lo distinto; el `.htaccess` y `robots.txt` solo si cambiaron (y no con --sin-htaccess).
+- `escribir` (l. 75) — Escribe el .zip del actualizador: orden alfabético, compresión máxima, y fecha y permisos de cada fichero copiados del paquete nuevo.
+- `simular` (l. 87) — Extrae el paquete antiguo, el actualizador encima, y devuelve (ficheros distintos del paquete nuevo, ficheros que sobran).
+- `main` (l. 101) — Lee los argumentos, elige los ficheros, escribe el .zip, lo verifica (y simula la actualización con --from) y cuenta el resultado.
+
 ### `pdf_jobs.py`
 
 Sesión 1 · Reparto de PDFs en trabajos para agentes. Requiere prepare.py pdf.    python3 -I scripts/pdf_jobs.py   -> data/analysis/pdf-jobs.json
@@ -1331,6 +1343,14 @@ Sesión 16 · Auditoría SEO/GEO/accesibilidad estática de un build con --base 
 ### `slice.py`
 
 Trocea una captura alta en bandas visualizables: python3 -I scripts/slice.py in.png outdir [alto=1300] [ancho=1000]
+
+### `test-package-updater.py`
+
+[TEST-PACKAGE-UPDATER] Pruebas de scripts/package_updater.py con paquetes de juguete (sin red ni dependencias): qué entra y qué no en el actualizador, la simulación byte a byte, la negativa a llevar lo que vive solo en el servidor, --sin-htaccess y --only.  python3 -I scripts/test-package-updater.py
+
+- `t` (l. 17) — Anota una comprobación: correcta, o fallo con su mensaje.
+- `zip_de` (l. 27) — Crea un .zip de juguete con {nombre: texto}.
+- `nombres` (l. 35) — Nombres de los ficheros de un .zip, ordenados.
 
 ### `ux_proposals.py`
 
@@ -1903,6 +1923,20 @@ Secciones: `[TEST-TERMINOLOGY]`
 - `ok` (l. 20) — Anota una comprobación: correcta, o fallo con su mensaje.
 - `byId` (l. 56) — Elemento de una lista de productos o categorías por su id.
 - `byId` (l. 106) — Elemento de una lista de productos o categorías por su id.
+
+### `verify-production.mjs`
+
+[VERIFY-PRODUCTION] Comprobación de una web YA PUBLICADA, con la web real (no con la compilación local). Se pasa después de cada despliegue y sirve para cualquier dominio de este proyecto. node scripts/verify-production.mjs --base=https://grupotorivac.com [--zip=entrega/paquete.zip] [--sample=60] [--no-browser] --zip      el paquete que se subió: se comprueba que la versión de app.js publicada es la de ese paquete (por la huella ?v=, no por los bytes: el hosting puede minificar el JavaScript).
+
+Secciones: `[VERIFY-PRODUCTION]` · `[HTTP]` · `[CABECERAS]` · `[SITEMAP]` · `[IDIOMA]` · `[GOOGLE]`
+
+- `arg` (l. 22) — Valor del argumento `--k=valor` de la línea de comandos (`d` si no se dio).
+- `ok` (l. 28) — Anota una comprobación: ✓, o ✗ con su mensaje (y suma un fallo).
+- `nota` (l. 30) — Anota algo que merece atención pero no es un fallo.
+- `curl` (l. 33) — Una petición con curl → { code, redirect, type, body, headers }; `follow` sigue redirecciones; `head` pide solo cabeceras; `ua` fija el user-agent.
+- `header` (l. 41) — Valor de una cabecera (en minúsculas) de la respuesta; '' si no está.
+- `pedir` (l. 68) — Pide `urls` de 12 en 12 con curl y devuelve [[url, código]].
+- `visita` (l. 91) — Abre `url` con el idioma de navegador `locale` (y el user-agent de Googlebot si `bot`) y devuelve { path, lang, banner, reqs, errs, page, ctx } tras dejar actuar al JavaScript.
 
 ### `qa-all.sh`
 

@@ -24,6 +24,7 @@ paso "Conversor de texto del blog"              node scripts/test-blog-markdown.
 paso "Conversor del blog: JavaScript = PHP"       node scripts/test-blog-markdown-php.mjs
 paso "Propuestas aprobadas con texto propio"    node scripts/test-proposals.mjs
 paso "Terminología (variadores de tensión)"        node scripts/test-terminology.mjs
+paso "Actualizador (paquete con solo lo que cambia)" python3 -I scripts/test-package-updater.py
 paso "Contenido nuevo: solo lo aprobado"          node scripts/test-newcontent.mjs
 paso "Textos de interfaz al día (para validar)" node scripts/audit_i18n.mjs --check
 paso "Dibujos técnicos de las fichas (PDF → web)"  node scripts/qa-drawings.mjs
