@@ -6,7 +6,6 @@
 //   · Los IDs son públicos (salen en el código de cualquier web); aquí no hay claves. Si uno está mal escrito la compilación se detiene con el motivo (un ID roto dejaría la medición muerta sin avisar).
 //   · Producción (--base sin --staging): modo «live». Pruebas (--staging): modo «test» = se enseña el aviso y se registran los eventos en la consola, pero NO se descarga nada de Google.
 //   · Sin --base (demo con doble clic) no hay medición de ningún tipo.
-//   · LinkedIn Ads (Insight Tag): el ID de socio y el ID de cada conversión siguen el mismo camino que los de Google (servidor/panel en `runtime`; aquí solo el arranque). Cuenta como categoría «Publicidad».
 // Lo usa site/build.mjs; el comportamiento en el navegador está en site/assets/js/consent.js; las reglas de la CSP, en site/lib/hosting.mjs. Guía: docs/GOOGLE.md
 import fs from 'node:fs';
 
@@ -17,7 +16,6 @@ export const RX = {
   label: /^[A-Za-z0-9_-]{8,40}$/,
   meta: /^[A-Za-z0-9_-]{20,100}$/,
   file: /^google[0-9a-f]{16}\.html$/,
-  li: /^\d{4,12}$/,          // LinkedIn: ID de socio (Insight Tag) e ID de cada regla de conversión
 };
 
 /** IDs ficticios del paquete de pruebas con `--google-demo`: enseñan el aviso de cookies y registran eventos en la consola, pero en modo «test» no salen a Google. Producción los rechaza. */
@@ -27,12 +25,12 @@ export const DEMO = { ga4: 'G-DEMO000000', ads: 'AW-0000000000', conversions: { 
 const s = (v) => (typeof v === 'string' ? v.trim() : '');
 
 /**
- * Lee y comprueba la configuración. Devuelve { cfg, errors }: cfg ya normalizado ({ ga4, ads, conv:{quote,contact}, li:{partner, conv:{quote,contact}}, meta, htmlFile }) y la lista de errores (vacía si todo está bien).
+ * Lee y comprueba la configuración. Devuelve { cfg, errors }: cfg ya normalizado ({ ga4, ads, conv:{quote,contact}, meta, htmlFile }) y la lista de errores (vacía si todo está bien).
  * Una conversión puede escribirse completa («AW-123456789/AbC…») o solo con la etiqueta («AbC…», que usa el ID de Ads); si solo hay conversiones completas, el ID de Ads se toma de ellas.
  */
 export function normalize(raw = {}) {
   const errors = [];
-  const cfg = { ga4: s(raw.ga4), ads: s(raw.ads), conv: { quote: '', contact: '' }, li: { partner: s(raw.linkedin?.partner), conv: { quote: '', contact: '' } }, meta: s(raw.searchConsole?.meta), htmlFile: s(raw.searchConsole?.htmlFile) };
+  const cfg = { ga4: s(raw.ga4), ads: s(raw.ads), conv: { quote: '', contact: '' }, meta: s(raw.searchConsole?.meta), htmlFile: s(raw.searchConsole?.htmlFile) };
   if (cfg.ga4 && !RX.ga4.test(cfg.ga4)) errors.push(`ga4 «${cfg.ga4}» no parece un ID de medición de GA4 (G-XXXXXXXXXX)`);
   if (cfg.ads && !RX.ads.test(cfg.ads)) errors.push(`ads «${cfg.ads}» no parece un ID de Google Ads (AW-123456789)`);
   for (const k of ['quote', 'contact']) {
@@ -47,14 +45,6 @@ export function normalize(raw = {}) {
       if (!cfg.ads) errors.push(`conversions.${k} es solo la etiqueta «${v}»: falta el ID de Ads (ads)`);
       else cfg.conv[k] = `${cfg.ads}/${v}`;
     } else errors.push(`conversions.${k} «${v}» no es una etiqueta de conversión (AW-123456789/AbCdEfGhIjK o solo AbCdEfGhIjK)`);
-  }
-  if (cfg.li.partner && !RX.li.test(cfg.li.partner)) errors.push(`linkedin.partner «${cfg.li.partner}» no parece un ID de socio de LinkedIn (solo cifras, p. ej. 1234567)`);
-  for (const k of ['quote', 'contact']) {
-    const v = s(raw.linkedin?.conversions?.[k]);
-    if (!v) continue;
-    if (!RX.li.test(v)) errors.push(`linkedin.conversions.${k} «${v}» no parece el ID de una conversión de LinkedIn (solo cifras, p. ej. 12345678)`);
-    else if (!cfg.li.partner) errors.push(`linkedin.conversions.${k} necesita linkedin.partner (el ID de socio)`);
-    else cfg.li.conv[k] = v;
   }
   if (cfg.meta && !RX.meta.test(cfg.meta)) errors.push('searchConsole.meta debe ser solo el token del atributo content de la etiqueta (sin <meta …>)');
   if (cfg.htmlFile && !RX.file.test(cfg.htmlFile)) errors.push(`searchConsole.htmlFile «${cfg.htmlFile}» no es el nombre de un archivo de verificación (googleXXXXXXXXXXXXXXXX.html)`);
@@ -78,21 +68,21 @@ export function loadGoogle({ file, base = '', staging = false, demo = false, run
   if (errors.length) return { ...inactive(), errors };
   if (!base) return inactive();                                                                  // demo con doble clic: sin servidor no hay medición
   const rt = !!runtime;                                                                           // con servidor: los IDs se leen de él en el navegador; la compilación solo deja lista la maquinaria
-  const active = rt || !!(cfg.ga4 || cfg.ads || cfg.li.partner);
+  const active = rt || !!(cfg.ga4 || cfg.ads);
   return {
-    active, runtime: rt, test: staging, ga4: cfg.ga4, ads: cfg.ads, conv: cfg.conv, li: cfg.li, demo,
-    csp: rt ? { ga4: true, ads: true, li: true } : { ga4: !!cfg.ga4, ads: !!cfg.ads, li: !!cfg.li.partner },                    // qué dominios de Google abre la política de seguridad (en runtime, los dos conjuntos: lo que se active desde el panel no puede quedar bloqueado)
+    active, runtime: rt, test: staging, ga4: cfg.ga4, ads: cfg.ads, conv: cfg.conv, demo,
+    csp: rt ? { ga4: true, ads: true } : { ga4: !!cfg.ga4, ads: !!cfg.ads },                    // qué dominios de Google abre la política de seguridad (en runtime, los dos conjuntos: lo que se active desde el panel no puede quedar bloqueado)
     verify: staging ? { meta: '', file: '' } : { meta: cfg.meta, file: cfg.htmlFile },           // el entorno de pruebas es noindex: no se verifica en Search Console
     errors: [],
   };
 }
 
 /** Configuración sin nada activo. */
-function inactive() { return { active: false, runtime: false, csp: { ga4: false, ads: false, li: false }, test: false, ga4: '', ads: '', conv: { quote: '', contact: '' }, li: { partner: '', conv: { quote: '', contact: '' } }, demo: false, verify: { meta: '', file: '' }, errors: [] }; }
+function inactive() { return { active: false, runtime: false, csp: { ga4: false, ads: false }, test: false, ga4: '', ads: '', conv: { quote: '', contact: '' }, demo: false, verify: { meta: '', file: '' }, errors: [] }; }
 
 /** Datos que lee consent.js (bloque <script type="application/json" id="tv-google">). Solo IDs públicos (los de arranque), el modo y si debe preguntar al servidor (`runtime`). */
 export function bootData(g) {
-  return { v: 2, mode: g.test ? 'test' : 'live', runtime: !!g.runtime, ga4: g.ga4, ads: g.ads, conv: g.conv, li: g.li, ttl: 365 };
+  return { v: 2, mode: g.test ? 'test' : 'live', runtime: !!g.runtime, ga4: g.ga4, ads: g.ads, conv: g.conv, ttl: 365 };
 }
 
 /** Etiqueta meta de verificación de Search Console ('' si no hay token). Va en todas las páginas; no mide nada. */
@@ -109,12 +99,10 @@ export const verifyFileBody = (name) => `google-site-verification: ${name}`;
  */
 export function cspHosts(g) {
   const out = { script: [], connect: [], img: [], frame: [] };
-  if (!g.active || g.test || !(g.csp.ga4 || g.csp.ads || g.csp.li)) return out;
-  if (g.csp.ga4 || g.csp.ads) {
-    out.script.push('https://www.googletagmanager.com');
-    out.connect.push('https://*.googletagmanager.com');
-    out.img.push('https://*.googletagmanager.com');
-  }
+  if (!g.active || g.test || !(g.csp.ga4 || g.csp.ads)) return out;
+  out.script.push('https://www.googletagmanager.com');
+  out.connect.push('https://*.googletagmanager.com');
+  out.img.push('https://*.googletagmanager.com');
   if (g.csp.ga4) {
     // `*.analytics.google.com` cubre los subdominios pero NO `analytics.google.com` a secas, que es donde GA4 envía los eventos (/g/collect) cuando hay señales de Google o personalización de anuncios: sin el dominio pelado la CSP los bloquea (visto en producción el 2 dic 2026).
     out.connect.push('https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://analytics.google.com');
@@ -125,12 +113,6 @@ export function cspHosts(g) {
     out.connect.push('https://*.doubleclick.net', 'https://www.google.com', 'https://pagead2.googlesyndication.com', ...TLDS.map((x) => `https://www.google.${x}`));
     out.img.push('https://*.doubleclick.net', 'https://www.google.com', 'https://www.googleadservices.com', ...TLDS.map((x) => `https://www.google.${x}`));
     out.frame.push('https://*.doubleclick.net');
-  }
-  if (g.csp.li) {
-    // LinkedIn Insight Tag, medido con un navegador real: el script sale de snap.licdn.com; las visitas y conversiones, imágenes de px.ads.linkedin.com (y la sincronización www.linkedin.com/px/li_sync) y una petición a px.ads.linkedin.com/wa/.
-    out.script.push('https://snap.licdn.com');
-    out.connect.push('https://px.ads.linkedin.com');
-    out.img.push('https://px.ads.linkedin.com', 'https://www.linkedin.com');
   }
   return out;
 }
