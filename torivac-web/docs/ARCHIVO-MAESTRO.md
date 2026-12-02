@@ -2,7 +2,7 @@
 
 **Cómo construir una web como la de Torivac: segura, accesible, traducida, adaptable y con paneles internos de gestión.**
 
-Basado en `torivac-web` (commit `2295644`, 10 de noviembre de 2026). Escrito para una persona y para Claude Code.
+Basado en `torivac-web`. **Primera versión:** 10 de noviembre de 2026 (commit `2295644`). **Revisada y ampliada el 2 de diciembre de 2026** (commit `0bb9505`), después de publicar `grupotorivac.com` en un cPanel real sustituyendo un WordPress: cifras comprobadas contra el código, y secciones nuevas sobre puesta en producción, actualizador, verificación en producción, terminología y Google en la práctica. Escrito para una persona y para Claude Code.
 
 ## 0. Cómo usar este archivo
 
@@ -11,6 +11,7 @@ Este documento es el manual de oficio que salió de construir la web de Torivac.
 1. **Leerlo antes de planificar** un proyecto nuevo: las secciones 1 a 5 dicen qué se construye, con qué reglas y en qué orden.
 2. **Copiar la sección 20 («Prompt maestro»)** como `CLAUDE.md` del repositorio nuevo, para que cada sesión de Claude Code arranque con las reglas.
 3. **Usar las secciones 14 (checklist de «terminado») y 18 (cuestionario de arranque)** en cada proyecto: la primera para no entregar a medias, la segunda para no repetir los errores de Torivac.
+4. **Seguir la sección 13.6 (puesta en producción sobre un WordPress existente) y la 14.4 (verificación en producción)** el día del lanzamiento: salieron de un lanzamiento real y de sus fallos.
 
 Convenciones de lectura:
 
@@ -28,14 +29,16 @@ Cifras de la web de Torivac, para dar escala:
 
 | Concepto | Valor |
 |---|---|
-| Páginas generadas | unas 770 (758 recorridas por la prueba de UX) |
+| Páginas generadas | 783 HTML en el demo; **546 URL indexables** en el sitemap de producción (las demás son redirecciones, 404 y paneles) |
 | Idiomas | 4: castellano en la raíz, `/en/`, `/fr/`, `/de/` |
 | Aspectos visuales | 3 (`ficha`, `clasico`, `original`) con un solo selector |
-| Precios | 336 referencias, con tramos por cantidad y 4 categorías de cliente |
-| Backends | 2 con un mismo contrato: PHP (6.647 comprobaciones en la última pasada) y Worker (247 pruebas) |
-| Paneles | 3 roles, 12 vistas para el equipo técnico |
-| Pruebas de punta a punta | `scripts/qa-all.sh`: 43 pasos (34 con `--rapido`) |
-| Código documentado | 230 de 230 archivos con cabecera; 2.294 de 2.294 funciones descritas |
+| Catálogo | 80 productos en 91 categorías; 44 dibujos técnicos de 27 productos; 56 enlaces a PDF técnicos (53 archivos) |
+| Precios | 336 referencias en el demo, con tramos por cantidad y 4 categorías de cliente |
+| Backends | 2 con un mismo contrato: PHP (6.789 comprobaciones en la última pasada) y Worker (252 pruebas) |
+| Paneles | 4 roles (`manager`, `client` = Propietario, `customer` = Cliente, `reviewer` = Comercial · Revisor) con 13, 7, 3 y 3 vistas |
+| Pruebas de punta a punta | `scripts/qa-all.sh`: 48 pasos (39 con `--rapido`) |
+| Medición | Analytics 4 y Google Ads con Consent Mode v2 desde el panel, verificación de Search Console en la compilación |
+| Código documentado | 250 de 250 archivos con cabecera; 2.484 de 2.484 funciones descritas |
 
 ## 2. Reglas inquebrantables
 
@@ -57,20 +60,22 @@ Estas doce reglas son lo que más trabajo ahorró. Se copian tal cual al `CLAUDE
 ## 3. Arquitectura de referencia
 
 ```
-data/catalog/*.json     contenido de origen en los 4 idiomas, ajustes SEO, menús, propuestas
+data/catalog/*.json     contenido de origen en los 4 idiomas, ajustes SEO, menús, propuestas, dibujos y correcciones curadas (terminology.curated.json)
 site/build.mjs          generador: datos → dist/ (HTML, sitemap, llms.txt, robots, .htaccess)
-site/lib/               i18n, render, seo, hosting, themes, cookies, google
+site/lib/               i18n, render, seo, hosting, themes, cookies, google, terminology (correcciones de texto y de URL), newcontent, proposals-apply, blog-shell
 site/templates.mjs      plantillas (layout, SEO, héroe, fichas, genérica)
 site/assets/{css,js}    tokens, capas por aspecto, app.js, presupuesto, paneles admin-*.js
 shared/                 código común JavaScript ↔ PHP con casos compartidos (fixtures)
 backend-php/api/        API PHP 7.4+ sin base de datos (lib/*.php, tools/*.php, tests/)
 workers/api/            Worker de Cloudflare con el mismo contrato (almacén KV)
-scripts/                cosecha y limpieza de datos, pruebas qa-*.mjs, empaquetado
+scripts/                cosecha y limpieza de datos, pruebas qa-*.mjs, empaquetado y actualizador (package_cpanel.py, package_updater.py), verify-production.mjs, restore_pdfs.py
 docs/                   contratos, guías de despliegue, índice de código
 ci/                     plantillas de CI y de despliegue (a copiar a .github/workflows/)
 ```
 
-**Flujo de datos.** Origen (web antigua, PDF, hojas) → `harvest.mjs` → `prepare.py` → `build_catalog.py` → `data/catalog/*.json` → `site/build.mjs` → `dist/` → `package_cpanel.py` → `.zip` verificado.
+**Flujo de datos.** Origen (web antigua, PDF, hojas) → `harvest.mjs` → `prepare.py` → `build_catalog.py` → `data/catalog/*.json` → `site/build.mjs` (aplica en memoria las correcciones curadas) → `dist/` → `package_cpanel.py` → `.zip` verificado → `package_updater.py` (el actualizador, si ya hay una versión publicada) → `verify-production.mjs` (después de subir).
+
+**Lo que NO está en git y hay que poder recuperar.** `data/raw/pdf` (los PDF técnicos de la web original, 56 enlaces) y `entrega/` (los `.zip`). Al cambiar de equipo o de contenedor desaparecen: `scripts/restore_pdfs.py` rehace los PDF comprobando el `sha256` de `data/raw/manifest.json`, y el empaquetado de producción **se niega** a generar un `.zip` si faltan (sección 13.3).
 
 **Backend.** Un `Router` único. El almacén es JSON en una carpeta **fuera de la web** (PHP) o KV (Worker). El mismo contrato se implementa dos veces porque el hosting final no estaba decidido; si se decide antes, conviene **un solo backend** (lección 6 de la sección 17).
 
@@ -115,20 +120,32 @@ Cada fase lleva un **criterio de hecho** y el script que lo comprueba. El orden 
 **Modelo.** Español en la raíz y `/en/`, `/fr/`, `/de/`. Hay **dos fuentes distintas** y no se mezclan:
 
 - **Contenido** (fichas, categorías, páginas, entradas, menús, pie): se copia **literal** de la web original en los cuatro idiomas a `data/catalog/*.json`, con claves por idioma. Nadie lo traduce: lo trae `harvest.mjs → prepare.py → build_catalog.py`.
-- **Interfaz nueva** (botones, filtros, formularios, avisos): **un solo archivo**, `site/lib/i18n.mjs`, con `T = { clave: {es, en, fr, de} }` (156 claves) y la función `t(clave, lang)` (cae al castellano). Ningún texto de interfaz vive fuera de ese archivo.
+- **Interfaz nueva** (botones, filtros, formularios, avisos): **un solo archivo**, `site/lib/i18n.mjs`, con `T = { clave: {es, en, fr, de} }` (164 claves) y la función `t(clave, lang)` (cae al castellano). Ningún texto de interfaz vive fuera de ese archivo.
 
 | Requisito | Cómo se implementa | Cómo se verifica |
 |---|---|---|
-| Sin huecos de idioma | 156 claves × 4 idiomas en `i18n.mjs` | `node scripts/audit_i18n.mjs --check` (paso de `qa-all.sh`) |
+| Sin huecos de idioma | 164 claves × 4 idiomas en `i18n.mjs` | `node scripts/audit_i18n.mjs --check` (paso de `qa-all.sh`) |
 | Fidelidad de textos | Los títulos y descripciones de respaldo usan **las palabras de la web original** de cada idioma, no textos propios | Revisión contra el original; `seo-overrides.json` |
 | Textos nuevos a validar | `docs/TEXTOS-DE-INTERFAZ.md`, **generado**: por idioma, las claves cuyo texto no aparece literalmente en el corpus original; con glosario y tres pasos de validación | `audit_i18n.mjs --check` falla si el documento está desfasado |
 | Rutas traducidas | Los *slugs* de páginas, productos y categorías son los de la web original; las páginas nuevas llevan slug propio por idioma (`/presupuesto/`, `/en/quote/`, `/fr/devis/`, `/de/angebot/`) | `seo_check.py` (hreflang recíproco, enlaces rotos) |
-| Detección y selector | Manda la **elección manual**. Sin ella, en la primera visita y **solo desde una página en español**, una única redirección a la página equivalente. En `/en/`, `/fr/`, `/de/` solo un aviso (cambiar o mantener). `?nolang` lo desactiva. **Nunca dentro del panel** (`?embed=1`) | `scripts/qa-lang.mjs` (7 bloques) y `scripts/qa-customers.mjs` bloque 5b |
+| Detección y selector | Manda la **elección manual**. Sin ella, en la primera visita y **solo desde la portada en español**, una única redirección a la portada del idioma del navegador. En cualquier otra página (fichas, artículos…) y en `/en/`, `/fr/`, `/de/` solo un aviso con enlace a la página equivalente (cambiar o mantener). **Los rastreadores (Googlebot, Bing, auditorías) nunca se redirigen ni ven el aviso** (`IS_BOT` en `app.js`). `?nolang` lo desactiva. **Nunca dentro del panel** (`?embed=1`) | `scripts/qa-lang.mjs` (bloques 1 a 7 y 4b, el de Googlebot), `scripts/qa-customers.mjs` bloque 5b y, en producción, `verify-production.mjs` [IDIOMA] |
 | Lo no traducido | `translation_status{lang}`; una ficha sin descripción en un idioma muestra el texto en español con un aviso, nunca una traducción automática | Panel *Contenido* (cobertura); propuestas `missing_translation` |
 | Qué más se traduce | PDF del presupuesto (en el idioma del pedido), correo copia al solicitante, avisos de formulario, aviso de cookies y política de cookies, páginas 404 | `scripts/qa-quote.mjs` (4 idiomas, cálculo independiente, texto del PDF con `pdftotext`) |
 | Lo que NO se traduce | El **panel** y los **errores del API** están solo en castellano; el correo al equipo va en castellano | Decisión documentada; la guía para clientes incluye un glosario |
 
 **Cómo se añade un idioma:** `LANGS`, cada clave de `T`, `meta.json` y `build_catalog.py`.
+
+### 6.1 Correcciones de terminología y de URL (el catálogo curado)
+
+La traducción automática de la web original dejó errores de oficio: «variador de tensión» (un autotransformador variable) salía en inglés como *inverter* o *variable speed drive* (un inversor o un accionamiento, que son otra cosa), incluso dentro de las URL. La regla 3 prohíbe reformular el contenido, así que las correcciones **no se hacen a mano en los JSON**: viven en un archivo curado que se aplica en memoria al compilar.
+
+| Requisito | Cómo se implementa | Cómo se verifica |
+|---|---|---|
+| Correcciones de texto por idioma | `data/catalog/terminology.curated.json › rules`: `{scope: product|category|page, id|path, lang, fields, pairs:[[de, a]], why}`. Sustitución literal, que distingue mayúsculas, solo en el idioma, el destino y los campos que dice la regla; una frase que ya no aparece se avisa (`missing`) para que la regla no se pudra en silencio. `site/lib/terminology.mjs::applyTerminology` | `scripts/test-terminology.mjs` (748 comprobaciones): una regla solo toca su idioma, su destino y sus frases; con el catálogo real, todas surten efecto y los inversores de verdad (fotovoltaicos, de frecuencia) no se tocan |
+| URL renombradas con redirección | `terminology.curated.json › paths`: `{scope, ids, lang, pairs:[[tramo antiguo, nuevo]]}`. `applyPathFixes` cambia `path`, `slug` y `url` del idioma; varias reglas sobre el mismo destino dan **una** redirección original → final; los enlaces internos de las páginas pasan a la ruta nueva (los más largos primero). La antigua sale como 301 en el `.htaccess` y como página con `canonical` | Mismas pruebas, más `verify-production.mjs` (la antigua redirige, la nueva responde 200) |
+| Reversible | Borrar la regla: el build deja de renombrar y de redirigir | — |
+
+**Alcance real.** En Torivac se corrigieron solo los textos y siete URL **en inglés**; el castellano es la fuente y **francés y alemán tienen el mismo error** (`onduleur`, `Wechselrichter`) y quedan para cuando una persona nativa los valide (`docs/TERMINOLOGIA.md` lleva la tabla). Las pruebas que leen el catálogo en bruto (por ejemplo `qa-drawings.mjs`) tienen que aplicar las mismas reglas, o buscarán el nombre y la ruta antiguos.
 
 ## 7. SEO y GEO
 
@@ -147,6 +164,11 @@ Solo se generan con `--base` (producción). En el demo no hay *canonical* ni sit
 | `robots.txt` | Producción: `Allow /`, `Disallow /admin/ /api/`, `Sitemap:`. Pruebas: `Disallow: /` | `package_cpanel.py` y `qa-apache` |
 | Entorno de pruebas fuera del índice | Presupuesto, 404, `/admin/` y todo `--staging`: `<meta robots noindex,nofollow>`, cabecera `X-Robots-Tag: noindex, nofollow, noarchive`, cinta visible, sin sitemap ni Google | `package_cpanel.py::verify`, `qa-apache` |
 | Servidor | `.htaccess` generado: HTTPS, host único, 301 de URLs antiguas, URLs limpias, 410 a los sondeos de WordPress | `qa-apache.mjs` con Apache real |
+| Sitemap sin repetidas | Cada página se anota **una sola vez** en el registro: una página que se vuelve a generar (la política de cookies propia sustituye a la de WordPress) sustituye la entrada anterior. Antes salían 4 URL repetidas | `verify-production.mjs` [SITEMAP]: 0 repetidas y **todas** responden 200 |
+| Los rastreadores ven lo mismo que una persona | La detección de idioma no redirige a rastreadores (6, `IS_BOT`). Googlebot **renderiza en inglés**: con una redirección por JavaScript veía el contenido inglés bajo la URL en castellano | `qa-lang` 4b; `verify-production.mjs` [IDIOMA] (Googlebot con navegador en inglés se queda en cada URL) |
+| Search Console | La verificación de la propiedad (archivo `googleXXXX.html` o etiqueta meta) va **en la compilación**, `site/google.config.json › searchConsole`; no se puede cambiar desde el panel. El paquete la crea en cada versión | `qa-google.mjs` (el archivo sale con el contenido exacto que exige Google) |
+
+**Search Console en la práctica (lecciones del lanzamiento).** (1) La web que se sustituye ya tiene la propiedad verificada, normalmente con un archivo en la raíz: hay que **conservarlo** al apartar el WordPress y llevarlo a la compilación (de lo contrario depende de que sobreviva en el servidor). (2) Los sitemaps del plugin viejo (`/sitemap_index.xml`, `/page-sitemap.xml`, `/en/sitemap_index.xml`…) dejan de existir: se **eliminan** en Search Console y se envía el nuevo `/sitemap.xml`; los errores que salen mientras tanto vienen de lecturas anteriores al cambio y no afectan al posicionamiento. (3) «Fragmentos de productos» marca como **error** (`Debe especificarse "offers", "review" o "aggregateRating"`) cada ficha con `Product` sin precio ni reseñas: es de elegibilidad, no penaliza, y no se puede cumplir sin publicar precios o reseñas reales (decisión del proyecto: no inventarlos). (4) Una caché del servidor puede seguir sirviendo unas horas un sitemap viejo con una URL exacta.
 
 `scripts/seo_check.py <dist> --base=…` sale con código 1 si hay errores. **Errores:** idioma distinto de la ruta, H1 ≠ 1, `title` vacío, descripción ausente o basura, canónica distinta de la URL, hreflang roto, falta algún `og:*`, `<img>` sin `alt`, JSON-LD incompleto, enlace interno roto, sitemap con faltas o sobras. **Avisos:** `title` fuera de 10–65, descripción > 160, salto de nivel, más de 3 imágenes con `alt` vacío, sin migas, `title` duplicado.
 
@@ -159,7 +181,7 @@ La seguridad se diseñó en capas y se revisó con **dos auditorías independien
 | Requisito | Cómo se implementa | Cómo se verifica |
 |---|---|---|
 | Cabeceras de seguridad | `nosniff`, `X-Frame-Options SAMEORIGIN`, `Referrer-Policy strict-origin-when-cross-origin`, `Permissions-Policy` sin cámara, micrófono, geolocalización ni pago, y `no-cache` en el HTML. Solo Apache (`mod_headers`), generado por `site/lib/hosting.mjs` | `scripts/qa-apache.mjs` con Apache real y PHP-FPM |
-| CSP sin scripts en línea | `default-src 'self'`; `script-src 'self'` más el *hash* del único script de arranque; `frame-ancestors 'self'`; `object-src 'none'`. Los identificadores de Google van en `<script type="application/json">`. **Ojo:** `style-src` sí lleva `'unsafe-inline'` | `package_cpanel.py::check_csp` y `qa-package.mjs` (sin incumplimientos en consola) |
+| CSP sin scripts en línea | `default-src 'self'`; `script-src 'self'` más el *hash* del único script de arranque; `frame-ancestors 'self'`; `object-src 'none'`. Los identificadores de Google van en `<script type="application/json">`. **Ojo:** `style-src` sí lleva `'unsafe-inline'`. Con Google en el panel (modo *runtime*) la CSP abre **siempre** los dominios de Analytics y de Ads (`site/lib/google.mjs::cspHosts`) para que nada activado después quede bloqueado; **un comodín `https://*.analytics.google.com` cubre los subdominios pero NO `analytics.google.com` a secas, que es donde GA4 envía los eventos**: hay que listar los dos (fallo real del 2 dic 2026, visto solo con un navegador real y el aviso aceptado) | `package_cpanel.py::check_csp` y `qa-package.mjs` (sin incumplimientos en consola) |
 | HTTPS y host único | Redirección 301 a HTTPS, `www` ↔ sin `www` único, `Strict-Transport-Security` de 1 año en producción (300 s en pruebas), sin `includeSubDomains` ni `preload` | `qa-apache.mjs` (sin bucle tras un proxy) |
 | CORS por lista | Mismo origen, sin `Origin` o `allowed_origins`; nunca `*`. Un origen ajeno recibe 403. Métodos `GET,POST,PUT,DELETE,OPTIONS` | Pruebas de PHP y del Worker; `qa-package.mjs` |
 | Rutas sensibles cerradas | `api/.htaccess` solo deja pasar `index.php` y `page.php`; ocultos, `*.md`, `*.py`, `*.log` denegados; `Options -Indexes` | `qa-apache.mjs` (config, storage, copias → 401/403/404) |
@@ -217,7 +239,8 @@ La seguridad se diseñó en capas y se revisó con **dos auditorías independien
 - Las copias de seguridad están en el mismo servidor y llevan *hashes* de contraseñas y datos personales.
 - `secret_scan.py` solo cubre 8 patrones y ficheros versionados (no Brevo, Turnstile ni contraseñas SMTP).
 - Los topes por IP no frenan un ataque con muchas IP: conviene una regla de *Rate Limiting* de Cloudflare delante.
-- Ni Plesk ni cPanel reales se han probado de principio a fin; el Worker no se ha desplegado en Cloudflare (no verificado).
+- **cPanel real sí está probado de principio a fin** (`grupotorivac.com`, 1 y 2 de diciembre de 2026, sección 13.6); Plesk real y el Worker en Cloudflare, no.
+- **El `.htaccess` es de un solo uso por línea:** un error de sintaxis (una comilla mal pegada) da 500 en toda la web y en cualquier subdominio que viva dentro de `public_html`. No se edita a mano en el servidor (sección 13.6).
 
 ## 9. Accesibilidad
 
@@ -310,9 +333,11 @@ Los roles los decide **solo el servidor**, que los relee en cada petición. El J
 
 **Lección de nombres:** `client` se entendió al principio como «comprador» y era el dueño. Hoy se llama «Propietario» en la interfaz y se mantiene `client` en el API. Definir los roles y qué ve cada uno antes de construir.
 
-### 11.2 Vistas del equipo técnico
+### 11.2 Vistas
 
-`resumen` · `recibidos` (lista, búsqueda, filtros, detalle, edición con control de revisión, PDF en el idioma del pedido, reenvío a 3 destinatarios) · `clientes` (alta, categoría, contraseña, baja) · `mensajes` · `precios` (estado, «Actualizar ahora», subida de Excel o CSV con vista previa, instrucción a la IA, porcentajes de categorías, precio a visitantes, editor por producto) · `propuestas` (editar, probar en la página real, aplicar) · `contenido` (cobertura de traducción) · `blog` (editor con vista previa, SEO, imágenes, programar, traducciones) · `usuarios` · `actividad` · `estadisticas` (solo estructura, sin cifras inventadas) · `ajustes` (cuenta, copias, correo, Google, diagnóstico) · `lista` (precios de solo lectura) · `presupuestador` (la página del presupuesto incrustada con `?embed=1`).
+Vistas del `manager` (13): `resumen`, `recibidos`, `clientes`, `mensajes`, `precios`, `propuestas`, `contenido`, `nuevo`, `blog`, `usuarios`, `actividad`, `estadisticas` y `ajustes`. El Propietario (7): `presupuestador`, `recibidos`, `clientes`, `mensajes`, `precios`, `lista`, `estadisticas`. El Revisor (3): `recibidos`, `mensajes`, `nuevo`. El Cliente (3): `presupuestador`, `recibidos` (los suyos), `lista`. Detalle de las del `manager`:
+
+`resumen` · `recibidos` (lista, búsqueda, filtros, detalle, edición con control de revisión, PDF en el idioma del pedido, reenvío a 3 destinatarios) · `clientes` (alta, categoría, contraseña, baja) · `mensajes` · `precios` (estado, «Actualizar ahora», subida de Excel o CSV con vista previa, instrucción a la IA, porcentajes de categorías, precio a visitantes, editor por producto) · `propuestas` (editar, probar en la página real, aplicar) · `contenido` (cobertura de traducción) · `nuevo` (Contenido nuevo: borradores, propuestas, aprobar) · `blog` (editor con vista previa, SEO, imágenes, programar, traducciones) · `usuarios` · `actividad` · `estadisticas` (solo estructura, sin cifras inventadas) · `ajustes` (cuenta, copias, correo, Google, diagnóstico) · `lista` (precios de solo lectura) · `presupuestador` (la página del presupuesto incrustada con `?embed=1`).
 
 ### 11.3 Contrato de módulos y cómo añadir una vista
 
@@ -393,7 +418,7 @@ PHP: `backend-php/api/config.php` (copia de `config.sample.php`, permisos 640). 
 
 1. Subdominio con HTTPS.
 2. PHP ≥ 8.1 (probado 8.3; mínimo 7.4) con `curl`, `mbstring`, `openssl`, `json`, `zlib`; `post_max_size` ≥ 8 MB.
-3. `python3 -I scripts/package_cpanel.py --base=https://… [--staging]` genera el `.zip` verificado.
+3. `python3 -I scripts/package_cpanel.py --base=https://… [--staging] [--theme=…]` genera el `.zip` verificado. **El `--base` es el host que ya usa la web actual, con o sin `www`** (el `.htaccess` fija ese host como único y redirige el otro: en Torivac, sin `www`). En un equipo o contenedor nuevo, antes: `python3 -I scripts/restore_pdfs.py --from=<carpeta con los PDF>` (`data/raw/pdf` no está en git).
 4. Subir y extraer **encima** (nunca vaciar la carpeta).
 5. Carpeta de datos **fuera de la web**.
 6. Crear `api/config.php` (permisos 640).
@@ -405,32 +430,94 @@ PHP: `backend-php/api/config.php` (copia de `config.sample.php`, permisos 640). 
 ### 13.2 Particularidades de cada hosting
 
 - **Plesk:** *Run PHP as = FPM application served by Apache* y desmarcar *Serve static files directly by nginx*; si no, el `.htaccess` (CSP, `noindex`, caché) **no se aplica**. No usar *Password-Protected Directories*. Si ModSecurity devuelve 403 o 406 en pedidos con PDF, pasar a *Detection only* o poner una excepción para `/api/`.
-- **cPanel:** AutoSSL, MultiPHP Manager, datos en `/home/CUENTA/torivac-datos`, *Trabajos de Cron*, *Entregabilidad de correo* para SPF y DKIM.
+- **cPanel:** AutoSSL, MultiPHP Manager, datos en `/home/CUENTA/torivac-datos` (**ojo: algunos cPanel usan `/home2/CUENTA/`**; copiar la ruta que enseña el Administrador de archivos), *Trabajos de Cron*, *Entregabilidad de correo* para SPF y DKIM. Lo que se vio en el cPanel real de Torivac (no está en la documentación del hosting):
+  - **nginx delante de Apache** (Engintron, cabecera `x-server-powered-by`). Un cambio de cabeceras en el `.htaccess` puede tardar **varios minutos** en verse, y el hosting corta por su cuenta algunas rutas (`/xmlrpc.php` responde 301 a `127.0.0.1`, antes de que llegue la regla del `.htaccess`).
+  - **`mod_pagespeed`** minifica el JavaScript y lo renombra (`app.js,qv=<huella>.pagespeed.jm.<hash>.js`): para saber qué versión corre, comparar la **huella `?v=`/`qv=`**, no los bytes del archivo.
+  - **Los subdominios cuya carpeta está dentro de `public_html` heredan el `.htaccess` del dominio principal** (CSP, HSTS, reglas de WordPress). Un WordPress en un subdominio así se rompe con una CSP estricta: sacar su carpeta de `public_html` y cambiar su *Document Root* en *Dominios*.
+  - **Certificado de un subdominio nuevo:** puede servirse el del servidor (error de nombre en el navegador) aunque en cPanel figure instalado el correcto; es del hosting (nginx), no de la web, y se arregla con una incidencia a soporte con el dominio y el resultado de un análisis SSL.
+  - **El Administrador de archivos oculta los ficheros que empiezan por punto** (`.htaccess`, `.well-known`): activar *Mostrar archivos ocultos* antes de mover o borrar nada.
 - **Cloudflare (Worker):** `wrangler kv namespace create`, `wrangler secret put …`, `wrangler deploy`, compilar la web con `TORIVAC_API=https://<worker>`, `workers_dev=false` con dominio propio y una regla de *Rate Limiting* sobre `/api/auth/login` y `/api/order`. No hay CSP en este despliegue.
 
 ### 13.3 Qué verifica el paquete antes de crear el `.zip`
 
-Si algo falla, **no hay `.zip`**: 28 ficheros obligatorios presentes; nada fuera de la lista blanca ni prohibido; patrones de claves sobre todo el texto; `prices.js` sin precios ni modo demo; el catálogo apunta al API propio; sin `127.0.0.1` ni `localhost` en producción; `robots` y `noindex` coherentes con `--staging`; `/api` reescrito; huella `?v=` de CSS y JS; CSP; Google coherente con el modo; sondeos de WordPress cortados; `build.json` coincide con base, modo, aspecto y versión; `php -l` de cada PHP; en producción, además, `seo_check.py`. El zip es determinista (fechas fijas) y se acompaña de su SHA-256.
+Si algo falla, **no hay `.zip`**: 31 ficheros obligatorios presentes; nada fuera de la lista blanca ni prohibido; patrones de claves sobre todo el texto; `prices.js` sin precios ni modo demo; el catálogo apunta al API propio; sin `127.0.0.1` ni `localhost` en producción; `robots` y `noindex` coherentes con `--staging`; `/api` reescrito; huella `?v=` de CSS y JS; CSP; Google coherente con el modo; sondeos de WordPress cortados; `build.json` coincide con base, modo, aspecto y versión; **los PDF técnicos de hasta 14 MB que lista `data/raw/manifest.json` están dentro de `assets/pdf/`** (error en producción, aviso en pruebas: sin ellos las fichas enlazan a las URL del WordPress que se retira y dan 404) y se **avisa** de los que pesan más de 14 MB y siguen en su URL original; `php -l` de cada PHP; en producción, además, `seo_check.py`. El zip es determinista (fechas fijas) y se acompaña de su SHA-256.
 
 ### 13.4 Actualizar sin romper
 
-Pruebas en verde → paquete de pruebas → subir y extraer encima → lista corta de comprobación → **copia de seguridad** (*Crear copia ahora* o `php api/tools/backup.php`) y guardar `config.php` y el `.zip` anterior → paquete de producción **del mismo commit** → extraer → comprobar. **Vuelta atrás = extraer el `.zip` anterior.** No se tocan `api/config.php`, la carpeta de datos ni `.well-known/`; el `.htaccess` se regenera entero (se pierde cualquier `Require ip` manual). Si se sube un `.zip` encima de un WordPress, borrar antes la carpeta guardando `config.php` y los datos.
+Pruebas en verde → paquete de pruebas → subir y extraer encima → lista corta de comprobación → **copia de seguridad** (*Crear copia ahora* o `php api/tools/backup.php`) y guardar `config.php` y el `.zip` anterior → paquete de producción **del mismo commit** → extraer → comprobar. **Vuelta atrás = extraer el `.zip` anterior.** No se tocan `api/config.php`, la carpeta de datos ni `.well-known/`; el `.htaccess` se regenera entero (se pierde cualquier `Require ip` manual). **Sobre un WordPress existente no se extrae sin más ni se borra nada:** seguir la sección 13.6. Si el `.htaccess` del servidor tiene retoques, o simplemente se quiere tocar lo mínimo, usar el **actualizador** (13.7).
 
 ### 13.5 Carpeta de entrega
 
 `entrega/` reúne el demo (`torivac-demo.zip`, doble clic), el paquete verificado, las guías (`DESPLIEGUE-*`, `ACTUALIZAR-SIN-ROMPER`, `SEGURIDAD`, `CORREO`, `GOOGLE`, `TEXTOS-DE-INTERFAZ`), un `config.php` de ejemplo, capturas, comparativas y **los instructivos en PDF** (clientes en inglés y español; propietarios en español). `ENTREGA-DEMO.md` lleva la tabla **real frente a simulado**, «qué se hizo distinto» y «decisiones pendientes».
 
+### 13.6 Puesta en producción sobre un WordPress existente (runbook real, 1 y 2 de diciembre de 2026)
+
+Escenario: cPanel; la web actual es un WordPress (con WPML y WooCommerce) en la raíz del dominio; hay una web de pruebas en un subdominio con el **mismo paquete**, y los datos y el correo ya están probados. Es el orden que funcionó, con lo que falló y cómo se evita.
+
+**A. Antes del día**
+
+1. Pruebas en el subdominio (`--staging`) y el paquete de producción listo, **del mismo commit**. La carpeta de datos es fuera de la web y **la misma** para pruebas y producción: usuarios, precios y ajustes de Google se comparten, y `api/config.php` se copia tal cual (`allowed_origins` y `storage_dir` van vacíos).
+2. Inventario de lo que hace el WordPress y no se puede perder:
+   - **Medición.** El contenedor de Tag Manager es público (`https://www.googletagmanager.com/gtm.js?id=GTM-…` trae etiquetas, disparadores y variables): de ahí salen los IDs de Analytics y de Ads y qué eventos manda. En Google Ads, capturas de *Objetivos → Conversiones* (¿importadas de GA4 o por etiqueta? ¿cuál es la principal?) y de *Herramientas → Datos y vinculación* (propiedad de GA4 vinculada).
+   - **Search Console:** el archivo o la etiqueta de verificación.
+   - **URL:** el sitemap y lo indexado (la web nueva conserva las rutas).
+   - **`wp-content/uploads`:** PDF y fotos que otros enlazan.
+   - **La tienda WooCommerce:** la web nueva pide presupuesto y no cobra; decidir **antes** adónde va la tienda (un subdominio o se descarta).
+   - **El `.htaccess` y las reglas del hosting** (bots, redirecciones) y `.well-known/` (certificados).
+
+**B. El día**
+
+1. **Copia de seguridad completa** del hosting, con la base de datos. Es la vuelta atrás.
+2. **Apartar el WordPress sin borrarlo.** Crear una carpeta **fuera** de `public_html` y *mover* (no borrar) todo menos `cgi-bin`, `.well-known`, el archivo de verificación de Search Console y las carpetas de subdominios, con los ocultos visibles. El `.htaccess` viejo y sus copias `.bak` se mueven también (el paquete trae el suyo). El dominio queda sin web hasta el paso 3: hacerlo seguido.
+3. Subir el paquete de producción a `public_html`, *Extract*, borrar el `.zip`. Debe quedar `index.html`, `.htaccess` y `api/` **sin carpeta intermedia**.
+4. `api/config.php`: copiar el del subdominio de pruebas (permisos 640). `/api/health` tiene que responder.
+5. Cron de precios con la ruta de producción. Una sola tarea: comparten datos.
+6. Restaurar **solo `wp-content/uploads`** (copiar, no mover) a `public_html/wp-content/uploads`: el paquete no lleva los PDF de más de 14 MB (en Torivac, el catálogo en alemán: 33 MB, enlazado desde 189 páginas) ni las fotos antiguas. El `.htaccess` de la web nueva cierra plugins, temas y `wp-admin` y deja pasar `uploads`; en esa carpeta, un `.htaccess` que prohíba ejecutar PHP (`<FilesMatch "\.(php|phtml|phar)$">` con `Require all denied`).
+7. **Verificar** (14.4).
+
+**C. Después**
+
+1. Search Console: enviar `sitemap.xml`, eliminar los sitemaps del WordPress, inspeccionar en directo la portada y dos fichas y pedir indexar.
+2. Medición, en el panel: el ID de Analytics **del flujo que alimenta a Ads** y el de Ads. El flujo se deduce de los datos: el evento que figura «Activo» en Ads lo mandaba la etiqueta del contenedor antiguo a ese ID. Si las conversiones de Ads son **importadas de GA4** (en Torivac, `generate_lead` como principal), **las etiquetas de conversión del panel se dejan vacías**: rellenarlas contaría cada envío dos veces. Comprobar con navegador real (sin consentimiento no sale nada; al aceptar cargan las etiquetas y no hay errores de CSP) y con un envío real de prueba mirando *Tiempo real* de Analytics.
+3. Subdominios dentro de `public_html`: sacar sus carpetas y cambiar su *Document Root* (13.2).
+4. Guardar la copia del WordPress unas semanas y después archivarla.
+
+**D. Vuelta atrás.** Devolver los archivos de la carpeta apartada a `public_html`, con su `.htaccess`: la web nueva deja de estar. La copia completa del paso B1 es la segunda red.
+
+**Lo que falló, y cómo se evita**
+
+| Fallo | Causa | Cómo se evita |
+|---|---|---|
+| Todas las fichas técnicas dieron 404 | El paquete salió con 0 PDF: `data/raw/pdf` no está en git y se perdió con el contenedor; pesaba 19,6 MB frente a 40,8 MB | Guardia en `package_cpanel.py`, `restore_pdfs.py` y comparar el tamaño con el paquete anterior |
+| Google veía en inglés las URL en castellano | Redirección de idioma por JavaScript para todos, también rastreadores | Secciones 6 y 7: `IS_BOT` y solo la portada |
+| GA4 perdía eventos | La CSP no cubría `analytics.google.com` a secas | `cspHosts`; verificar con navegador real y el aviso aceptado |
+| La web entera dio 500 (dos veces el mismo día) | Se pidió pegar una línea larga en el editor del `.htaccess` y quedó mal o en la directiva equivocada | **No pedir editar a mano ficheros críticos: entregar el archivo** (`package_updater.py --only=.htaccess`) y verificar |
+| Un cambio correcto «no llegaba» | nginx delante de Apache, o se editó otra directiva | Esperar unos minutos y comparar la cabecera real con la esperada |
+| Sitemap con 4 URL repetidas | Una página generada dos veces | Una entrada por ruta en el registro |
+| Errores en Search Console | Sitemaps viejos del plugin de WordPress | Eliminarlos y enviar el nuevo |
+
+### 13.7 El actualizador (un paquete con solo lo que cambia)
+
+Extraer el paquete completo encima no pisa `config.php`, los datos ni `.well-known/`, pero sustituye cientos de ficheros y **el `.htaccess` entero** (se pierde cualquier retoque hecho en el servidor). Cuando se quiere tocar lo mínimo:
+
+```
+python3 -I scripts/package_updater.py --from=entrega/<publicado>.zip --to=entrega/<nuevo>.zip
+```
+
+Genera `actualizador-<publicado>-a-<nuevo>.zip` con solo los ficheros nuevos o distintos (en Torivac, 563 de 1575, 4,4 MB). **No incluye `.htaccess` ni `robots.txt` si son idénticos**; si cambiaron, entran y el script lo avisa (`--sin-htaccess` los excluye y avisa de que la versión queda incompleta). Se niega a llevar `api/config.php`, `.well-known/`, `wp-content/`, `api/storage/` o ficheros ocultos, y **simula la actualización** (publicado + actualizador = paquete nuevo, byte a byte: 0 distintos y 0 sobrantes) antes de dar el `.zip` por bueno. Se sube y se extrae encima como el paquete completo. `--only=<fichero>` crea un zip con solo ese fichero (por ejemplo `--only=.htaccess` para restaurarlo). Prueba: `scripts/test-package-updater.py`, un paso de `qa-all.sh`. No borra ficheros: las huellas de versión van en `?v=` y no en el nombre, así que no quedan huérfanos.
+
 ## 14. QA y definición de «terminado»
 
 ### 14.1 Catálogo de pruebas (`bash scripts/qa-all.sh`)
 
-43 pasos (34 con `--rapido`). Cada paso tiene un límite de 20 minutos. El script termina con un resumen y con salida distinta de cero si algo falla.
+48 pasos (39 con `--rapido`). Cada paso tiene un límite de 20 minutos. El script termina con un resumen y con salida distinta de cero si algo falla.
 
 | Paso | Qué demuestra |
 |---|---|
 | Escáner de secretos, índice de código | Ningún secreto versionado; cabecera por archivo y descripción por función |
 | Pruebas del Worker y de PHP | Pedidos, precios, hojas, sesiones, IA, `.xlsx`; el mismo contrato en los dos |
-| Texto plano, conversor del blog, propuestas, textos de interfaz | Validador común, JavaScript = PHP, propuestas aprobadas, `TEXTOS-DE-INTERFAZ.md` al día |
+| Texto plano, conversor del blog, propuestas, terminología, actualizador, contenido nuevo, textos de interfaz | Validador común, JavaScript = PHP, propuestas aprobadas, correcciones de texto y de URL (748), el actualizador (15), solo lo aprobado, `TEXTOS-DE-INTERFAZ.md` al día |
+| `qa-drawings` | Los 44 dibujos técnicos salen de los PDF y están en cada ficha, en 4 idiomas y 3 aspectos. **Compara byte a byte con lo que renderiza `pdftocairo`**: otra versión de poppler suaviza distinto los bordes (1–2 % de píxeles, 22/255 como mucho) y falla la comprobación 1 sin que el dibujo publicado esté mal |
 | Compilar demo y producción + `seo_check.py` | Se genera sin errores; auditoría SEO y GEO |
 | `smoke`, `smoke-admin` | Demo y panel por `file://` sin errores de consola |
 | `qa-quote`, `qa-lang`, `qa-art`, `qa-theme`, `qa-shop` | Presupuesto en 4 idiomas con cálculo independiente; idioma; gráficos; aspectos y desbordes; tienda con axe |
@@ -439,7 +526,7 @@ Pruebas en verde → paquete de pruebas → subir y extraer encima → lista cor
 | `qa-blog-panel`, `qa-security-panel`, `qa-captcha`, `qa-google`, `qa-update` | Editor del blog, doble factor y bloqueos, Turnstile, cookies y Google, actualizar sin caché vieja |
 | `qa-ux` (escritorio y móvil), `qa-a11y`, `perf` y el segundo aspecto (solo sin `--rapido`) | Todas las páginas; axe AA; LCP; el aspecto Clásico en muestra y axe |
 
-**La CI (`ci/ci.yml`) no es `qa-all.sh`.** No ejecuta `smoke`, `smoke-admin`, `qa-customers`, `qa-apache`, `qa-blog-*`, `qa-security-panel` ni `qa-captcha`. Para entregar, manda `qa-all.sh` en local.
+**`qa-all.sh` no cubre la web publicada:** eso lo hace `verify-production.mjs` (14.4). **La CI (`ci/ci.yml`) no es `qa-all.sh`.** No ejecuta `smoke`, `smoke-admin`, `qa-customers`, `qa-apache`, `qa-blog-*`, `qa-security-panel` ni `qa-captcha`. Para entregar, manda `qa-all.sh` en local.
 
 ### 14.2 Definición de «terminado» para una web nueva
 
@@ -472,6 +559,28 @@ Pruebas en verde → paquete de pruebas → subir y extraer encima → lista cor
 - **`Authorization` en PHP-FPM:** se descarta; se reinyecta con una regla de reescritura.
 - **Ráfagas de intentos fallidos:** las peticiones en paralelo contaban varios bloqueos con un solo ataque y disparaban el aviso; se corrigió con `failLock`.
 - **Detección de idioma dentro del panel:** véase la sección 11.4.
+- **Detección de idioma y rastreadores:** la redirección por JavaScript para todos hizo que Googlebot, que renderiza en inglés, viera las URL en castellano como inglesas (se descubrió en Search Console, no en una prueba). Ahora los rastreadores se excluyen (`IS_BOT`) y solo redirige la portada; `qa-lang` 4b y `verify-production.mjs` lo vigilan. **Un navegador de prueba con el idioma de tu sistema no lo habría visto.**
+- **CSP y comodines:** `*.analytics.google.com` no cubre `analytics.google.com`. Solo se vio con un navegador real, el aviso aceptado y la consola abierta (`verify-production.mjs`).
+- **`.htaccess` editado a mano:** un error de sintaxis tumba toda la web y los subdominios que viven dentro de `public_html` (500). Se entrega el archivo, no se pide pegar texto.
+- **Pruebas que leen el catálogo en bruto:** cuando las correcciones curadas cambian un nombre o una ruta, `qa-drawings.mjs` buscaba el nombre y la ruta antiguos. Cualquier prueba nueva que lea `data/catalog/*.json` debe aplicar las mismas reglas.
+- **Registro de páginas:** una página generada dos veces entraba dos veces en el sitemap (la política de cookies). Ahora cada ruta se anota una sola vez.
+- **Un zip reutilizando `ZipInfo` de otro:** `zipfile.writestr(zinfo, …)` **modifica** el `ZipInfo` que se le pasa (desplazamiento, tamaños); reutilizar el del paquete de origen corrompe las lecturas siguientes. `package_updater.py` crea uno nuevo por fichero.
+- **El entorno que no tiene Apache** (`qa-apache`, `qa-blog-apache`, `qa-blog-panel`, `qa-security-panel`, `qa-captcha` y las partes 2 a 4 de `qa-google`) **se salta esos pasos y los da por buenos**: el resumen sale verde sin haberlos ejecutado. Mirar siempre el texto «se omite».
+
+### 14.4 Verificación en producción
+
+`node scripts/verify-production.mjs --base=https://dominio [--zip=entrega/paquete.zip]` se pasa **después de cada subida**, contra la web real. Comprueba:
+
+- **HTTP:** portada, `/api/health`, robots, sitemap y llms responden; `config.php` y los sondeos de WordPress están cerrados; http y `www` acaban en el host único.
+- **Cabeceras:** HSTS de larga duración, CSP presente, sin `noindex` (cabecera ni meta) y la canónica de la portada es el dominio.
+- **Sitemap:** sin URL repetidas y **todas** responden 200.
+- **Versión:** con `--zip`, la huella de `app.js` publicada es la del paquete subido (por la huella, no por los bytes: el hosting puede minificar).
+- **Idioma:** Googlebot con navegador en inglés se queda en cada URL en castellano; una persona con navegador en inglés salta a `/en/` solo desde la portada y en una página interior solo ve el aviso.
+- **Google:** sin consentimiento o rechazando **no sale ninguna petición**; al aceptar cargan las etiquetas configuradas en el panel y no hay errores de CSP.
+
+Sale con 1 si algo falla. Nació de fallos que ninguna prueba local detecta porque dependen del hosting, de lo que renderiza Google o de lo que cambia al aceptar las cookies (secciones 13.6 y 17).
+
+**A mano, después (lo que un script no ve):** un envío real de presupuesto y otro de contacto (llega el correo; en Analytics *Tiempo real* aparece el evento); abrir un PDF y una ficha en cada idioma; en Search Console, la inspección en directo y los sitemaps y, a los pocos días, el informe *Páginas*; en Ads, que la conversión principal deje de estar «Esperando conversiones».
 
 ## 15. Documentación de código
 
@@ -496,10 +605,11 @@ Reglas de `docs/CONVENCIONES.md`:
 - **Paneles:** el *shell* `admin-live.js`, `admin-security.js`, Mensajes, Ajustes, Propuestas y `admin.css`.
 - **Calidad y entrega:** `qa-ux`, `qa-a11y`, `perf`, `seo_check.py`, `secret_scan.py`, `qa-apache`, `qa-package`, `qa-update`, `gen_code_index.py`, `package_cpanel.py`, `scripts/lib/*`, `qa-all.sh`, `ci/*.yml`.
 - **Cosecha de una web WordPress con WPML y WooCommerce:** `harvest.mjs`, `prepare.py`, `map_translations.py`, `wpml_probe.py`.
+- **Correcciones curadas y entrega:** `site/lib/terminology.mjs` (el motor; las reglas son de cada marca), `scripts/package_updater.py`, `scripts/verify-production.mjs`, `scripts/restore_pdfs.py` (con el `manifest.json` de la cosecha).
 
 ### 16.2 Específico de Torivac (se reescribe)
 
-El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catalog.py`, `link_pdfs`, `contrast_pdfs`, `web_vs_pdf`), el presupuesto y la tienda (`quote.js`, `pdf.js`, `shop.js`), los precios y categorías (`Prices`, `Pricing`, `Customers`, `PriceSheet`, `admin-prices/customers/quotes.js`), los temas y gráficos concretos, y los textos legales y las propuestas (`PR-…`).
+El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catalog.py`, `link_pdfs`, `contrast_pdfs`, `web_vs_pdf`), el presupuesto y la tienda (`quote.js`, `pdf.js`, `shop.js`), los precios y categorías (`Prices`, `Pricing`, `Customers`, `PriceSheet`, `admin-prices/customers/quotes.js`), los temas y gráficos concretos, los textos legales y las propuestas (`PR-…`), las reglas de `terminology.curated.json` y los dibujos técnicos (`drawings*.json`, `extract_drawings.py`, `docs/propuesta-dibujos-nuevos/`).
 
 ### 16.3 Qué parametrizar para otra marca
 
@@ -534,6 +644,17 @@ El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catal
 14. **Revisiones de seguridad independientes** encontraron fallos reales: planificarlas al cerrar cada bloque.
 15. **Documentación desfasada:** vigilar `DOCUMENTACION.md §1` («dos roles»), el número de propuestas (116 o 118) y las cifras de pruebas de `SEGURIDAD.md`.
 16. **Un fallo que solo ve un cliente real:** el panel dentro del navegador en inglés. Probar con un navegador sin idioma guardado y en cada idioma, no solo con el idioma fijado.
+17. **Mirar lo que mide la web vieja antes de apagarla.** El contenedor de Tag Manager es público y se puede leer; en Google Ads las conversiones pueden ser **importadas de GA4** (no hay etiqueta que copiar) y la principal puede ser un evento que la web nueva ya envía. Con tres capturas de Ads y el contenedor se resuelve sin preguntar nada al cliente.
+18. **Los rastreadores renderizan en inglés.** Una redirección de idioma por JavaScript hizo que Google viera en inglés las URL en castellano. Excluir rastreadores, redirigir solo la portada y probar siempre con un navegador en inglés y el user-agent de Googlebot.
+19. **Lo que no está en git desaparece con el entorno.** `data/raw/pdf` se perdió al cambiar de contenedor y el paquete de producción salió sin PDF (404 en las fichas técnicas). Todo lo que el paquete necesita y no se versiona debe poder recuperarse con un script y comprobarse con una huella, y el empaquetado debe negarse a seguir sin ello.
+20. **No pedir al cliente que edite a mano ficheros críticos.** Una comilla en el `.htaccess` dio 500 en toda la web, dos veces el mismo día. Entregar el archivo (un zip) y verificar después.
+21. **Verificar en producción con navegador real, después de cada subida.** Los fallos del lanzamiento (CSP, rastreadores, sitemap, PDF) no los ve ninguna prueba local. `verify-production.mjs` lo automatiza.
+22. **El hosting tiene capas propias** (nginx delante de Apache, `mod_pagespeed`, reglas que cortan rutas, subdominios que heredan el `.htaccess`): preguntarlas en la fase 0 y tenerlas en cuenta al medir («¿ya se aplicó el cambio?»).
+23. **Search Console tiene su propio calendario.** La verificación viene de la web vieja: llevarla a la compilación. Los sitemaps viejos se eliminan; el error «offers/review/aggregateRating» de los fragmentos de productos es de elegibilidad y no se «arregla» inventando precios.
+24. **La traducción automática de la web original deja errores de oficio**, también en las URL (`inverter` por «variador de tensión»). Corregir con reglas curadas, con redirección 301 y con prueba, y validar francés y alemán con una persona del sector.
+25. **Agotar lo que se puede deducir antes de preguntar.** Se le preguntó al cliente qué propiedad de Analytics era la buena cuando los datos ya lo decían (el evento «Activo» en Ads lo enviaba la etiqueta antigua a un ID concreto). Preguntar cansa; demostrarlo, no.
+26. **Cuando algo se rompe en producción, primero restaurar y después entender:** un zip con lo que funcionaba, entregado como archivo y verificado.
+27. **No construir lo que no se pidió.** Se empezó el soporte de LinkedIn Ads sin que quien encarga el trabajo lo hubiera pedido con claridad y hubo que revertirlo. Ante una petición ambigua, decir qué se entendió **antes** de construir.
 
 ## 18. Cuestionario de arranque (fase 0)
 
@@ -551,15 +672,28 @@ Preguntar y dejar por escrito **antes** de escribir código:
 10. **Datos personales:** retención de pedidos y mensajes, y quién puede borrarlos.
 11. **Cortafuegos del cliente:** ¿la red del cliente bloquea el subdominio de pruebas? (En Torivac, un cortafuegos corporativo impidió que el cliente viera la web de pruebas; hace falta el código de error y la IP.)
 12. **Autogestión:** qué se cambia desde el panel y qué lo hace el equipo técnico.
+13. **Lo que mide la web actual:** ¿Tag Manager, GA4, Ads, otros píxeles? Capturas de Ads → Conversiones (¿importadas de GA4?) y de la propiedad de GA4 vinculada; ¿hay LinkedIn Ads u otras plataformas que necesiten su propia etiqueta?
+14. **Search Console:** ¿cómo está verificada la propiedad (archivo, meta, DNS)? ¿Qué sitemaps tiene enviados?
+15. **Capas del hosting:** ¿nginx delante de Apache?, ¿`mod_pagespeed`?, ¿CDN?, ¿subdominios dentro de `public_html`?, ¿AutoSSL en el subdominio de pruebas? Pedir un acceso de prueba para ver el `.htaccess` real.
+16. **Archivos pesados y `uploads`:** ¿qué PDF pesan más de 14 MB? ¿Se mantiene `wp-content/uploads`? ¿Dónde se guarda la copia del WordPress?
+17. **La tienda:** ¿tenía WooCommerce con pagos? La web nueva no cobra: ¿se descarta o va a un subdominio?
+18. **Quién tiene acceso a qué el día del lanzamiento:** DNS, hosting, Search Console, Analytics, Ads, correo, y una persona localizable para decidir si algo sale mal.
 
 ## 19. Límites conocidos y deuda
 
 - Sesión 21 sin implementar (sección 11.5).
+- **LinkedIn Ads (Insight Tag): no existe.** La web vieja tampoco lo tenía. Se empezó (ajustes del servidor y de la compilación) y se **revirtió por decisión de quien encarga el trabajo**; el trabajo queda en el commit `af68455` (revertido en `974ea00`). Lo medido con un navegador real para cuando se retome: el script sale de `snap.licdn.com`; las visitas y conversiones, imágenes de `px.ads.linkedin.com` y `www.linkedin.com/px/li_sync` y una petición a `px.ads.linkedin.com/wa/`; deja cookies de terceros en `.linkedin.com`. Haría falta el ID de socio (Campaign Manager → Analizar → Insight Tag), que no es público.
 - Estadísticas del panel sin datos conectados: faltan credenciales de Google.
 - Un cliente no puede cambiar su propia contraseña desde el panel: debe pedirla a Torivac.
 - No hay enlace público al acceso de clientes (`/admin/`): se ofreció y no se hizo.
 - Dos backends con funciones desiguales (sección 12.1).
-- El Worker de Cloudflare y los hostings Plesk y cPanel reales no se han probado de principio a fin.
+- El Worker de Cloudflare y Plesk reales no se han probado de principio a fin. cPanel real sí (sección 13.6).
+- **El catálogo en alemán** (`catalogue-torivac-DE.pdf`, 33 MB) no entra en el paquete (límite de 14 MB): depende de que `wp-content/uploads` exista en el hosting.
+- **Francés y alemán conservan los errores de terminología** (también en las URL) hasta que los valide una persona nativa (`docs/TERMINOLOGIA.md`).
+- **Dos o tres IDs de Analytics** conviven en la historia de la web (`G-5BG07HV4XF`, `G-QXLKHV4Y7X`, y `G-CNRZ2QZ0R4` conectado a la etiqueta): el que alimenta a Ads se deduce de los datos, pero conviene limpiar la propiedad.
+- **`Product` sin `offers`** deja a las fichas como «no válidas» en el informe de fragmentos de productos de Search Console (no penaliza; no se pueden publicar precios ni reseñas).
+- **`qa-drawings` es frágil entre versiones de poppler** (compara byte a byte): en otro entorno falla la comprobación 1 sin que el dibujo esté mal.
+- **El `.htaccess` se regenera entero** en cada paquete completo; el actualizador (13.7) lo respeta, pero no hay un mecanismo para conservar reglas propias del servidor (p. ej. reglas contra bots de WordPress): hoy se pierden al sustituir el archivo.
 - Sin `srcset` en imágenes; CLS de 0,10 a 0,14 en dos páginas sin umbral que lo vigile.
 - Sin prueba general de foco visible ni de objetivos táctiles; panel fuera de `qa-a11y`.
 - Validar con una persona nativa los textos de interfaz nuevos (334 filas) y la política de cookies (borrador).
@@ -588,6 +722,11 @@ Manual completo: docs/ARCHIVO-MAESTRO.md. Si un documento y el código se contra
 10. Cada archivo lleva cabecera y cada función una descripción (python3 -I scripts/gen_code_index.py --check).
 11. Sin prueba no está hecho: cada requisito tiene su script qa-*.
 12. Cada sesión termina con commit y documentación al día; los puntos de control se marcan [en curso].
+13. Los rastreadores (Googlebot, Bing, auditorías) nunca se redirigen por idioma: solo la portada redirige a personas y siempre una vez.
+14. Nada crítico se edita a mano en el servidor: los cambios de .htaccess y de configuración se entregan como archivo y se verifican con verify-production.mjs.
+15. Lo que no está en git (data/raw/pdf, entrega/) se recupera con script y huella; el empaquetado se niega si falta.
+16. Las correcciones de texto y de URL de la web original viven en data/catalog/terminology.curated.json, con 301 y prueba; nunca a mano en los JSON.
+17. Ante una petición ambigua, decir qué se entendió antes de construir.
 
 ## Requisitos de calidad
 - Seguridad: cabeceras y CSP en .htaccess, sesiones firmadas, contraseñas ≥ 12, bloqueo por fuerza bruta, registro de actividad, copias, paquete con lista blanca. Ver sección 8 del manual.
@@ -596,6 +735,8 @@ Manual completo: docs/ARCHIVO-MAESTRO.md. Si un documento y el código se contra
 - Adaptabilidad: sin desborde horizontal de 390 a 1440 px en todos los aspectos; tablas largas como tarjetas en móvil.
 - SEO/GEO: seo_check.py sin errores; JSON-LD sin precios inventados; sitemap, llms.txt y robots; noindex en pruebas.
 - Rendimiento: LCP ≤ 2,5 s en móvil y CLS < 0,1 (este último, a mano).
+- Medición: Consent Mode v2 básico; sin consentimiento no sale nada a Google; la CSP lista los dominios con y sin subdominio; si las conversiones de Ads son importadas de GA4, las etiquetas de conversión del panel van vacías.
+- Search Console: verificación en la compilación (site/google.config.json); sitemap único /sitemap.xml sin repetidas, con todas las URL en 200.
 - Paneles: roles decididos por el servidor; cada vista escapa todo y se prueba con cada rol; una prueba por rol y por backend.
 
 ## Comandos
@@ -605,12 +746,15 @@ node site/build.mjs [--base=https://…] [--staging] [--theme=…]
 python3 -I scripts/package_cpanel.py --base=https://… [--staging]
 python3 -I scripts/secret_scan.py
 python3 -I scripts/gen_code_index.py [--check]
+python3 -I scripts/restore_pdfs.py --from=<carpeta con los PDF>   # si falta data/raw/pdf
+python3 -I scripts/package_updater.py --from=<publicado>.zip --to=<nuevo>.zip   # actualizador: solo lo que cambia
+node scripts/verify-production.mjs --base=https://… [--zip=<paquete>.zip]   # después de cada subida
 
 ## Proceso
 Fase 0: resolver el cuestionario de arranque (marca, hosting, roles, precios, idiomas, imagen, correo, Google, datos personales, cortafuegos, autogestión). Después: análisis → catálogo → función principal → estética → QA → backend → paneles → legales → control de UX → idioma → accesibilidad → entrega → documentación → revisión final → despliegue.
 
 ## Antes de dar algo por terminado
-Todas las pruebas de bash scripts/qa-all.sh en verde con AXE_PATH definido, más la revisión manual de foco, zoom 200 %, lector de pantalla y objetivos táctiles. Decir con claridad qué se probó y qué no.
+Todas las pruebas de bash scripts/qa-all.sh en verde con AXE_PATH definido (y sin pasos «se omite»), más la revisión manual de foco, zoom 200 %, lector de pantalla y objetivos táctiles. Después de subir, verify-production.mjs en verde y un envío real de formulario. Decir con claridad qué se probó y qué no.
 ````
 
 ## Apéndice A · Discrepancias entre documentación y código
@@ -619,8 +763,10 @@ Manda el código. Las discrepancias conocidas al escribir este archivo:
 
 - `DISENO-TEMAS.md` dice que `qa-theme` prueba «12 páginas × 4 anchos × 2 aspectos»; el código hace **15 páginas × 5 anchos × 3 aspectos**.
 - `ARQUITECTURA.md` y `DOCUMENTACION.md` hablan de dos aspectos y de dos roles; hay **tres aspectos** (`ficha`, `clasico`, `original`) y **cuatro roles** (`manager`, `client`, `customer`, `reviewer`).
-- Las cifras de pruebas de `SEGURIDAD.md` («5420 comprobaciones PHP», «164 pruebas Worker») están desfasadas: la última pasada dio 6.647 comprobaciones de PHP y 247 pruebas del Worker.
+- Las cifras de pruebas de `SEGURIDAD.md` («5420 comprobaciones PHP», «164 pruebas Worker») están desfasadas: la última pasada (2 de diciembre de 2026) dio 6.789 comprobaciones de PHP y 252 pruebas del Worker.
 - No existe `.github/`: los flujos de CI están como plantillas en `ci/ci.yml` y `ci/deploy.yml`.
 - El número de propuestas aparece como 116 o 118 según el documento.
 - `PLAN.md` mantiene la sesión 21 como planificada.
 - El README del Worker dice «No está desplegado»: nunca se ha probado en un Cloudflare real.
+- Las guías de despliegue usaban `--base=https://www.…` como ejemplo; el dominio de Torivac es **sin `www`** y el `.htaccess` fija como único el host del `--base`. Se corrigieron para decir «el host que ya usa la web actual, con o sin `www`».
+- La primera versión de este archivo decía «3 roles, 12 vistas» en la tabla de cifras y «cuatro roles» en la sección 11: son 4 roles (13, 7, 3 y 3 vistas).

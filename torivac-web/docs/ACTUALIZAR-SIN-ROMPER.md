@@ -29,7 +29,7 @@ El `.zip` **no lleva** `config.php`, ni datos, ni precios, ni tests: aunque lo e
 6. Elige un momento tranquilo (sin pedidos en curso): extraer un `.zip` tarda segundos, pero durante ellos hay archivos nuevos y viejos mezclados.
 
 **D. Producción**
-7. Paquete de **producción** del **mismo commit** que probaste: `python3 -I scripts/package_cpanel.py --base=https://www.grupotorivac.com`. El empaquetado se niega si hay cambios sin commit (así el paquete se puede repetir y volver atrás) y ejecuta además la auditoría SEO/GEO.
+7. Paquete de **producción** del **mismo commit** que probaste: `python3 -I scripts/package_cpanel.py --base=https://grupotorivac.com` (el host que ya usa la web actual; en Torivac, sin `www`). El empaquetado se niega si hay cambios sin commit (así el paquete se puede repetir y volver atrás) y ejecuta además la auditoría SEO/GEO.
 8. Sube y extrae encima. Con GitHub: `ci/deploy.yml` empaqueta, verifica y sube por SSH con rsync; **empieza siempre en modo simulacro** (enseña qué cambiaría sin tocar nada) y no borra nada salvo que marques «limpiar».
 9. Pasa la lista corta (§3) contra producción. Si todo está bien, has terminado.
 
