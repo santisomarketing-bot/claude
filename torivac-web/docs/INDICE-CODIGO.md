@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2489/2489 funciones descritas (100 %) · 251/251 archivos con cabecera.
+**Cobertura**: 2490/2490 funciones descritas (100 %) · 251/251 archivos con cabecera.
 
 
 ## `site/`
@@ -1758,6 +1758,7 @@ Secciones: `[QA-SHOP]` · `[HTML]` · `[BROWSER]` · `[NAV]` · `[LANG]` · `[NO
 - `visible` (l. 85) — Visibles: las tarjetas de la tienda que el filtro deja a la vista, con su nombre, precio mínimo y categoría.
 - `priced` (l. 87) — Espera a que todas las tarjetas tengan su precio pintado.
 - `orderOf` (l. 116) — orden
+- `st` (l. 177) — Estado del cajón del presupuesto: su `aria-hidden`, cuántos controles lleva y cuántos de ellos son enfocables (no `visibility:hidden`).
 
 ### `qa-staff-panel.mjs`
 

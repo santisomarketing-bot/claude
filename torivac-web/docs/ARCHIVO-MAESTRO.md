@@ -38,7 +38,7 @@ Cifras de la web de Torivac, para dar escala:
 | Paneles | 4 roles (`manager`, `client` = Propietario, `customer` = Cliente, `reviewer` = Comercial · Revisor) con 13, 7, 3 y 3 vistas |
 | Pruebas de punta a punta | `scripts/qa-all.sh`: 51 pasos (42 con `--rapido`) |
 | Medición | Analytics 4 y Google Ads con Consent Mode v2 desde el panel, verificación de Search Console en la compilación |
-| Código documentado | 251 de 251 archivos con cabecera; 2.489 de 2.489 funciones descritas |
+| Código documentado | 251 de 251 archivos con cabecera; 2.490 de 2.490 funciones descritas |
 
 ## 2. Reglas inquebrantables
 
@@ -260,7 +260,7 @@ La seguridad se diseñó en capas y se revisó con **dos auditorías independien
 | Encabezados | Un solo `<h1>`; `headingOrder()` evita saltos de más de un nivel con `aria-level` | `seo_check.py` |
 | Imágenes | Decorativas con `alt=""`; iconos ≤ 160 px con `alt=""`; logotipo con `alt` | `seo_check.py` (todo `<img>` con `alt`); aviso `noname` de `qa-ux` |
 | Formularios | `<label>` envolvente o `label[for]`; `autocomplete`; validación propia con `aria-invalid` y `aria-describedby` que enfoca el primer campo inválido; resultado en `role=status` con foco | `qa-a11y` analiza contacto y presupuesto **en estado de error**, en 4 idiomas y a 1440 y 390 px |
-| Teclado | Escape cierra cajón, filtros y panel Original; cajón del presupuesto con trampa de foco y retorno del foco; botones de árbol con `aria-expanded` | `qa-theme`, `qa-shop`, `qa-lang`, `qa-art`, `qa-google` |
+| Teclado | Escape cierra cajón, filtros y panel Original; cajón del presupuesto con trampa de foco, retorno del foco y, **cerrado, `visibility:hidden` (no basta `aria-hidden` ni `transform`: un cajón fuera de pantalla sigue siendo tabulable)**; botones de árbol con `aria-expanded` | `qa-theme`, `qa-shop`, `qa-lang`, `qa-art`, `qa-google` |
 | Anuncios | `role=status` y `aria-live=polite` en toasts, contador de la tienda y resultado del envío | Indirecto (axe); sin prueba del texto anunciado |
 | Movimiento reducido | Global en `base.css`: animaciones y transiciones casi nulas con `prefers-reduced-motion` | `scripts/qa-art.mjs` con `reducedMotion:'reduce'` |
 | Idioma | `<html lang>` = idioma de la ruta; enlaces del selector con `lang`, `hreflang` y `aria-current` | `seo_check.py` (`html-lang` es error), `qa-lang` |
@@ -556,6 +556,7 @@ Genera, junto al paquete nuevo, `actualizador-<últimos 8 caracteres del nombre 
 - **Capas de aspecto:** una regla amplia (`a{color}`) en `ficha` dejó el menú tinta sobre tinta. Se acotan los selectores y `qa-theme` exige el prefijo `[data-theme]`.
 - **Pantalla estrecha:** las reglas de `classic` dejan de valer si `ficha` fija la misma propiedad; hay que repetirlas. Se detecta con `qa-theme` a 390 y 768 px.
 - **`display` que pisa a `hidden`:** `.btn{display:inline-flex}` anulaba `.filters-toggle{display:none}`.
+- **`aria-hidden` con controles dentro:** el cajón del presupuesto cerrado solo estaba desplazado con `transform` y llevaba `aria-hidden="true"`, pero su botón seguía enfocable con Tab (Lighthouse: «ARIA hidden element must not be focusable»). El axe de las pruebas (4.10.2) no lo detectaba; el de Lighthouse sí. Cualquier panel que entra y sale se oculta con `visibility:hidden` (retrasado lo que dure la animación) y `qa-shop` comprueba en los tres aspectos que cerrado no deja nada enfocable, abierto sí y el foco va a «cerrar».
 - **Menús desbordados** en francés y alemán entre 1241 y 1400 px: `qa-shop` barre 6 anchos × 4 idiomas × 3 aspectos.
 - **`php -S` no lee `.htaccess`:** una regla inválida dejó la API en 500 y solo se vio con Apache real. **Montar Apache y PHP-FPM desde el principio.**
 - **Fallos silenciosos:** `qa-shop`, `qa-blog-panel`, `qa-security-panel`, `qa-captcha` y `qa-google` **omiten axe sin avisar** si falta `AXE_PATH`; `qa-apache` sale con 0 si faltan Apache y PHP-FPM. Un verde sin axe no demuestra accesibilidad.

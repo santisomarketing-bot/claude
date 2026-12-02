@@ -171,6 +171,18 @@ try {
       const bad = res.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
       ok(bad.length === 0, `accesibilidad (axe) a 1440 px: ${bad.length} problemas graves` + (bad.length ? ' — ' + bad.map((v) => `${v.id} (${v.nodes[0].target.join(' ')})`).join('; ') : ''));
     }
+    // cajón del presupuesto: cerrado no puede dejar nada enfocable (aviso de Lighthouse «ARIA hidden element must not be focusable or contain focusable elements»)
+    {
+      /** Estado del cajón del presupuesto: su `aria-hidden`, cuántos controles lleva y cuántos de ellos son enfocables (no `visibility:hidden`). */
+      const st = () => page.evaluate(() => { const d = document.querySelector('#quote-drawer'), f = [...d.querySelectorAll('button,a[href],input,select,textarea,[tabindex]')]; return { ariaHidden: d.getAttribute('aria-hidden'), total: f.length, visibles: f.filter((e) => getComputedStyle(e).visibility !== 'hidden').length }; });
+      let s = await st();
+      ok(s.ariaHidden === 'true' && s.total > 0 && s.visibles === 0, `cajón del presupuesto cerrado: aria-hidden y ${s.total} control(es), ${s.visibles} enfocable(s)`);
+      await page.evaluate(() => TV.openDrawer()); await page.waitForTimeout(450);
+      s = await st();
+      ok(s.ariaHidden === 'false' && s.visibles === s.total && await page.evaluate(() => document.activeElement.hasAttribute('data-close-quote')), 'cajón abierto: sus controles son enfocables y el foco va al botón de cerrar');
+      await page.keyboard.press('Escape'); await page.waitForTimeout(450);
+      s = await st(); ok(s.ariaHidden === 'true' && s.visibles === 0, 'cajón cerrado otra vez: de nuevo nada enfocable');
+    }
     await ctx.close();
     // móvil
     const mctx = await ctxOf(theme, 'es', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
