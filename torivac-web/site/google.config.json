@@ -1,5 +1,5 @@
 {
-  "_ayuda": "IDs de Google de grupotorivac.com. Son identificadores PÚBLICOS (salen en el código de cualquier web): no son claves ni contraseñas. Con todo vacío la web no carga nada de Google ni enseña aviso de cookies. Guía: docs/GOOGLE.md",
+  "_ayuda": "IDs de Google de grupotorivac.com. Son identificadores PÚBLICOS (salen en el código de cualquier web): no son claves ni contraseñas. Con todo vacío la web no carga nada de Google ni enseña aviso de cookies. LinkedIn Ads (Insight Tag): «linkedin.partner» y el ID de cada conversión. Guía: docs/GOOGLE.md",
   "ga4": "",
   "ads": "",
   "conversions": {
@@ -9,5 +9,12 @@
   "searchConsole": {
     "meta": "",
     "htmlFile": "googleccb259b505133e9f.html"
+  },
+  "linkedin": {
+    "partner": "",
+    "conversions": {
+      "quote": "",
+      "contact": ""
+    }
   }
 }

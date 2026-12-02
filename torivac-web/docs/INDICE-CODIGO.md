@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2467/2467 funciones descritas (100 %) · 247/247 archivos con cabecera.
+**Cobertura**: 2477/2477 funciones descritas (100 %) · 247/247 archivos con cabecera.
 
 
 ## `site/`
@@ -152,14 +152,14 @@ Secciones: `[COOKIES]`
 
 Secciones: `[GOOGLE]`
 
-- `s` (l. 25) — Texto limpio de un valor de configuración ('' si no es una cadena).
-- `normalize` (l. 31) — Lee y comprueba la configuración. Devuelve { cfg, errors }: cfg ya normalizado ({ ga4, ads, conv:{quote,contact}, meta, htmlFile }) y la lista de errores (vacía si todo está bien).
-- `loadGoogle` (l. 59) — Configuración efectiva de ESTA compilación.
-- `inactive` (l. 81) — Configuración sin nada activo.
-- `bootData` (l. 84) — Datos que lee consent.js (bloque <script type="application/json" id="tv-google">). Solo IDs públicos (los de arranque), el modo y si debe preguntar al servidor (`runtime`).
-- `verifyMeta` (l. 89) — Etiqueta meta de verificación de Search Console ('' si no hay token). Va en todas las páginas; no mide nada.
-- `verifyFileBody` (l. 94) — Contenido del archivo HTML de verificación de Search Console (Google lo exige exactamente así).
-- `cspHosts` (l. 100) — Orígenes de Google que la política de seguridad (CSP) debe dejar pasar, por directiva. Solo en modo «live» y solo los de lo que está configurado:
+- `s` (l. 27) — Texto limpio de un valor de configuración ('' si no es una cadena).
+- `normalize` (l. 33) — Lee y comprueba la configuración. Devuelve { cfg, errors }: cfg ya normalizado ({ ga4, ads, conv:{quote,contact}, li:{partner, conv:{quote,contact}}, meta, htmlFile }) y la lista de errores (vacía si todo está bien).
+- `loadGoogle` (l. 69) — Configuración efectiva de ESTA compilación.
+- `inactive` (l. 91) — Configuración sin nada activo.
+- `bootData` (l. 94) — Datos que lee consent.js (bloque <script type="application/json" id="tv-google">). Solo IDs públicos (los de arranque), el modo y si debe preguntar al servidor (`runtime`).
+- `verifyMeta` (l. 99) — Etiqueta meta de verificación de Search Console ('' si no hay token). Va en todas las páginas; no mide nada.
+- `verifyFileBody` (l. 104) — Contenido del archivo HTML de verificación de Search Console (Google lo exige exactamente así).
+- `cspHosts` (l. 110) — Orígenes de Google que la política de seguridad (CSP) debe dejar pasar, por directiva. Solo en modo «live» y solo los de lo que está configurado:
 
 ### `hosting.mjs`
 
@@ -2070,19 +2070,21 @@ Secciones: `[EMAIL]` · `[CONTROLADORES]` · `[COPIA]` · `[PRESUPUESTO]` · `[C
 
 ### `google.js`
 
-[GOOGLE] Ajustes de medición de Google (Analytics 4, Google Ads y la etiqueta de cada conversión) que el manager edita en el panel (Ajustes → Google) y que la web lee SIN recompilar. Se guardan en KV (clave `settings:google`, sin caducidad). Contrato único con el servidor PHP: docs/GOOGLE.md §11 (mismas reglas que site/lib/google.mjs y site/assets/js/consent.js). GET  /api/google            PÚBLICO: { ok, google:{ ga4, ads, conv:{ quote, contact } } } — solo IDs (salen en el código de cualquier web); conv = etiqueta COMPLETA y solo si está activada y hay ID de Ads.
+[GOOGLE] Ajustes de medición de Google (Analytics 4, Google Ads y la etiqueta de cada conversión) que el manager edita en el panel (Ajustes → Google) y que la web lee SIN recompilar. Se guardan en KV (clave `settings:google`, sin caducidad). Contrato único con el servidor PHP: docs/GOOGLE.md §11 (mismas reglas que site/lib/google.mjs y site/assets/js/consent.js). GET  /api/google            PÚBLICO: { ok, google:{ ga4, ads, conv:{ quote, contact }, li:{ partner, conv:{ quote, contact } } } } — solo IDs (salen en el código de cualquier web); conv = etiqueta COMPLETA y solo si está activada y hay ID de Ads;
 
 Secciones: `[GOOGLE]`
 
-- `blank` (l. 18) — Ajustes vacíos (nada que medir).
-- `isObj` (l. 20) — ¿Es `v` un objeto «normal» (no lista ni null)?
-- `loadSettings` (l. 23) — Ajustes guardados; si no hay o están dañados, los vacíos. Siempre con la forma completa y solo valores que cumplen las reglas (lo guardado a mano o por una versión vieja no se cuela).
-- `fullLabel` (l. 40) — Etiqueta COMPLETA (AW-…/etiqueta) a partir de lo guardado y del ID de Ads; '' si no se puede completar.
-- `publicView` (l. 46) — Lo que la web puede ver: IDs y etiquetas completas de las conversiones activadas (con ID de Ads).
-- `validate` (l. 56) — Valida el cuerpo del PUT → { settings } (normalizados, sin `updated`) o { error, field }.
-- `handlePublic` (l. 87) — GET /api/google (público): lo que necesita la web, con caché corta.
-- `handleGet` (l. 91) — GET /api/settings/google (manager): los ajustes tal como están guardados.
-- `handlePut` (l. 95) — PUT /api/settings/google (manager): valida, guarda con quién y cuándo y devuelve los ajustes; `raw` es el cuerpo ya leído (null si no era JSON válido).
+- `blank` (l. 19) — Ajustes vacíos (nada que medir).
+- `blankLi` (l. 21) — Ajustes de LinkedIn vacíos (ID de socio del Insight Tag e ID de cada conversión).
+- `isObj` (l. 23) — ¿Es `v` un objeto «normal» (no lista ni null)?
+- `loadSettings` (l. 26) — Ajustes guardados; si no hay o están dañados, los vacíos. Siempre con la forma completa y solo valores que cumplen las reglas (lo guardado a mano o por una versión vieja no se cuela).
+- `fullLabel` (l. 49) — Etiqueta COMPLETA (AW-…/etiqueta) a partir de lo guardado y del ID de Ads; '' si no se puede completar.
+- `publicView` (l. 55) — Lo que la web puede ver: IDs y etiquetas completas de las conversiones activadas (con ID de Ads).
+- `validate` (l. 68) — Valida el cuerpo del PUT → { settings } (normalizados, sin `updated`) o { error, field }.
+- `validateLi` (l. 104) — Valida el bloque `linkedin` del PUT → { linkedin } normalizado o { error, field: li_partner | li_quote | li_contact }.
+- `handlePublic` (l. 123) — GET /api/google (público): lo que necesita la web, con caché corta.
+- `handleGet` (l. 127) — GET /api/settings/google (manager): los ajustes tal como están guardados.
+- `handlePut` (l. 131) — PUT /api/settings/google (manager): valida, guarda con quién y cuándo y devuelve los ajustes; `raw` es el cuerpo ya leído (null si no era JSON válido).
 
 ### `index.js`
 
@@ -2472,6 +2474,8 @@ Secciones: `[PRUEBAS-GOOGLE]`
 
 - `body` (l. 10) — Cuerpo válido de ejemplo del PUT (se puede sobrescribir cualquier parte).
 - `pub` (l. 12) — La vista pública que ve un visitante.
+- `li` (l. 87) — Bloque `linkedin` válido de ejemplo del PUT.
+- `put` (l. 123) — Guarda los ajustes de Google como el manager (PUT /api/settings/google) y devuelve la respuesta.
 
 ### `helpers.js`
 
@@ -3041,18 +3045,20 @@ Secciones: `[DIAG]`
 
 ### `GoogleSettings.php`
 
-[GOOGLE-SETTINGS] Ajustes de medición de Google (Analytics 4, Google Ads y la etiqueta de cada conversión) que el manager edita en el panel (Ajustes → Google) y que la web lee SIN recompilar. Se guardan en el almacén (clave `settings:google`, sin caducidad). Contrato único con el Worker: docs/GOOGLE.md §11 (mismas reglas que site/lib/google.mjs y site/assets/js/consent.js). GET  /api/google            PÚBLICO: { ok, google:{ ga4, ads, conv:{ quote, contact } } } — solo IDs (salen en el código de cualquier web); conv = etiqueta COMPLETA y solo si está activada y hay ID de Ads.
+[GOOGLE-SETTINGS] Ajustes de medición de Google (Analytics 4, Google Ads y la etiqueta de cada conversión) que el manager edita en el panel (Ajustes → Google) y que la web lee SIN recompilar. Se guardan en el almacén (clave `settings:google`, sin caducidad). Contrato único con el Worker: docs/GOOGLE.md §11 (mismas reglas que site/lib/google.mjs y site/assets/js/consent.js). GET  /api/google            PÚBLICO: { ok, google:{ ga4, ads, conv:{ quote, contact }, li:{ partner, conv:{ quote, contact } } } } — solo IDs (salen en el código de cualquier web); conv = etiqueta COMPLETA y solo si está activada y hay ID de Ads;
 
 Secciones: `[GOOGLE-SETTINGS]`
 
-- `blank` (l. 26) — Ajustes vacíos (nada que medir).
-- `load` (l. 32) — Ajustes guardados; si no hay o están dañados, los vacíos. Siempre con la forma completa y solo valores que cumplen las reglas (lo guardado a mano o por una versión vieja no se cuela).
-- `fullLabel` (l. 50) — Etiqueta COMPLETA (AW-…/etiqueta) a partir de lo guardado y del ID de Ads; '' si no se puede completar.
-- `publicView` (l. 57) — Lo que la web puede ver: IDs y etiquetas completas de las conversiones activadas (con ID de Ads).
-- `validate` (l. 72) — Valida el cuerpo del PUT y devuelve ['settings' => ajustes normalizados (sin `updated`)] o ['error' => castellano, 'field' => ga4|ads|conversions.quote|conversions.contact].
-- `handlePublic` (l. 107) — GET /google (público): lo que necesita la web, con caché corta.
-- `handleGet` (l. 113) — GET /settings/google (manager): los ajustes tal como están guardados.
-- `handlePut` (l. 119) — PUT /settings/google (manager): valida, guarda con quién y cuándo, lo anota en Actividad y devuelve los ajustes.
+- `blank` (l. 29) — Ajustes vacíos (nada que medir).
+- `blankLi` (l. 35) — Ajustes de LinkedIn vacíos.
+- `load` (l. 41) — Ajustes guardados; si no hay o están dañados, los vacíos. Siempre con la forma completa y solo valores que cumplen las reglas (lo guardado a mano o por una versión vieja no se cuela).
+- `fullLabel` (l. 66) — Etiqueta COMPLETA (AW-…/etiqueta) a partir de lo guardado y del ID de Ads; '' si no se puede completar.
+- `publicView` (l. 73) — Lo que la web puede ver: IDs y etiquetas completas de las conversiones activadas (con ID de Ads).
+- `validate` (l. 94) — Valida el cuerpo del PUT y devuelve ['settings' => ajustes normalizados (sin `updated`; sin `linkedin` si el cuerpo no lo traía)] o ['error' => castellano, 'field' => ga4|ads|conversions.quote|conversions.contact|li_partner|li_quote|li_contact].
+- `validateLi` (l. 139) — Valida el bloque `linkedin` del PUT → ['linkedin' => normalizado] o ['error', 'field' => li_partner|li_quote|li_contact].
+- `handlePublic` (l. 160) — GET /google (público): lo que necesita la web, con caché corta.
+- `handleGet` (l. 166) — GET /settings/google (manager): los ajustes tal como están guardados.
+- `handlePut` (l. 172) — PUT /settings/google (manager): valida, guarda con quién y cuándo, lo anota en Actividad y devuelve los ajustes.
 
 ### `Http.php`
 
@@ -3682,6 +3688,10 @@ Pruebas de los ajustes de Google del panel (GoogleSettings.php): validación de 
 - `test_google_vista_publica` (l. 78) — La vista pública solo trae etiquetas completas de conversiones activadas y con ID de Ads.
 - `test_google_load_ignora_basura` (l. 91) — Lo dañado o manipulado en el almacén no se cuela: load() solo devuelve valores que cumplen las reglas.
 - `test_google_rutas_y_permisos` (l. 105) — Rutas: la lectura pública no pide sesión; ver y guardar es solo de managers; un propietario recibe 403 y sin sesión 401; guardar queda en Actividad.
+- `gs_li` (l. 135) — Bloque `linkedin` válido de ejemplo del PUT.
+- `test_linkedin_validacion` (l. 141) — LinkedIn: acepta cifras, una conversión exige el ID de socio y lo raro se rechaza diciendo el campo.
+- `test_linkedin_vista_y_basura` (l. 159) — LinkedIn: la vista pública solo trae el ID de cada conversión si está activada y hay ID de socio; lo dañado en el almacén no se cuela.
+- `test_linkedin_rutas` (l. 175) — LinkedIn: el manager lo guarda y la web lo recibe; un panel antiguo (sin linkedin) no lo borra; un rechazo no toca nada; vaciar lo apaga; queda en Actividad.
 
 ### `HostingTest.php`
 
