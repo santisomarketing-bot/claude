@@ -102,15 +102,19 @@
   // ───────────────────────────────────────── [LANG] detección por navegador + selector manual
   // Reglas: 1) la elección MANUAL (clic en ES/EN/FR/DE) manda siempre y se recuerda.
   //         2) sin elección guardada, en la primera visita se usa el idioma del navegador: si hay versión en ese idioma se redirige a la página equivalente.
-  //         3) la redirección automática ocurre una sola vez por visitante y SOLO desde una página en español (la versión por defecto, sin prefijo);
-  //            quien llega a /en/, /fr/ o /de/ ya ha elegido idioma (enlace compartido, buscador): ahí solo se ofrece un aviso (cambiar / mantener).
+  //         3) la redirección automática ocurre una sola vez por visitante y SOLO desde la PORTADA en español (la versión por defecto, sin prefijo).
+  //            En cualquier otra página (una ficha, un artículo: casi siempre se llega desde un buscador o un enlace) y en /en/, /fr/ o /de/ solo se ofrece un aviso (cambiar / mantener).
+  //         4) los RASTREADORES (Googlebot, Bing, auditorías…) nunca se redirigen ni ven el aviso: renderizan en inglés y, si una URL en castellano saltara a /en/, Google vería el contenido inglés bajo la URL española.
   var SITE_LANGS = ['es', 'en', 'fr', 'de'];
   /** Lee la clave `k` de localStorage (sin `v`) o la guarda (con `v`); si el almacenamiento falla, devuelve null. */
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   /** Primer idioma preferido del navegador que exista en la web (es, en, fr, de); null si ninguno. */
   function browserLang() { var arr = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']); for (var i = 0; i < arr.length; i++) { var c = String(arr[i]).toLowerCase().slice(0, 2); if (SITE_LANGS.indexOf(c) >= 0) return c; } return null; }
   $$('[data-set-lang]').forEach(function (a) { a.addEventListener('click', function () { store('tv_lang', a.getAttribute('data-set-lang')); store('tv_lang_src', 'manual'); }); });
+  /** ¿Es un rastreador (buscador, vista previa, auditoría de rendimiento)? Esos no se redirigen por idioma ni guardan preferencias: ven cada URL tal cual es. */
+  var IS_BOT = /bot|crawl|spider|slurp|lighthouse|pagespeed|inspectiontool|facebookexternalhit/i.test(navigator.userAgent || '');
   (function detect() {
+    if (IS_BOT) return;
     var pref = store('tv_lang'), src = store('tv_lang_src');
     var q = location.search || '';
     if (/nolang/.test(q) || document.documentElement.classList.contains('embed')) return;                      // dentro del panel (?embed=1) no se cambia de idioma ni se guarda nada: el panel está en castellano y la página no debe perder ?embed=1 ni la sesión
@@ -119,7 +123,7 @@
     if (!bl) return;
     if (!store('tv_lang_auto_done')) {                                                  // primera visita: redirección automática (una vez)
       store('tv_lang_auto_done', '1'); store('tv_lang', bl); store('tv_lang_src', 'auto');
-      if (lang === 'es' && bl !== lang && window.TV_PATHS.home[bl]) { location.replace(window.TV_PATHS.home[bl]); return; }
+      if (lang === 'es' && bl !== lang && document.body.getAttribute('data-path') === '/' && window.TV_PATHS.home[bl]) { location.replace(window.TV_PATHS.home[bl]); return; }   // solo la portada; el resto de páginas recibe el aviso (abajo)
     }
     if (bl !== lang && !sessionStorage.getItem('tv_lang_dismiss')) offer(bl);
   })();

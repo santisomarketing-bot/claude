@@ -18,8 +18,8 @@ const ok = (c, m) => { if (!c) { fails++; console.error('  ✗ ' + m); } else co
 const pathOf = (p) => new URL(p.url()).pathname.replace(/index\.html$/, '');   // los enlaces del sitio terminan en index.html (funcionan también por file://)
 
 // idioma del navegador → se simula con locale + navigator.languages (Playwright solo fija el primero)
-async function visitor(languages, { storage } = {}) {
-  const ctx = await browser.newContext({ locale: languages[0], viewport: { width: 1280, height: 900 } });
+async function visitor(languages, { storage, userAgent } = {}) {
+  const ctx = await browser.newContext({ locale: languages[0], viewport: { width: 1280, height: 900 }, ...(userAgent ? { userAgent } : {}) });
   await ctx.addInitScript(([langs]) => { Object.defineProperty(navigator, 'languages', { get: () => langs }); Object.defineProperty(navigator, 'language', { get: () => langs[0] }); }, [languages]);
   if (storage) await ctx.addInitScript(([kv]) => { try { for (const [k, v] of Object.entries(kv)) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); } catch (e) { /* ignorar */ } }, [storage]);
   const page = await ctx.newPage();
@@ -70,11 +70,23 @@ console.log('\n3) idioma no soportado o lista con preferencia secundaria');
   ok(pathOf(page) === '/' && !(await page.locator('#lang-banner').isVisible()), 'es-AR: español, sin aviso');
   await ctx.close(); }
 
-console.log('\n4) página interior: redirige a la EQUIVALENTE, no a la portada');
+console.log('\n4) página interior en castellano con navegador en inglés: NO redirige; ofrece el aviso con el enlace a la EQUIVALENTE');
 { const { ctx, page } = await visitor(['en-US', 'en']);
-  await page.goto(base + '/presupuesto/'); await page.waitForURL(/\/en\/quote\//, { timeout: 5000 }).catch(() => {}); await settle(page);
-  ok(pathOf(page) === '/en/quote/', `/presupuesto/ → ${pathOf(page)}`);
+  await page.goto(base + '/presupuesto/'); await settle(page);
+  ok(pathOf(page) === '/presupuesto/', `/presupuesto/ se queda donde está (${pathOf(page)})`);
+  ok(await page.locator('#lang-banner').isVisible(), 'y muestra el aviso en inglés');
+  ok(/\/en\/quote\/(index\.html)?$/.test((await page.locator('[data-lang-go]').getAttribute('href')) || ''), 'cuyo botón lleva a la página EQUIVALENTE (/en/quote/), no a la portada');
   await ctx.close(); }
+
+console.log('\n4b) rastreadores (Googlebot): nunca se redirigen, no ven el aviso y no guardan nada (si no, Google vería el contenido inglés bajo la URL española)');
+{ const GB = 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
+  for (const [langs, url, quiero] of [[['en-US', 'en'], '/', '/'], [['en-US', 'en'], '/presupuesto/', '/presupuesto/'], [['fr-FR', 'fr'], '/', '/'], [['de-DE', 'de'], '/presupuesto/', '/presupuesto/']]) {
+    const { ctx, page } = await visitor(langs, { userAgent: GB });
+    await page.goto(base + url); await settle(page); await page.waitForTimeout(400);
+    ok(pathOf(page) === quiero, `Googlebot con navegador ${langs[0]}: ${url} se queda en ${url} (${pathOf(page)})`);
+    ok(!(await page.locator('#lang-banner').isVisible()) && (await ls(page, 'tv_lang')) === null, '   sin aviso y sin preferencia guardada');
+    await ctx.close(); }
+}
 
 console.log('\n5) enlace directo a otro idioma con navegador distinto: se respeta y se avisa');
 { const { ctx, page } = await visitor(['en-US', 'en']);

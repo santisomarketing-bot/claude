@@ -741,12 +741,12 @@ Secciones: `[APP]` · `[UTIL]` · `[MENU]` · `[DRAWER]` · `[FAB]` · `[LANG]` 
 - `closeDrawer` (l. 51) — Cierra el cajón del presupuesto y el velo, y devuelve el foco al elemento que lo abrió.
 - `renderDrawer` (l. 59) — Pinta el cajón: líneas con miniatura, cantidades y total, o el aviso de presupuesto vacío con enlace a la página.
 - `refreshCounts` (l. 92) — Actualiza los contadores [data-quote-count] con el total de unidades del presupuesto.
-- `store` (l. 109) — Lee la clave `k` de localStorage (sin `v`) o la guarda (con `v`); si el almacenamiento falla, devuelve null.
-- `browserLang` (l. 111) — Primer idioma preferido del navegador que exista en la web (es, en, fr, de); null si ninguno.
-- `offer` (l. 127) — Muestra el aviso para cambiar al idioma `target` (en ese idioma): «cambiar» fija la elección y «mantener» conserva la actual.
-- `paint` (l. 144) — Muestra los selectores (sin JS no hay botones inútiles) y marca como pulsado el del aspecto activo.
-- `setOpen` (l. 158) — Abre o cierra el panel de categorías (y lo anuncia a los lectores de pantalla).
-- `stamp` (l. 171) — Pinta la marca «DEMO» (solo con precios de demostración) y la fecha de los precios.
+- `store` (l. 110) — Lee la clave `k` de localStorage (sin `v`) o la guarda (con `v`); si el almacenamiento falla, devuelve null.
+- `browserLang` (l. 112) — Primer idioma preferido del navegador que exista en la web (es, en, fr, de); null si ninguno.
+- `offer` (l. 131) — Muestra el aviso para cambiar al idioma `target` (en ese idioma): «cambiar» fija la elección y «mantener» conserva la actual.
+- `paint` (l. 148) — Muestra los selectores (sin JS no hay botones inútiles) y marca como pulsado el del aspecto activo.
+- `setOpen` (l. 162) — Abre o cierra el panel de categorías (y lo anuncia a los lectores de pantalla).
+- `stamp` (l. 175) — Pinta la marca «DEMO» (solo con precios de demostración) y la fecha de los precios.
 
 ### `captcha.js`
 
