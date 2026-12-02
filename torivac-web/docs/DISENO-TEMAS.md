@@ -110,8 +110,8 @@ node site/build.mjs --base=https://dominio --theme=clasico          # producció
 node site/build.mjs --base=https://dominio --theme=original         # producción: solo Original (la web actual; dos capas, sin las fuentes de Ficha técnica)
 node site/build.mjs --base=https://dominio --theme-switch           # producción con selector en el pie
 python3 -I scripts/package_cpanel.py --base=https://pruebas.dominio --staging                 # pruebas: Ficha técnica + selector
-python3 -I scripts/package_cpanel.py --base=https://www.dominio --theme=clasico               # producción en Clásico
-python3 -I scripts/package_cpanel.py --base=https://www.dominio --theme=original              # producción en Original
+python3 -I scripts/package_cpanel.py --base=https://dominio --theme=clasico               # producción en Clásico
+python3 -I scripts/package_cpanel.py --base=https://dominio --theme=original              # producción en Original
 ```
 
 | Bandera | Efecto |

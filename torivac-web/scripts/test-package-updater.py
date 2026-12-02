@@ -57,6 +57,14 @@ with tempfile.TemporaryDirectory() as td:
     o3 = d / "act3.zip"; r3 = U.main([f"--from={A}", f"--to={B2}", f"--out={o3}", "--sin-htaccess"])
     t(r3 == 0 and ".htaccess" not in nombres(o3), "con --sin-htaccess no entra aunque haya cambiado")
 
+    # sobrantes: lo que el paquete publicado tenía y el nuevo ya no lleva no se borra, pero se avisa
+    import contextlib, io
+    A3 = zip_de(d / "A3.zip", dict(base, **{"vieja/index.html": "pagina que desaparece"}))
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        r4 = U.main([f"--from={A3}", f"--to={B}", f"--out={d / 'act4.zip'}"])
+    t(r4 == 0 and "vieja/index.html" in buf.getvalue() and "NO los borra" in buf.getvalue(), "los sobrantes se avisan (no se borran) y la actualización sigue siendo válida")
+
     # lo que vive solo en el servidor: el paquete nuevo no puede llevarlo
     for malo in ("api/config.php", ".well-known/pki-validation/x.txt", "wp-content/uploads/a.pdf", "api/storage/x.json", ".env"):
         Bm = zip_de(d / "Bm.zip", dict(nuevo, **{malo: "x"}))

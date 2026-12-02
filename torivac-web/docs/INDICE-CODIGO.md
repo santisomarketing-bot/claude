@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2484/2484 funciones descritas (100 %) · 250/250 archivos con cabecera.
+**Cobertura**: 2489/2489 funciones descritas (100 %) · 251/251 archivos con cabecera.
 
 
 ## `site/`
@@ -1243,13 +1243,13 @@ Sesión 1 · Mapa de traducciones y lotes de trabajo (determinista).    python3 
 
 [PACKAGE-UPDATER] «Actualizador»: un .zip con SOLO los ficheros que cambian entre dos paquetes de producción (el que ya está subido y el nuevo).  Para qué sirve. Extraer el paquete completo encima de la web publicada es seguro (no lleva `api/config.php`, ni la carpeta de datos, ni `.well-known/`), pero sustituye cientos de ficheros y,
 
-- `sha` (l. 31) — Huella SHA-256 de unos bytes.
-- `contenido` (l. 36) — { nombre: (ZipInfo, bytes) } de todos los ficheros (no carpetas) de un .zip; los nombres con `..` o absolutos se rechazan.
-- `prohibido` (l. 53) — ¿Es un fichero que nunca debe viajar en un paquete ni en un actualizador?
-- `elegir` (l. 61) — (nombres a incluir, nombres sin tocar, aviso o '') comparando byte a byte: lo nuevo y lo distinto; el `.htaccess` y `robots.txt` solo si cambiaron (y no con --sin-htaccess).
-- `escribir` (l. 75) — Escribe el .zip del actualizador: orden alfabético, compresión máxima, y fecha y permisos de cada fichero copiados del paquete nuevo.
-- `simular` (l. 87) — Extrae el paquete antiguo, el actualizador encima, y devuelve (ficheros distintos del paquete nuevo, ficheros que sobran).
-- `main` (l. 101) — Lee los argumentos, elige los ficheros, escribe el .zip, lo verifica (y simula la actualización con --from) y cuenta el resultado.
+- `sha` (l. 33) — Huella SHA-256 de unos bytes.
+- `contenido` (l. 38) — { nombre: (ZipInfo, bytes) } de todos los ficheros (no carpetas) de un .zip; los nombres con `..` o absolutos se rechazan.
+- `prohibido` (l. 55) — ¿Es un fichero que nunca debe viajar en un paquete ni en un actualizador?
+- `elegir` (l. 63) — (nombres a incluir, nombres sin tocar, aviso o '') comparando byte a byte: lo nuevo y lo distinto; el `.htaccess` y `robots.txt` solo si cambiaron (y no con --sin-htaccess).
+- `escribir` (l. 77) — Escribe el .zip del actualizador: orden alfabético, compresión máxima, y fecha y permisos de cada fichero copiados del paquete nuevo.
+- `simular` (l. 89) — Extrae el paquete antiguo, el actualizador encima, y devuelve (ficheros distintos del paquete nuevo, ficheros que sobran).
+- `main` (l. 103) — Lee los argumentos, elige los ficheros, escribe el .zip, lo verifica (y simula la actualización con --from) y cuenta el resultado.
 
 ### `pdf_jobs.py`
 
@@ -1291,9 +1291,10 @@ Sesión 1 · Preparación determinista para el análisis.    python3 -I scripts/
 
 [RESTORE-PDFS] Recupera `data/raw/pdf` (los PDF técnicos de la web original), que NO está en git.  Sin esa carpeta el build no puede empaquetar las fichas técnicas: los enlaces quedan apuntando a /wp-content/uploads de la web antigua y, retirado WordPress, dan 404.
 
-- `sha256` (l. 28) — Huella sha256 de un archivo.
-- `download` (l. 37) — Descarga `url` en `out` con curl (usa el proxy y los certificados del entorno); True si responde 200 y el archivo no está vacío.
-- `main` (l. 43) — Recorre el manifiesto, descarga lo que falta, verifica el sha256 y cuenta el resultado.
+- `sha256` (l. 35) — Huella sha256 de un archivo.
+- `download` (l. 44) — Descarga `url` en `out` con curl (usa el proxy y los certificados del entorno); True si responde 200 y el archivo no está vacío.
+- `traer` (l. 50) — Deja en `tmp` el PDF `name` desde una fuente: una carpeta local (se busca por nombre en ella y en sus subcarpetas) o una URL http(s) de una carpeta; True si lo consiguió.
+- `main` (l. 64) — Recorre el manifiesto, obtiene lo que falta, verifica el sha256 y cuenta el resultado.
 
 ### `secret_scan.py`
 
@@ -1351,6 +1352,13 @@ Trocea una captura alta en bandas visualizables: python3 -I scripts/slice.py in.
 - `t` (l. 17) — Anota una comprobación: correcta, o fallo con su mensaje.
 - `zip_de` (l. 27) — Crea un .zip de juguete con {nombre: texto}.
 - `nombres` (l. 35) — Nombres de los ficheros de un .zip, ordenados.
+
+### `test-restore-pdfs.py`
+
+[TEST-RESTORE-PDFS] Pruebas de scripts/restore_pdfs.py con un manifiesto de juguete (sin red): obtener desde una carpeta local (también en subcarpetas), rechazar un PDF cuyo sha256 no coincide, no exigir los de más de 14 MB salvo con --todos, y --check.  python3 -I scripts/test-restore-pdfs.py
+
+- `t` (l. 18) — Anota una comprobación: correcta, o fallo con su mensaje.
+- `sha` (l. 28) — Huella SHA-256 de unos bytes.
 
 ### `ux_proposals.py`
 
@@ -1928,15 +1936,17 @@ Secciones: `[TEST-TERMINOLOGY]`
 
 [VERIFY-PRODUCTION] Comprobación de una web YA PUBLICADA, con la web real (no con la compilación local). Se pasa después de cada despliegue y sirve para cualquier dominio de este proyecto. node scripts/verify-production.mjs --base=https://grupotorivac.com [--zip=entrega/paquete.zip] [--sample=60] [--no-browser] --zip      el paquete que se subió: se comprueba que la versión de app.js publicada es la de ese paquete (por la huella ?v=, no por los bytes: el hosting puede minificar el JavaScript).
 
-Secciones: `[VERIFY-PRODUCTION]` · `[HTTP]` · `[CABECERAS]` · `[SITEMAP]` · `[IDIOMA]` · `[GOOGLE]`
+Secciones: `[VERIFY-PRODUCTION]` · `[HTTP]` · `[CABECERAS]` · `[SITEMAP]` · `[IDIOMA]` · `[GOOGLE]` · `[REDIRECCIONES]`
 
-- `arg` (l. 22) — Valor del argumento `--k=valor` de la línea de comandos (`d` si no se dio).
-- `ok` (l. 28) — Anota una comprobación: ✓, o ✗ con su mensaje (y suma un fallo).
-- `nota` (l. 30) — Anota algo que merece atención pero no es un fallo.
-- `curl` (l. 33) — Una petición con curl → { code, redirect, type, body, headers }; `follow` sigue redirecciones; `head` pide solo cabeceras; `ua` fija el user-agent.
-- `header` (l. 41) — Valor de una cabecera (en minúsculas) de la respuesta; '' si no está.
-- `pedir` (l. 68) — Pide `urls` de 12 en 12 con curl y devuelve [[url, código]].
-- `visita` (l. 91) — Abre `url` con el idioma de navegador `locale` (y el user-agent de Googlebot si `bot`) y devuelve { path, lang, banner, reqs, errs, page, ctx } tras dejar actuar al JavaScript.
+- `arg` (l. 23) — Valor del argumento `--k=valor` de la línea de comandos (`d` si no se dio).
+- `ok` (l. 29) — Anota una comprobación: ✓, o ✗ con su mensaje (y suma un fallo).
+- `nota` (l. 31) — Anota algo que merece atención pero no es un fallo.
+- `curl` (l. 34) — Una petición con curl → { code, redirect, type, body, headers }; `follow` sigue redirecciones; `head` pide solo cabeceras; `ua` fija el user-agent.
+- `header` (l. 42) — Valor de una cabecera (en minúsculas) de la respuesta; '' si no está.
+- `pedir` (l. 69) — Pide `urls` de 12 en 12 con curl y devuelve [[url, código]].
+- `htaccessDe` (l. 79) — Lee del paquete el texto del `.htaccess` ('' si no se puede).
+- `pedirSinSeguir` (l. 81) — Pide `urls` con curl, 12 a la vez y SIN seguir redirecciones, y devuelve Map(url → { code, redirect }).
+- `visita` (l. 119) — Abre `url` con el idioma de navegador `locale` (y el user-agent de Googlebot si `bot`) y devuelve { path, lang, banner, reqs, errs, page, ctx } tras dejar actuar al JavaScript.
 
 ### `qa-all.sh`
 

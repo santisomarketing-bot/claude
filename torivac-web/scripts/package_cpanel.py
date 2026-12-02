@@ -3,7 +3,7 @@
 (El nombre del script es histórico: el paquete es el mismo para cualquier hosting con Apache y PHP 7.4+.)
 
   python3 -I scripts/package_cpanel.py --base=https://pruebas.grupotorivac.com --staging     # subdominio/dominio de PRUEBAS (noindex, sin robots)
-  python3 -I scripts/package_cpanel.py --base=https://www.grupotorivac.com                    # producción
+  python3 -I scripts/package_cpanel.py --base=https://grupotorivac.com                        # producción (el dominio tal como se publica: en Torivac, sin www)
 Opciones:  --out=entrega (carpeta de salida) · --keep (deja también la carpeta sin comprimir) · --embed-prices (permite precios dentro de la web; NO recomendado)
            --theme=ficha|clasico|original (aspecto por defecto; ficha = «Ficha técnica», el nuevo; original = la web actual de grupotorivac.com) · --theme-switch / --no-theme-switch (botones para que quien visita elija aspecto:
            por defecto SÍ en pruebas, para que el cliente compare, y NO en producción, donde se publica uno solo)

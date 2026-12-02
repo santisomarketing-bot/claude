@@ -9,9 +9,10 @@
 //   [SITEMAP]   sin URL repetidas y TODAS responden 200 (una redirección o un 404 en el sitemap es un error de SEO).
 //   [IDIOMA]    Googlebot (que renderiza en inglés) se queda en cada URL en castellano; una persona con navegador en inglés salta a /en/ solo desde la portada y en una página interior solo ve el aviso.
 //   [GOOGLE]    sin consentimiento (o rechazando) NO sale ninguna petición a Google; al aceptar cargan las etiquetas configuradas en el panel y no hay errores de CSP (p. ej. dominios sin comodín).
+//   [REDIRECCIONES] (con --zip) las URL antiguas del `.htaccess` del paquete (las de texto literal y las de los PDF de /wp-content/uploads) responden 301 al destino que dice el `.htaccess`, y los PDF de destino existen (200).
 //   [VERSIÓN]   (con --zip) la versión de app.js publicada es la del paquete subido.
 // Sale con 0 si todo está bien y con 1 si algo falla. Las peticiones HTTP usan curl (respeta el proxy del entorno); el navegador es Playwright (ya en el proyecto).
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -72,6 +73,33 @@ async function pedir(urls) {
 }
 const codes = await pedir(muestra), malos = codes.filter(([, c]) => c !== '200');
 ok(!malos.length, `${muestra.length} URL del sitemap responden 200${malos.length ? ' — fallan: ' + malos.slice(0, 5).map(([u, c]) => `${c} ${u.replace(BASE, '')}`).join(' · ') : ''}`);
+
+// ───────────────────────────────────────── [REDIRECCIONES]
+/** Lee del paquete el texto del `.htaccess` ('' si no se puede). */
+const htaccessDe = (zip) => spawnSync('python3', ['-I', '-c', 'import zipfile,sys; sys.stdout.write(zipfile.ZipFile(sys.argv[1]).read(".htaccess").decode())', zip], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).stdout || '';
+/** Pide `urls` con curl, 12 a la vez y SIN seguir redirecciones, y devuelve Map(url → { code, redirect }). */
+async function pedirSinSeguir(urls, head = false) {
+  const res = new Map(); let i = 0;
+  await Promise.all(Array.from({ length: 12 }, async () => { while (i < urls.length) { const u = urls[i++]; res.set(u, await new Promise((ok2) => { const c = spawn('curl', ['-sS', '-m', '40', '-o', '/dev/null', ...(head ? ['-I'] : []), '-w', '%{http_code}|%{redirect_url}', u]); let o = ''; c.stdout.on('data', (d) => { o += d; }); c.on('close', () => { const [code, redirect] = o.split('|'); ok2({ code: +code, redirect: redirect || '' }); }); })); } }));
+  return res;
+}
+if (ZIP) {
+  console.log('\n[REDIRECCIONES]');
+  const ht = htaccessDe(ZIP), lines = ht.split('\n').map((l) => l.trim()).filter((l) => l.startsWith('RedirectMatch 301 '));
+  const literales = [], pdfs = [];
+  for (const l of lines) {
+    const m = /^RedirectMatch 301 \^(\S+?)(\/\?)?\$ (\S+)$/.exec(l); if (!m) continue;
+    const [, patron, , destino] = m, pdf = /^\/wp-content\/uploads\/\.\+\/(.+)\\\.pdf$/.exec(patron);
+    if (pdf) pdfs.push([`/wp-content/uploads/2025/02/${pdf[1].replace(/\\(.)/g, '$1')}.pdf`, destino]);
+    else if (!/[\\()[\]*+?|{}.]/.test(patron)) literales.push([patron, destino]);
+  }
+  ok(lines.length > 0, `${lines.length} redirecciones 301 en el .htaccess del paquete (${literales.length} de URL y ${pdfs.length} de PDF antiguos)`);
+  const r1 = await pedirSinSeguir([...literales, ...pdfs].map(([o]) => BASE + o)), mal = [];
+  for (const [o, d] of [...literales, ...pdfs]) { const r = r1.get(BASE + o); if (r.code !== 301 || r.redirect !== BASE + d) mal.push(`${o} → ${r.code} ${r.redirect.replace(BASE, '')} (esperado ${d})`); }
+  ok(!mal.length, `${literales.length + pdfs.length} URL antiguas redirigen 301 al destino del .htaccess${mal.length ? ' — fallan: ' + mal.slice(0, 4).join(' · ') : ''}`);
+  const r2 = await pedirSinSeguir(pdfs.map(([, d]) => BASE + d), true), sinPdf = pdfs.filter(([, d]) => r2.get(BASE + d).code !== 200).map(([, d]) => d);
+  ok(!sinPdf.length, `${pdfs.length} PDF de destino en /assets/pdf/ responden 200${sinPdf.length ? ' — faltan: ' + sinPdf.slice(0, 4).join(' · ') : ''}`);
+}
 
 // ───────────────────────────────────────── [VERSIÓN]
 if (ZIP) {

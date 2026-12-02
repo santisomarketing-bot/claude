@@ -2,7 +2,7 @@
 // [AUDIT-I18N] Lista, por idioma, los textos de interfaz que escribió el proyecto (los de site/lib/i18n.mjs) y que NO existen tal cual en la web original, para que alguien que domine
 // cada idioma los valide antes de publicar. Los textos del contenido (fichas, páginas, entradas, menús y pie) vienen de la web original sin tocar y no pasan por aquí.
 //   node scripts/audit_i18n.mjs            reescribe docs/TEXTOS-DE-INTERFAZ.md
-//   node scripts/audit_i18n.mjs --check    no escribe nada; sale con 1 si el documento está desfasado respecto a i18n.mjs o a la web original
+//   node scripts/audit_i18n.mjs --check    no escribe nada; sale con 1 si el documento está desfasado respecto a i18n.mjs o a la web original, o si algún texto no está en los cuatro idiomas
 // Un texto cuenta como «de la web original» si aparece tal cual (sin mayúsculas ni comillas tipográficas) en alguna página, ficha o categoría de ESE idioma.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -80,6 +80,10 @@ function build() {
 
 const text = build();
 if (process.argv.includes('--check')) {
+  // Huecos de idioma: cada clave de i18n.mjs tiene que traer texto (no vacío) en es, en, fr y de.
+  const huecos = Object.keys(T).flatMap((k) => LANGS.filter((l) => typeof T[k][l] !== 'string' || !T[k][l].trim()).map((l) => `${k} (${l})`));
+  if (huecos.length) { console.error(`✗ textos de interfaz sin traducir: ${huecos.slice(0, 8).join(', ')}${huecos.length > 8 ? ` y ${huecos.length - 8} más` : ''}`); process.exit(1); }
+  console.log(`✓ ${Object.keys(T).length} textos de interfaz con es, en, fr y de`);
   const have = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
   if (have !== text) { console.error('✗ docs/TEXTOS-DE-INTERFAZ.md está desfasado: ejecuta `node scripts/audit_i18n.mjs`'); process.exit(1); }
   console.log('✓ docs/TEXTOS-DE-INTERFAZ.md al día');

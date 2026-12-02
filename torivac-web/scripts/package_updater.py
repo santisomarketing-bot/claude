@@ -10,8 +10,10 @@ si son idénticos** (así lo que hay en el servidor no se toca). Con `--sin-htac
 
 Garantías (las comprueba el propio script antes de dar el .zip por bueno):
   · Nunca entra nada de lo que vive solo en el servidor: `api/config.php`, `.well-known/`, `wp-content/`, `api/storage/`, `torivac-datos/`, ni ficheros ocultos que no sean el `.htaccess`.
-  · Con `--from`, SIMULA la actualización: extrae el paquete antiguo, extrae el actualizador encima y comprueba que el resultado es idéntico, byte a byte, al paquete nuevo (0 distintos, 0 sobrantes).
+  · Con `--from`, SIMULA la actualización: extrae el paquete antiguo, extrae el actualizador encima y comprueba que el resultado es idéntico, byte a byte, al paquete nuevo (0 distintos; los sobrantes se avisan, no se borran).
   · Integridad del .zip (CRC) y orden determinista; las fechas y permisos de cada fichero se copian del paquete nuevo.
+Lo que el paquete nuevo ya no lleva (sobrantes) no se borra del servidor: el actualizador solo añade y sustituye, y los avisa en la salida.
+Compara un paquete con otro, NO con lo que hay en el servidor: si alguien retocó a mano un fichero que sí cambia entre los dos paquetes, el actualizador lo sobrescribe.
 Sale con 0 si todo va bien y con 1 si algo no cuadra (en ese caso no deja el .zip). Probado en scripts/test-package-updater.py (paso de qa-all.sh).
 """
 import argparse
@@ -153,6 +155,8 @@ def main(argv=None) -> int:
     print(f"  simulación (publicado + actualizador) frente al paquete nuevo: {len(distintos)} distintos · {len(sobran)} sobrantes · SHA-256 {sha(out.read_bytes())}")
     if aviso:
         print("  ⚠", aviso)
+    if sobran:                                                                  # ficheros del paquete antiguo que el nuevo ya no lleva: el actualizador no los borra
+        print(f"  ⚠ {len(sobran)} fichero(s) del paquete publicado ya no existen en el nuevo y el actualizador NO los borra (no molestan; se pueden quitar a mano): {', '.join(sobran[:5])}{' …' if len(sobran) > 5 else ''}")
     return 0
 
 

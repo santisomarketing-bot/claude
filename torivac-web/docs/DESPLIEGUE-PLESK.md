@@ -108,7 +108,7 @@ Igual que en cPanel ([paso 10](DESPLIEGUE-CPANEL.md#10-comprobar)): URL clave, *
 
 ## Cuando se pase a cPanel
 
-1. **Paquete nuevo** con la URL final y sin `--staging`: `python3 -I scripts/package_cpanel.py --base=https://www.grupotorivac.com [--theme=ficha|clasico]`. El de pruebas no sirve (lleva `noindex` y la URL de pruebas).
+1. **Paquete nuevo** con la URL final y sin `--staging`: `python3 -I scripts/package_cpanel.py --base=https://grupotorivac.com [--theme=ficha|clasico]`. El de pruebas no sirve (lleva `noindex` y la URL de pruebas).
 2. **`config.php`**: se copia casi entero (`order_to`, `mail`, `prices`…). Cambia o **vacía `storage_dir`**: una ruta de Plesk (`/var/www/vhosts/…`) no existe allí; si se deja, el API se desvía solo a un sitio válido y el Diagnóstico lo avisa, pero es mejor dejarlo vacío (en cPanel se crea `/home/CUENTA/torivac-datos`, fuera de la web, sin hacer nada). `session_secret` nuevo (se cierran las sesiones de pruebas).
 3. **Datos de pruebas**: lo normal es empezar limpio (crear los managers otra vez, paso 7) y no llevar los pedidos de prueba. Si hay que conservar usuarios: copiar `kv/user%3A*.json` de la carpeta de datos antigua a la nueva.
 4. **Cron** (*Cron Jobs*): `0 3 * * * /usr/local/bin/php /home/CUENTA/public_html/api/cron.php` ([paso 9 de cPanel](DESPLIEGUE-CPANEL.md#9-precios-y-cron-diario)). **HTTPS**: AutoSSL.
