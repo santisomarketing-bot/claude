@@ -38,7 +38,7 @@ Cifras de la web de Torivac, para dar escala:
 | Paneles | 4 roles (`manager`, `client` = Propietario, `customer` = Cliente, `reviewer` = Comercial · Revisor) con 13, 7, 3 y 3 vistas |
 | Pruebas de punta a punta | `scripts/qa-all.sh`: 51 pasos (42 con `--rapido`) |
 | Medición | Analytics 4 y Google Ads con Consent Mode v2 desde el panel, verificación de Search Console en la compilación |
-| Código documentado | 251 de 251 archivos con cabecera; 2.490 de 2.490 funciones descritas |
+| Código documentado | 251 de 251 archivos con cabecera; 2.492 de 2.492 funciones descritas |
 
 ## 2. Reglas inquebrantables
 
@@ -511,7 +511,7 @@ Extraer el paquete completo encima no pisa `config.php`, los datos ni `.well-kno
 python3 -I scripts/package_updater.py --from=entrega/<publicado>.zip --to=entrega/<nuevo>.zip
 ```
 
-Genera, junto al paquete nuevo, `actualizador-<últimos 8 caracteres del nombre del publicado>-a-<…del nuevo>.zip` (por ejemplo `…-20261201-a-20261202.zip`; `--out=` lo cambia) con solo los ficheros nuevos o distintos (en Torivac, 563 de 1575, 4,4 MB). **No incluye `.htaccess` ni `robots.txt` si son idénticos**; si cambiaron, entran y el script lo avisa (`--sin-htaccess` los excluye y avisa de que la versión queda incompleta). Se niega a llevar `api/config.php`, `.well-known/`, `wp-content/`, `api/storage/` o ficheros ocultos, y **simula la actualización** (publicado + actualizador = paquete nuevo, byte a byte: 0 distintos) antes de dar el `.zip` por bueno; los **sobrantes** (ficheros del paquete publicado que el nuevo ya no lleva) no se borran y el script los avisa. Se sube y se extrae encima como el paquete completo. `--to=<paquete> --only=<fichero>` crea un zip con solo ese fichero del paquete (por ejemplo `--only=.htaccess` para restaurarlo; `--only` exige `--to`). **Ojo:** el actualizador compara **un paquete con otro, no con lo que hay en el servidor**: si el `.htaccess` cambió entre los dos paquetes, entra y sobrescribe cualquier retoque hecho en el servidor; con `--sin-htaccess` no lo toca. Prueba: `scripts/test-package-updater.py`, un paso de `qa-all.sh`. Las huellas de versión van en `?v=` y no en el nombre, así que no quedan ficheros huérfanos por esa causa.
+**Antes de compilar el nuevo, copiar el publicado con otro nombre**: el nombre del paquete lleva solo la fecha y uno compilado el mismo día lo pisa (le pasó a Torivac). Y **compilar con las mismas opciones que el publicado** (`--theme=` incluido; mirar su `build.json`). Genera, junto al paquete nuevo, `actualizador-<últimos 8 caracteres del nombre del publicado>-a-<…del nuevo>.zip` (por ejemplo `…-20261201-a-20261202.zip`; `--out=` lo cambia) con solo los ficheros nuevos o distintos (en Torivac, 563 de 1575, 4,4 MB). **No incluye `.htaccess` ni `robots.txt` si son idénticos**; si cambiaron, entran y el script lo avisa (`--sin-htaccess` los excluye y avisa de que la versión queda incompleta). Se niega a llevar `api/config.php`, `.well-known/`, `wp-content/`, `api/storage/` o ficheros ocultos, **y a mezclar dos paquetes de webs distintas**: si el dominio, el modo (pruebas/producción) o el **aspecto** (`theme` de `api/generated/build.json`) no coinciden, no genera nada (`--permitir-cambio-de-build` lo autoriza cuando el cambio es a propósito), y **simula la actualización** (publicado + actualizador = paquete nuevo, byte a byte: 0 distintos) antes de dar el `.zip` por bueno; los **sobrantes** (ficheros del paquete publicado que el nuevo ya no lleva) no se borran y el script los avisa. Se sube y se extrae encima como el paquete completo. `--to=<paquete> --only=<fichero>` crea un zip con solo ese fichero del paquete (por ejemplo `--only=.htaccess` para restaurarlo; `--only` exige `--to`). **Ojo:** el actualizador compara **un paquete con otro, no con lo que hay en el servidor**: si el `.htaccess` cambió entre los dos paquetes, entra y sobrescribe cualquier retoque hecho en el servidor; con `--sin-htaccess` no lo toca. Prueba: `scripts/test-package-updater.py`, un paso de `qa-all.sh`. Las huellas de versión van en `?v=` y no en el nombre, así que no quedan ficheros huérfanos por esa causa.
 
 ## 14. QA y definición de «terminado»
 
@@ -523,7 +523,7 @@ Genera, junto al paquete nuevo, `actualizador-<últimos 8 caracteres del nombre 
 |---|---|
 | Escáner de secretos, índice de código | Ningún secreto versionado; cabecera por archivo y descripción por función |
 | Pruebas del Worker y de PHP | Pedidos, precios, hojas, sesiones, IA, `.xlsx`; el mismo contrato en los dos |
-| Texto plano, conversor del blog, propuestas, terminología, actualizador, recuperar PDF, contenido nuevo, textos de interfaz | Validador común, JavaScript = PHP, propuestas aprobadas, correcciones de texto y de URL (748), el actualizador (16), la recuperación de PDF con sha256 (9), solo lo aprobado, `TEXTOS-DE-INTERFAZ.md` al día y sin huecos de idioma |
+| Texto plano, conversor del blog, propuestas, terminología, actualizador, recuperar PDF, contenido nuevo, textos de interfaz | Validador común, JavaScript = PHP, propuestas aprobadas, correcciones de texto y de URL (748), el actualizador (20), la recuperación de PDF con sha256 (9), solo lo aprobado, `TEXTOS-DE-INTERFAZ.md` al día y sin huecos de idioma |
 | `qa-drawings` | Los 44 dibujos técnicos salen de los PDF y están en cada ficha, en 4 idiomas y 3 aspectos. **Compara byte a byte con lo que renderiza `pdftocairo`**: otra versión de poppler suaviza distinto los bordes (1–2 % de píxeles, 22/255 como mucho) y falla la comprobación 1 sin que el dibujo publicado esté mal |
 | Compilar demo y producción + `seo_check.py` | Se genera sin errores; auditoría SEO y GEO |
 | `smoke`, `smoke-admin` | Demo y panel por `file://` sin errores de consola |
@@ -664,6 +664,7 @@ El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catal
 25. **Agotar lo que se puede deducir antes de preguntar.** Se le preguntó al cliente qué propiedad de Analytics era la buena cuando los datos ya lo decían (el evento «Activo» en Ads lo enviaba la etiqueta antigua a un ID concreto). Preguntar cansa; demostrarlo, no.
 26. **Cuando algo se rompe en producción, primero restaurar y después entender:** un zip con lo que funcionaba, entregado como archivo y verificado.
 27. **No construir lo que no se pidió.** Se empezó el soporte de LinkedIn Ads sin que quien encarga el trabajo lo hubiera pedido con claridad y hubo que revertirlo. Ante una petición ambigua, decir qué se entendió **antes** de construir.
+28. **El paquete nuevo se compila con las opciones del publicado.** Torivac publica el aspecto «original» y compilar sin `--theme=original` habría cambiado el diseño de la web en vivo y quitado unas 210 redirecciones; solo se vio al comparar los dos paquetes. El actualizador ahora se niega si el aspecto, el dominio o el modo difieren, y `package_cpanel.py` debería usarse siempre con el mismo comando guardado.
 
 ## 18. Cuestionario de arranque (fase 0)
 

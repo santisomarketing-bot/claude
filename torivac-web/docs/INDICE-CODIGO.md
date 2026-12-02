@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2490/2490 funciones descritas (100 %) · 251/251 archivos con cabecera.
+**Cobertura**: 2492/2492 funciones descritas (100 %) · 251/251 archivos con cabecera.
 
 
 ## `site/`
@@ -1243,13 +1243,15 @@ Sesión 1 · Mapa de traducciones y lotes de trabajo (determinista).    python3 
 
 [PACKAGE-UPDATER] «Actualizador»: un .zip con SOLO los ficheros que cambian entre dos paquetes de producción (el que ya está subido y el nuevo).  Para qué sirve. Extraer el paquete completo encima de la web publicada es seguro (no lleva `api/config.php`, ni la carpeta de datos, ni `.well-known/`), pero sustituye cientos de ficheros y,
 
-- `sha` (l. 33) — Huella SHA-256 de unos bytes.
-- `contenido` (l. 38) — { nombre: (ZipInfo, bytes) } de todos los ficheros (no carpetas) de un .zip; los nombres con `..` o absolutos se rechazan.
-- `prohibido` (l. 55) — ¿Es un fichero que nunca debe viajar en un paquete ni en un actualizador?
-- `elegir` (l. 63) — (nombres a incluir, nombres sin tocar, aviso o '') comparando byte a byte: lo nuevo y lo distinto; el `.htaccess` y `robots.txt` solo si cambiaron (y no con --sin-htaccess).
-- `escribir` (l. 77) — Escribe el .zip del actualizador: orden alfabético, compresión máxima, y fecha y permisos de cada fichero copiados del paquete nuevo.
-- `simular` (l. 89) — Extrae el paquete antiguo, el actualizador encima, y devuelve (ficheros distintos del paquete nuevo, ficheros que sobran).
-- `main` (l. 103) — Lee los argumentos, elige los ficheros, escribe el .zip, lo verifica (y simula la actualización con --from) y cuenta el resultado.
+- `sha` (l. 36) — Huella SHA-256 de unos bytes.
+- `contenido` (l. 41) — { nombre: (ZipInfo, bytes) } de todos los ficheros (no carpetas) de un .zip; los nombres con `..` o absolutos se rechazan.
+- `prohibido` (l. 58) — ¿Es un fichero que nunca debe viajar en un paquete ni en un actualizador?
+- `elegir` (l. 66) — (nombres a incluir, nombres sin tocar, aviso o '') comparando byte a byte: lo nuevo y lo distinto; el `.htaccess` y `robots.txt` solo si cambiaron (y no con --sin-htaccess).
+- `build_de` (l. 80) — Los datos de `api/generated/build.json` de un paquete (dominio, modo y aspecto con los que se compiló); {} si falta o no se lee.
+- `diferencias_de_build` (l. 88) — Lista de diferencias de dominio, modo o aspecto entre dos paquetes («aspecto: original → ficha»); vacía si coinciden o si alguno no trae `build.json`.
+- `escribir` (l. 97) — Escribe el .zip del actualizador: orden alfabético, compresión máxima, y fecha y permisos de cada fichero copiados del paquete nuevo.
+- `simular` (l. 109) — Extrae el paquete antiguo, el actualizador encima, y devuelve (ficheros distintos del paquete nuevo, ficheros que sobran).
+- `main` (l. 123) — Lee los argumentos, elige los ficheros, escribe el .zip, lo verifica (y simula la actualización con --from) y cuenta el resultado.
 
 ### `pdf_jobs.py`
 
@@ -1349,9 +1351,9 @@ Trocea una captura alta en bandas visualizables: python3 -I scripts/slice.py in.
 
 [TEST-PACKAGE-UPDATER] Pruebas de scripts/package_updater.py con paquetes de juguete (sin red ni dependencias): qué entra y qué no en el actualizador, la simulación byte a byte, la negativa a llevar lo que vive solo en el servidor, --sin-htaccess y --only.  python3 -I scripts/test-package-updater.py
 
-- `t` (l. 17) — Anota una comprobación: correcta, o fallo con su mensaje.
-- `zip_de` (l. 27) — Crea un .zip de juguete con {nombre: texto}.
-- `nombres` (l. 35) — Nombres de los ficheros de un .zip, ordenados.
+- `t` (l. 18) — Anota una comprobación: correcta, o fallo con su mensaje.
+- `zip_de` (l. 28) — Crea un .zip de juguete con {nombre: texto}.
+- `nombres` (l. 36) — Nombres de los ficheros de un .zip, ordenados.
 
 ### `test-restore-pdfs.py`
 

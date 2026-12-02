@@ -2,6 +2,7 @@
 """[TEST-PACKAGE-UPDATER] Pruebas de scripts/package_updater.py con paquetes de juguete (sin red ni dependencias): qué entra y qué no en el actualizador, la simulación byte a byte,
 la negativa a llevar lo que vive solo en el servidor, --sin-htaccess y --only.  python3 -I scripts/test-package-updater.py"""
 import importlib.util
+import json
 import sys
 import tempfile
 import zipfile
@@ -56,6 +57,18 @@ with tempfile.TemporaryDirectory() as td:
     t(".htaccess" in nombres(o2), "un .htaccess que cambió entra en el actualizador")
     o3 = d / "act3.zip"; r3 = U.main([f"--from={A}", f"--to={B2}", f"--out={o3}", "--sin-htaccess"])
     t(r3 == 0 and ".htaccess" not in nombres(o3), "con --sin-htaccess no entra aunque haya cambiado")
+
+    # aspecto, dominio o modo distintos: se niega (compilar por descuido con otro aspecto cambiaría el diseño de la web publicada)
+    bj = lambda **o: json.dumps(dict({"base": "https://x.test", "staging": False, "theme": "original"}, **o))
+    P1 = zip_de(d / "P1.zip", dict(base, **{"api/generated/build.json": bj()}))
+    P2 = zip_de(d / "P2.zip", dict(nuevo, **{"api/generated/build.json": bj(theme="ficha")}))
+    r5 = U.main([f"--from={P1}", f"--to={P2}", f"--out={d / 'act5.zip'}"])
+    t(r5 == 1 and not (d / "act5.zip").exists(), "otro aspecto en el paquete nuevo: se niega y no deja .zip")
+    P3 = zip_de(d / "P3.zip", dict(nuevo, **{"api/generated/build.json": bj(base="https://otra.test")}))
+    t(U.main([f"--from={P1}", f"--to={P3}", f"--out={d / 'act6.zip'}"]) == 1, "otro dominio: se niega")
+    t(U.main([f"--from={P1}", f"--to={P2}", f"--out={d / 'act7.zip'}", "--permitir-cambio-de-build"]) == 0 and (d / "act7.zip").exists(), "con --permitir-cambio-de-build lo hace")
+    P4 = zip_de(d / "P4.zip", dict(nuevo, **{"api/generated/build.json": bj()}))
+    t(U.main([f"--from={P1}", f"--to={P4}", f"--out={d / 'act8.zip'}"]) == 0, "mismo aspecto, dominio y modo: sigue funcionando")
 
     # sobrantes: lo que el paquete publicado tenía y el nuevo ya no lleva no se borra, pero se avisa
     import contextlib, io
