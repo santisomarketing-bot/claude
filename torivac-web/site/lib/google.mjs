@@ -104,7 +104,8 @@ export function cspHosts(g) {
   out.connect.push('https://*.googletagmanager.com');
   out.img.push('https://*.googletagmanager.com');
   if (g.csp.ga4) {
-    out.connect.push('https://*.google-analytics.com', 'https://*.analytics.google.com');
+    // `*.analytics.google.com` cubre los subdominios pero NO `analytics.google.com` a secas, que es donde GA4 envía los eventos (/g/collect) cuando hay señales de Google o personalización de anuncios: sin el dominio pelado la CSP los bloquea (visto en producción el 2 dic 2026).
+    out.connect.push('https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://analytics.google.com');
     out.img.push('https://*.google-analytics.com');
   }
   if (g.csp.ads) {

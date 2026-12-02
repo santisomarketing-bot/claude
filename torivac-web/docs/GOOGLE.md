@@ -90,7 +90,7 @@ En la web **presupuesto y pedido son el mismo envío** (`POST /api/order`), por 
 En **producción con servidor** (la compilación lleva el API y los IDs se editan en el panel) `cspHosts()` abre **siempre** los dominios de Analytics y Ads, aunque hoy no haya ID: así lo que el manager active después no queda bloqueado por la política. Sin servidor, solo se abre lo que tenga ID en `google.config.json`. En pruebas no se abre nada. Qué se abre:
 
 - **Siempre que haya algo**: `script-src https://www.googletagmanager.com`; `connect-src`/`img-src https://*.googletagmanager.com`.
-- **GA4**: `connect-src https://*.google-analytics.com https://*.analytics.google.com`; `img-src https://*.google-analytics.com`.
+- **GA4**: `connect-src https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com` (el dominio **sin subdominio** hace falta aparte: el comodín no lo cubre y ahí van los eventos de GA4); `img-src https://*.google-analytics.com`.
 - **Ads**: `script-src https://www.googleadservices.com https://*.doubleclick.net https://www.google.com`; `connect-src https://*.doubleclick.net https://www.google.com https://pagead2.googlesyndication.com` y `https://www.google.{es,fr,de}`; `img-src` lo mismo más `https://www.googleadservices.com`; `frame-src https://*.doubleclick.net`.
 
 Sigue sin `unsafe-inline` ni `eval`: los IDs van en un bloque `<script type="application/json">` (no se ejecuta) y `gtag.js` se pide como archivo. El primer intento con la lista de la documentación de Google **fallaba contra el Google real** (`ad.doubleclick.net/ccm/s/collect` quedaba bloqueado); `qa-google.mjs --real` lo detectó y por eso hay `*.doubleclick.net`.

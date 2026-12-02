@@ -76,6 +76,7 @@ console.log('1) compilación (web estática sola, sin servidor)');
   ok(new RegExp(T.cookie_text_stats.es.slice(0, 40)).test(home) && !new RegExp(T.cookie_text.es.slice(0, 40)).test(home), 'y usa el texto de solo estadísticas (no habla de publicidad)');
   const c = csp(b);
   ok(/googletagmanager\.com/.test(c) && /google-analytics\.com/.test(c) && !/doubleclick|googleadservices|googlesyndication|www\.google\.(com|es)/.test(c), 'la CSP abre Analytics y NO abre Ads');
+  ok(/connect-src[^;]*\shttps:\/\/analytics\.google\.com(?=[\s;])/.test(c), 'la CSP abre analytics.google.com a secas (el comodín *.analytics.google.com no lo cubre y GA4 envía los eventos ahí)');
   const pol = rd(b, 'politica-de-cookies/index.html');
   ok(/<code>_ga<\/code>/.test(pol) && !/_gcl_au/.test(pol), 'la política lista las cookies de Analytics y no las de Ads');
   ok(!/google-site-verification/.test(home), 'sin token no hay etiqueta de Search Console');

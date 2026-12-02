@@ -1614,23 +1614,23 @@ Secciones: `[QA-GOOGLE]`
 - `build` (l. 44) — ═══════════════════════════════════════════════ 1) COMPILACIÓN
 - `rd` (l. 50) — Texto de un archivo de la compilación ('' si no existe).
 - `csp` (l. 52) — Política de seguridad (CSP) que la compilación `b` escribe en su .htaccess.
-- `SECURITY_INIT` (l. 164) — Script de arranque de cada página de prueba: apunta qué direcciones bloquea la política de seguridad.
-- `open` (l. 166) — Abre una página nueva (contexto limpio) con Google simulado (gtag.js de réplica; el resto de Google se contesta vacío) y registra lo que pide.
-- `DL` (l. 184) — El dataLayer de la página como listas (gtag mete objetos `arguments`).
-- `EV` (l. 186) — Eventos (gtag('event', …)) del dataLayer.
-- `CSP` (l. 188) — Las URLs bloqueadas por la CSP en esta página.
-- `axe` (l. 190) — Analiza la pantalla con axe y devuelve las violaciones graves o críticas (texto breve).
-- `bar` (l. 197) — El aviso de cookies de la página.
-- `btn` (l. 199) — Un botón del aviso (data-cookie = accept, reject, config o save).
-- `gtagReady` (l. 201) — Espera a que la réplica de gtag.js haya cargado.
-- `form` (l. 204) — El formulario de contacto que se ve en la página.
-- `sendContact` (l. 206) — Rellena el formulario de contacto y lo envía (espera al aviso de «enviado»).
-- `sendQuote` (l. 214) — Añade un producto, rellena el presupuesto y lo envía (espera al aviso de «enviado»).
-- `put` (l. 241) — Guarda los ajustes como lo hace el manager desde Ajustes → Google.
-- `vis` (l. 243) — ¿Se ve el primer elemento que cumple el selector?
-- `idx` (l. 327) — Posición de una llamada de gtag (['consent','default'], …) en el dataLayer.
-- `m` (l. 416) — Medidas del aviso en móvil: alto, desbordes, botones y si caben en la pantalla.
-- `finish` (l. 497) — Resumen final y código de salida (limpia lo temporal).
+- `SECURITY_INIT` (l. 165) — Script de arranque de cada página de prueba: apunta qué direcciones bloquea la política de seguridad.
+- `open` (l. 167) — Abre una página nueva (contexto limpio) con Google simulado (gtag.js de réplica; el resto de Google se contesta vacío) y registra lo que pide.
+- `DL` (l. 185) — El dataLayer de la página como listas (gtag mete objetos `arguments`).
+- `EV` (l. 187) — Eventos (gtag('event', …)) del dataLayer.
+- `CSP` (l. 189) — Las URLs bloqueadas por la CSP en esta página.
+- `axe` (l. 191) — Analiza la pantalla con axe y devuelve las violaciones graves o críticas (texto breve).
+- `bar` (l. 198) — El aviso de cookies de la página.
+- `btn` (l. 200) — Un botón del aviso (data-cookie = accept, reject, config o save).
+- `gtagReady` (l. 202) — Espera a que la réplica de gtag.js haya cargado.
+- `form` (l. 205) — El formulario de contacto que se ve en la página.
+- `sendContact` (l. 207) — Rellena el formulario de contacto y lo envía (espera al aviso de «enviado»).
+- `sendQuote` (l. 215) — Añade un producto, rellena el presupuesto y lo envía (espera al aviso de «enviado»).
+- `put` (l. 242) — Guarda los ajustes como lo hace el manager desde Ajustes → Google.
+- `vis` (l. 244) — ¿Se ve el primer elemento que cumple el selector?
+- `idx` (l. 328) — Posición de una llamada de gtag (['consent','default'], …) en el dataLayer.
+- `m` (l. 417) — Medidas del aviso en móvil: alto, desbordes, botones y si caben en la pantalla.
+- `finish` (l. 498) — Resumen final y código de salida (limpia lo temporal).
 
 ### `qa-lang.mjs`
 
