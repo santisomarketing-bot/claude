@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2492/2492 funciones descritas (100 %) · 251/251 archivos con cabecera.
+**Cobertura**: 2523/2523 funciones descritas (100 %) · 255/255 archivos con cabecera.
 
 
 ## `site/`
@@ -11,38 +11,38 @@
 
 [BUILD] Generador del sitio estático Torivac (demo).  Uso:  node site/build.mjs [--base=https://dominio] [--out=carpeta] Lee data/catalog/*.json (fuente única de verdad) y escribe dist/ (HTML por idioma + assets + datos para JS). Secciones: [LOAD] [CATS] [PRODUCTS] [SITE] [EMIT] [DATA] [ASSETS]
 
-Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EMIT]` · `[DATA]` · `[ASSETS]` · `[THEME]` · `[NEWCONTENT]` · `[LIVE]` · `[GOOGLE]` · `[SEO-OVERRIDES]` · `[OVERRIDES]` · `[TERMINOLOGY]` · `[URL-FIXES]` · `[PROPOSALS-APPLIED]` · `[DRAWINGS]` · `[ORIGINAL]` · `[SEO]` · `[BLOG]` · `[WORKER]` · `[ADMIN]` · `[PRICE-SHEET]` · `[PLAIN-TEXT]` · `[CSS]` · `[SEO-FILES]` · `[HOSTING]` · `[VERSIONES]`
+Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EMIT]` · `[DATA]` · `[ASSETS]` · `[THEME]` · `[NEWCONTENT]` · `[LIVE]` · `[GOOGLE]` · `[SEO-OVERRIDES]` · `[OVERRIDES]` · `[TERMINOLOGY]` · `[URL-FIXES]` · `[PROPOSALS-APPLIED]` · `[PRODUCT-IMAGES]` · `[DRAWINGS]` · `[ORIGINAL]` · `[SEO]` · `[BLOG]` · `[WORKER]` · `[ADMIN]` · `[PRICE-SHEET]` · `[PLAIN-TEXT]` · `[CSS]` · `[SEO-FILES]` · `[HOSTING]` · `[VERSIONES]`
 
-- `arg0` (l. 27) — Valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
-- `arg` (l. 30) — Igual que arg0: valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
-- `jl` (l. 44) — Lee data/catalog/<f> como JSON; devuelve `d` si el archivo no existe o no es JSON válido.
-- `normName` (l. 82) — Normaliza un nombre de categoría para detectar duplicados: minúsculas, sin tildes ni signos y con las palabras en singular.
-- `depthOf` (l. 86) — Profundidad de una categoría en el árbol (0 = raíz), subiendo por `parent`.
-- `canon` (l. 89) — Id de la categoría que se conserva tras fusionar duplicados (el mismo `id` si no se fusionó).
-- `subtreeIds` (l. 151) — Ids de una categoría y de todas sus descendientes.
-- `prodIdsOf` (l. 153) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
-- `visible` (l. 157) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
-- `prune` (l. 159) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
-- `pth` (l. 181) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
-- `pickCats` (l. 242) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
-- `groupEquiv` (l. 262) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
-- `emit` (l. 273) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
-- `mkctx` (l. 275) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
-- `fitTitle` (l. 280) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
-- `crumbHome` (l. 282) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
-- `crumbProducts` (l. 284) — Miga de pan «Productos» del idioma `lang`: { name, path }.
-- `pickAlt` (l. 286) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
-- `absImg` (l. 288) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
-- `alts` (l. 295) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
-- `a` (l. 481) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
-- `copyDir` (l. 499) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
-- `css` (l. 509) — Texto del archivo site/assets/css/<n>.css.
-- `xml` (l. 529) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
-- `url` (l. 531) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
-- `sec` (l. 543) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
-- `t` (l. 570) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
-- `hashOf` (l. 588) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
-- `walk` (l. 598) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
+- `arg0` (l. 28) — Valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
+- `arg` (l. 31) — Igual que arg0: valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
+- `jl` (l. 45) — Lee data/catalog/<f> como JSON; devuelve `d` si el archivo no existe o no es JSON válido.
+- `normName` (l. 83) — Normaliza un nombre de categoría para detectar duplicados: minúsculas, sin tildes ni signos y con las palabras en singular.
+- `depthOf` (l. 87) — Profundidad de una categoría en el árbol (0 = raíz), subiendo por `parent`.
+- `canon` (l. 90) — Id de la categoría que se conserva tras fusionar duplicados (el mismo `id` si no se fusionó).
+- `subtreeIds` (l. 152) — Ids de una categoría y de todas sus descendientes.
+- `prodIdsOf` (l. 154) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
+- `visible` (l. 158) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
+- `prune` (l. 160) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
+- `pth` (l. 190) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
+- `pickCats` (l. 251) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
+- `groupEquiv` (l. 271) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
+- `emit` (l. 282) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
+- `mkctx` (l. 284) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
+- `fitTitle` (l. 289) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
+- `crumbHome` (l. 291) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
+- `crumbProducts` (l. 293) — Miga de pan «Productos» del idioma `lang`: { name, path }.
+- `pickAlt` (l. 295) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
+- `absImg` (l. 297) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
+- `alts` (l. 304) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
+- `a` (l. 490) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
+- `copyDir` (l. 508) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
+- `css` (l. 518) — Texto del archivo site/assets/css/<n>.css.
+- `xml` (l. 538) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
+- `url` (l. 540) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
+- `sec` (l. 552) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
+- `t` (l. 579) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
+- `hashOf` (l. 597) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
+- `walk` (l. 607) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
 
 ### `templates.mjs`
 
@@ -199,6 +199,15 @@ Secciones: `[NEWCONTENT]` · `[LOAD]` · `[BUILD]`
 - `blocksOf` (l. 106) — Bloques (modelo de página genérica) de una versión: h1, aviso de borrador, párrafo de entrada, secciones y botones.
 - `escapeHtml` (l. 119) — Escapa el texto para HTML.
 - `applyNewContent` (l. 125) — Añade a `pages` (idioma → ruta → página) las versiones que toca publicar: las aprobadas y, con `drafts`, también los borradores.
+
+### `product-images.mjs`
+
+[PRODUCT-IMAGES] Cambio de fotos de producto, aplicado en memoria al compilar (los JSON de data/catalog/products.json no se tocan; se revierte borrando la regla). Las reglas viven en data/catalog/product-images.curated.json y las escribe scripts/set_product_photo.py, que además prepara los archivos de la foto (WebP de 1200 px, miniatura de 480 px y la miniatura de 96 px que lleva el PDF del presupuesto). Aquí solo se decide QUÉ fotos tiene cada producto y se comprueba que lo que dice la regla existe de verdad.
+
+Secciones: `[PRODUCT-IMAGES]`
+
+- `defectsOf` (l. 18) — Comprueba una imagen de regla y devuelve la lista de defectos (vacía si está bien); `exists(ruta)` dice si el archivo está en site/.
+- `applyProductImages` (l. 29) — Aplica las reglas sobre los productos en memoria; devuelve lo aplicado, los problemas y las miniaturas del PDF a añadir a thumbs.
 
 ### `proposals-apply.mjs`
 
@@ -1343,6 +1352,26 @@ Sesión 16 · Auditoría SEO/GEO/accesibilidad estática de un build con --base 
 - `err` (l. 129) — Registra un error de la auditoría con el código `code` para la ruta `route`.
 - `warn` (l. 133) — Registra un aviso (no hace fallar la auditoría) con el código `code` para la ruta `route`.
 
+### `set_product_photo.py`
+
+Cambiar la foto de un producto (o quitar el cambio) sin tocar products.json.    python3 -I scripts/set_product_photo.py --buscar=variador            # encuentra el producto: id, nombre, fotos actuales
+
+- `rutas` (l. 43) — Rutas del proyecto bajo `root`: catálogo, archivo de reglas y carpeta de medios.
+- `cargar_productos` (l. 49) — Lee products.json (lista de productos).
+- `cargar_reglas` (l. 56) — Lee el archivo de reglas (o uno vacío si aún no existe) → dict con `_doc` y `products`.
+- `guardar_reglas` (l. 65) — Escribe el archivo de reglas ordenado por producto, con sangría y salto de línea final.
+- `nombre_es` (l. 73) — Nombre del producto en castellano.
+- `buscar` (l. 78) — Productos cuyo id, nombre, slug, SKU o referencia de variante contienen `texto` (sin distinguir mayúsculas).
+- `resolver` (l. 90) — El producto que nombra `ref`: id exacto, slug exacto, SKU exacto o referencia exacta de una variante; si no hay uno solo, explica qué pasa.
+- `miniatura_pdf` (l. 104) — Miniatura cuadrada `lado`×`lado` en JPEG (fondo blanco, imagen centrada) como URI data:, igual que scripts/make_thumbs.py, para el PDF del presupuesto.
+- `preparar_foto` (l. 120) — Convierte la foto `ruta` en los archivos del sitio y devuelve su registro {file, thumb, w, h, pdf_thumb}; añade a `avisos` lo que el equipo debe saber.
+- `textos_alt` (l. 150) — Texto alternativo en los cuatro idiomas: el indicado con --alt* o el nombre del producto; con varias fotos, la n-ésima lleva « (n)».
+- `referenciados` (l. 161) — Conjunto de archivos (grande y miniatura) que alguna regla usa.
+- `limpiar_huerfanos` (l. 166) — Borra de site/assets/media los foto-<pid>-* que ya ninguna regla usa; devuelve cuántos.
+- `aplicar` (l. 177) — Anota la regla de `args.producto` con las fotos de `args.foto` (sustituye la que hubiera); devuelve (producto, regla, avisos, borrados).
+- `deshacer` (l. 199) — Quita la regla del producto `ref` y borra sus archivos; devuelve (producto, había_regla, borrados).
+- `main` (l. 209) — Punto de entrada: interpreta las opciones y ejecuta buscar, lista, deshacer o cambio de foto; devuelve 0 si fue bien y 2 si hubo un fallo explicable.
+
 ### `slice.py`
 
 Trocea una captura alta en bandas visualizables: python3 -I scripts/slice.py in.png outdir [alto=1300] [ancho=1000]
@@ -1361,6 +1390,17 @@ Trocea una captura alta en bandas visualizables: python3 -I scripts/slice.py in.
 
 - `t` (l. 18) — Anota una comprobación: correcta, o fallo con su mensaje.
 - `sha` (l. 28) — Huella SHA-256 de unos bytes.
+
+### `test-set-product-photo.py`
+
+Pruebas de scripts/set_product_photo.py sobre una copia mínima del proyecto en una carpeta temporal (no toca el repositorio).    python3 -I scripts/test-set-product-photo.py
+
+- `ok` (l. 31) — Anota una comprobación: correcta, o fallo con su mensaje.
+- `correr` (l. 41) — Ejecuta el script sobre `root`; devuelve (código, salida estándar, salida de error).
+- `foto` (l. 49) — Crea una imagen de prueba lisa (JPEG, PNG o lo que diga la extensión) y devuelve su ruta.
+- `reglas` (l. 56) — Lee el archivo de reglas del proyecto de prueba.
+- `media` (l. 61) — Nombres de los archivos foto-* de la carpeta de medios.
+- `sha` (l. 66) — Huella sha256 de un archivo.
 
 ### `ux_proposals.py`
 
@@ -1909,6 +1949,21 @@ Secciones: `[TEST-PLAIN-TEXT]`
 - `ok` (l. 17) — Anota una comprobación: correcta, o fallo con su mensaje.
 - `load` (l. 31) — Ejecuta el script generado en un entorno aislado (con `RegExp` propio si se indica) y devuelve TV.PlainText.
 - `Old` (l. 41) — Constructor de RegExp de un navegador antiguo: lanza si la expresión usa lookbehind, como Safari anterior a 16.4.
+
+### `test-product-images.mjs`
+
+[TEST-PRODUCT-IMAGES] Pruebas del cambio de fotos de producto (site/lib/product-images.mjs y data/catalog/product-images.curated.json): cada modo (principal, galería, añadir, primera) deja las fotos que debe, una regla defectuosa se avisa y NO toca el producto (producto inexistente, archivo ausente, sin alt, modo desconocido, dos reglas del mismo producto), la miniatura del PDF llega a `thumbs`, y con el catálogo real todas las reglas del archivo curado se aplican sin problemas y apuntan a archivos que existen.
+
+Secciones: `[TEST-PRODUCT-IMAGES]`
+
+- `ok` (l. 15) — Anota una comprobación: correcta, o fallo con su mensaje.
+- `clone` (l. 17) — Copia profunda de datos JSON.
+- `img` (l. 19) — Imagen de catálogo de prueba, con alt en castellano.
+- `nueva` (l. 21) — Imagen de regla de prueba (la que escribe set_product_photo.py).
+- `todos` (l. 23) — `exists` de prueba: todos los archivos existen.
+- `mk` (l. 25) — Productos de prueba: 1 con 3 fotos, 2 con una, 3 sin fotos.
+- `una` (l. 27) — Aplica una sola regla a productos nuevos y devuelve [productos, informe].
+- `malo` (l. 68) — Comprueba que la regla `r` da un problema que contiene `texto` y deja los productos como estaban.
 
 ### `test-proposals.mjs`
 

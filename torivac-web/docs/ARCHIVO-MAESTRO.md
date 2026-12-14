@@ -36,9 +36,9 @@ Cifras de la web de Torivac, para dar escala:
 | Precios | 336 referencias en el demo, con tramos por cantidad y 4 categorías de cliente |
 | Backends | 2 con un mismo contrato: PHP (6.789 comprobaciones en la última pasada) y Worker (252 pruebas) |
 | Paneles | 4 roles (`manager`, `client` = Propietario, `customer` = Cliente, `reviewer` = Comercial · Revisor) con 13, 7, 3 y 3 vistas |
-| Pruebas de punta a punta | `scripts/qa-all.sh`: 51 pasos (42 con `--rapido`) |
+| Pruebas de punta a punta | `scripts/qa-all.sh`: 52 pasos (43 con `--rapido`) |
 | Medición | Analytics 4 y Google Ads con Consent Mode v2 desde el panel, verificación de Search Console en la compilación |
-| Código documentado | 251 de 251 archivos con cabecera; 2.492 de 2.492 funciones descritas |
+| Código documentado | 255 de 255 archivos con cabecera; 2.523 de 2.523 funciones descritas |
 
 ## 2. Reglas inquebrantables
 
@@ -59,13 +59,13 @@ Estas diecisiete reglas son lo que más trabajo ahorró (las doce primeras desde
 13. **Los rastreadores no se redirigen por idioma.** Googlebot (que renderiza en inglés), Bing y las auditorías ven cada URL tal como está; solo la portada redirige a personas, y una sola vez (sección 6).
 14. **Nada crítico se edita a mano en el servidor.** Los cambios de `.htaccess` y de configuración se entregan como archivo y se comprueban con `verify-production.mjs`: una línea mal pegada tumbó tres sitios (sección 17, lección 20).
 15. **Lo que no está en git se recupera con script y huella.** `data/raw/pdf` y `entrega/` no se versionan: `restore_pdfs.py` los recupera comprobando el sha256 y el empaquetado se niega si faltan (sección 13.3).
-16. **Las correcciones de texto y de URL de la web original viven en un catálogo curado** (`terminology.curated.json`), con 301 y prueba; nunca a mano en los JSON (sección 6.1).
+16. **Las correcciones de texto, de URL y de fotos de producto viven en catálogos curados** (`terminology.curated.json`, `product-images.curated.json`), aplicados en memoria al compilar y con prueba; nunca a mano en los JSON (sección 6.1). Las URL renombradas llevan 301.
 17. **Ante una petición ambigua, decir qué se entendió antes de construir.** Preguntar lo que no se puede deducir; deducir lo que sí (sección 17, lecciones 25 y 27).
 
 ## 3. Arquitectura de referencia
 
 ```
-data/catalog/*.json     contenido de origen en los 4 idiomas, ajustes SEO, menús, propuestas, dibujos y correcciones curadas (terminology.curated.json)
+data/catalog/*.json     contenido de origen en los 4 idiomas, ajustes SEO, menús, propuestas, dibujos y correcciones curadas (terminology.curated.json, product-images.curated.json)
 site/build.mjs          generador: datos → dist/ (HTML, sitemap, llms.txt, robots, .htaccess)
 site/lib/               i18n, render, seo, hosting, themes, cookies, google, terminology (correcciones de texto y de URL), newcontent, proposals-apply, blog-shell
 site/templates.mjs      plantillas (layout, SEO, héroe, fichas, genérica)
@@ -140,7 +140,7 @@ Cada fase lleva un **criterio de hecho** y el script que lo comprueba. El orden 
 
 **Cómo se añade un idioma:** `LANGS`, cada clave de `T`, `meta.json` y `build_catalog.py`.
 
-### 6.1 Correcciones de terminología y de URL (el catálogo curado)
+### 6.1 Correcciones de terminología, de URL y de fotos (los catálogos curados)
 
 La traducción automática de la web original dejó errores de oficio: «variador de tensión» (un autotransformador variable) salía en inglés como *inverter* o *variable speed drive* (un inversor o un accionamiento, que son otra cosa), incluso dentro de las URL. La regla 3 prohíbe reformular el contenido, así que las correcciones **no se hacen a mano en los JSON**: viven en un archivo curado que se aplica en memoria al compilar.
 
@@ -149,6 +149,7 @@ La traducción automática de la web original dejó errores de oficio: «variado
 | Correcciones de texto por idioma | `data/catalog/terminology.curated.json › rules`: `{scope: product|category|page, id|path, lang, fields, pairs:[[de, a]], why}`. Sustitución literal, que distingue mayúsculas, solo en el idioma, el destino y los campos que dice la regla; una frase que ya no aparece se avisa (`missing`) para que la regla no se pudra en silencio. `site/lib/terminology.mjs::applyTerminology` | `scripts/test-terminology.mjs` (748 comprobaciones): una regla solo toca su idioma, su destino y sus frases; con el catálogo real, todas surten efecto y los inversores de verdad (fotovoltaicos, de frecuencia) no se tocan |
 | URL renombradas con redirección | `terminology.curated.json › paths`: `{scope, ids, lang, pairs:[[tramo antiguo, nuevo]]}`. `applyPathFixes` cambia `path`, `slug` y `url` del idioma; varias reglas sobre el mismo destino dan **una** redirección original → final; los enlaces internos de las páginas pasan a la ruta nueva (los más largos primero). La antigua sale como 301 en el `.htaccess` y como página con `canonical` | Mismas pruebas, más `verify-production.mjs --zip=<paquete>` (`[REDIRECCIONES]`: cada URL antigua del `.htaccess` del paquete responde 301 a su destino) y `[SITEMAP]` (la nueva responde 200) |
 | Reversible | Borrar la regla: el build deja de renombrar y de redirigir | — |
+| Fotos de producto | `data/catalog/product-images.curated.json › products`: `{product_id, mode: main|gallery|add|first, images:[{file, thumb, w, h, alt:{es,en,fr,de}, pdf_thumb}], why, date}`. **No se escribe a mano:** lo escribe `scripts/set_product_photo.py` (`--buscar`, `--producto=<id|slug|sku|ref> --foto=…`, `--deshacer`, `--lista`), que convierte la foto a WebP de 1200 px, miniatura de 480 px y miniatura de 96 px para el PDF, con la huella en el nombre (`foto-<id>-<huella>.webp`, así la misma foto da los mismos archivos). `site/lib/product-images.mjs::applyProductImages` la aplica en `build.mjs` **antes** de filtrar las imágenes y de elegir la foto de cada categoría, de modo que ficha, listados, categorías, JSON-LD, sitemap de imágenes y presupuesto usan la nueva. Producto inexistente, archivo ausente, alt sin castellano, modo desconocido o dos reglas del mismo producto **paran la compilación** (una foto rota en producción es peor que no compilar). Una regla `main` quita también la foto sustituida si estaba repetida en la galería (en el catálogo real hay productos con la misma foto dos veces). Guía para el equipo: `docs/FOTOS-DE-PRODUCTOS.md` | `scripts/test-product-images.mjs` (53: cada modo, cada defecto, `thumbs`, catálogo real) y `scripts/test-set-product-photo.py` (48: búsqueda, tamaños, EXIF, transparencia, fotos rechazadas, sustituir y deshacer sin dejar archivos, y que la biblioteca de Node acepta lo que escribe el script) |
 
 **Alcance real.** En Torivac se corrigieron solo los textos y siete URL **en inglés**; el castellano es la fuente y **francés y alemán tienen el mismo error** (`onduleur`, `Wechselrichter`) y quedan para cuando una persona nativa los valide (`docs/TERMINOLOGIA.md` lleva la tabla). Las pruebas que leen el catálogo en bruto (por ejemplo `qa-drawings.mjs`) tienen que aplicar las mismas reglas, o buscarán el nombre y la ruta antiguos.
 
@@ -517,7 +518,7 @@ python3 -I scripts/package_updater.py --from=entrega/<publicado>.zip --to=entreg
 
 ### 14.1 Catálogo de pruebas (`bash scripts/qa-all.sh`)
 
-51 pasos (42 con `--rapido`). Cada paso tiene un límite de 20 minutos. El script termina con un resumen y con salida distinta de cero si algo falla.
+52 pasos (43 con `--rapido`). Cada paso tiene un límite de 20 minutos. El script termina con un resumen y con salida distinta de cero si algo falla.
 
 | Paso | Qué demuestra |
 |---|---|
@@ -533,7 +534,7 @@ python3 -I scripts/package_updater.py --from=entrega/<publicado>.zip --to=entreg
 | `qa-blog-panel`, `qa-security-panel`, `qa-newcontent-panel`, `qa-captcha`, `qa-google`, `qa-update` | Editor del blog, doble factor y bloqueos, contenido nuevo y Revisor (aprobación y registro), Turnstile, cookies y Google, actualizar sin caché vieja |
 | `qa-ux` (escritorio y móvil), `qa-a11y`, `perf` y el segundo aspecto (solo sin `--rapido`) | Todas las páginas; axe AA; LCP; el aspecto Clásico en muestra y axe |
 
-**`qa-all.sh` no cubre la web publicada:** eso lo hace `verify-production.mjs` (14.4). **La CI (`ci/ci.yml`) no es `qa-all.sh`.** No ejecuta `qa-drawings`, `test-newcontent`, `test-package-updater`, `test-restore-pdfs`, `smoke`, `smoke-admin`, `qa-customers`, `qa-staff-panel`, `qa-newcontent-panel`, `qa-apache`, `qa-blog-apache`, `qa-blog-panel`, `qa-security-panel` ni `qa-captcha` (sí `test-terminology`, las pruebas del Worker y de PHP, `seo_check`, el índice de código y el resto). Para entregar, manda `qa-all.sh` en local.
+**`qa-all.sh` no cubre la web publicada:** eso lo hace `verify-production.mjs` (14.4). **La CI (`ci/ci.yml`) no es `qa-all.sh`.** No ejecuta `qa-drawings`, `test-newcontent`, `test-package-updater`, `test-restore-pdfs`, `test-set-product-photo`, `smoke`, `smoke-admin`, `qa-customers`, `qa-staff-panel`, `qa-newcontent-panel`, `qa-apache`, `qa-blog-apache`, `qa-blog-panel`, `qa-security-panel` ni `qa-captcha` (sí `test-terminology` y `test-product-images`, las pruebas del Worker y de PHP, `seo_check`, el índice de código y el resto). Para entregar, manda `qa-all.sh` en local.
 
 ### 14.2 Definición de «terminado» para una web nueva
 
@@ -614,7 +615,7 @@ Reglas de `docs/CONVENCIONES.md`:
 - **Paneles:** el *shell* `admin-live.js`, `admin-security.js`, Mensajes, Ajustes, Propuestas y `admin.css`.
 - **Calidad y entrega:** `qa-ux`, `qa-a11y`, `perf`, `seo_check.py`, `secret_scan.py`, `qa-apache`, `qa-package`, `qa-update`, `gen_code_index.py`, `package_cpanel.py`, `scripts/lib/*`, `qa-all.sh`, `ci/*.yml`.
 - **Cosecha de una web WordPress con WPML y WooCommerce:** `harvest.mjs`, `prepare.py`, `map_translations.py`, `wpml_probe.py`.
-- **Correcciones curadas y entrega:** `site/lib/terminology.mjs` (el motor; las reglas son de cada marca), `scripts/package_updater.py`, `scripts/verify-production.mjs`, `scripts/restore_pdfs.py` (con el `manifest.json` de la cosecha).
+- **Correcciones curadas y entrega:** `site/lib/terminology.mjs` y `site/lib/product-images.mjs` (los motores; las reglas son de cada marca), `scripts/set_product_photo.py`, `scripts/package_updater.py`, `scripts/verify-production.mjs`, `scripts/restore_pdfs.py` (con el `manifest.json` de la cosecha).
 
 ### 16.2 Específico de Torivac (se reescribe)
 
@@ -736,7 +737,7 @@ Manual completo: docs/ARCHIVO-MAESTRO.md. Si un documento y el código se contra
 13. Los rastreadores (Googlebot, Bing, auditorías) nunca se redirigen por idioma: solo la portada redirige a personas y siempre una vez.
 14. Nada crítico se edita a mano en el servidor: los cambios de .htaccess y de configuración se entregan como archivo y se verifican con verify-production.mjs.
 15. Lo que no está en git (data/raw/pdf, entrega/) se recupera con script y huella; el empaquetado se niega si falta.
-16. Las correcciones de texto y de URL de la web original viven en data/catalog/terminology.curated.json, con 301 y prueba; nunca a mano en los JSON.
+16. Las correcciones de texto, de URL y de fotos de producto viven en data/catalog/terminology.curated.json y product-images.curated.json (esta la escribe scripts/set_product_photo.py), con prueba; nunca a mano en los JSON. Las URL renombradas llevan 301.
 17. Ante una petición ambigua, decir qué se entendió antes de construir.
 
 ## Requisitos de calidad
@@ -758,6 +759,7 @@ python3 -I scripts/package_cpanel.py --base=https://… [--staging]
 python3 -I scripts/secret_scan.py
 python3 -I scripts/gen_code_index.py [--check]
 python3 -I scripts/restore_pdfs.py --from=<carpeta con los PDF>   # si falta data/raw/pdf
+python3 -I scripts/set_product_photo.py --producto=<id|slug|sku> --foto=<archivo> [--modo=principal|galeria|anadir|primera] [--deshacer]   # cambiar la foto de un producto (docs/FOTOS-DE-PRODUCTOS.md)
 python3 -I scripts/package_updater.py --from=<publicado>.zip --to=<nuevo>.zip   # actualizador: solo lo que cambia
 node scripts/verify-production.mjs --base=https://… [--zip=<paquete>.zip]   # después de cada subida
 
@@ -782,5 +784,5 @@ Manda el código. Las discrepancias conocidas al escribir este archivo:
 - Las guías de despliegue usaban `--base=https://www.…` como ejemplo; el dominio de Torivac es **sin `www`** y el `.htaccess` fija como único el host del `--base`. Se corrigieron para decir «el host que ya usa la web actual, con o sin `www`».
 - La primera versión de este archivo decía «3 roles, 12 vistas» en la tabla de cifras y «cuatro roles» en la sección 11: son 4 roles (13, 7, 3 y 3 vistas).
 - `DESPLIEGUE-CPANEL.md` decía que las entradas del blog escritas en pruebas «están en *su* carpeta de datos»; con `storage_dir` vacío la carpeta es **la misma** que la de producción (corregido en esa guía y en 13.6).
-- La revisión del 2 de diciembre (commit `a371ff6`) anunció «48 pasos (39 con `--rapido`)» en `qa-all.sh`; eran 50 (41) y, con la prueba de recuperación de PDF, hoy son **51 (42)**. También decía «334 textos» a validar (son 358) y «570 imágenes `.webp`» (son 612).
+- La revisión del 2 de diciembre (commit `a371ff6`) anunció «48 pasos (39 con `--rapido`)» en `qa-all.sh`; eran 50 (41) y, con la prueba de recuperación de PDF y la de cambio de fotos de producto, hoy son **52 (43)**. También decía «334 textos» a validar (son 358) y «570 imágenes `.webp`» (son 612).
 - Una segunda revisión, hecha por una persona sin contexto previo que contrastó este archivo con el código, encontró estas y otras 20 imprecisiones (CSP, vistas por rol, qué servidor responde 501, nombre del actualizador, cobertura de la CI y de `verify-production`); están corregidas en esta versión.

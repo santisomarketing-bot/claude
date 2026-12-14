@@ -17,6 +17,7 @@ import { THEMES, themeBootJs } from './lib/themes.mjs';
 import { plainTextScript, blogMarkdownScript } from './lib/shared-client.mjs';
 import { applyApproved } from './lib/proposals-apply.mjs';
 import { applyTerminology, applyPathFixes } from './lib/terminology.mjs';
+import { applyProductImages } from './lib/product-images.mjs';
 import { loadNewContent, applyNewContent } from './lib/newcontent.mjs';
 import { blogShell, splitIndex, llmsHeads } from './lib/blog-shell.mjs';
 import crypto from 'node:crypto';
@@ -164,6 +165,14 @@ const aliases = new Map();       // ruta antigua → ruta canónica (se emiten c
 for (const a of aliasPaths) { const to = catById.get(a.to); if (!to) continue; for (const l of LANGS) if (a.from[l] && a.from[l] !== to.pathFor[l]) aliases.set(a.from[l], to.pathFor[l]); }
 for (const [from, to] of pathRedirects) aliases.set(from, to);   // URL renombradas ([URL-FIXES]): la antigua redirige a la nueva
 
+// [PRODUCT-IMAGES] fotos de producto cambiadas a mano (data/catalog/product-images.curated.json, que escribe scripts/set_product_photo.py). Se aplican en memoria ANTES de filtrar las imágenes y de elegir la
+//   foto de cada categoría, así ficha, listados, categorías, JSON-LD, sitemap de imágenes y PDF del presupuesto usan la nueva. Un problema (producto inexistente, archivo ausente) para la compilación: sería una foto rota en la web.
+{
+  const rep = applyProductImages({ rules: jl('product-images.curated.json', { products: [] }).products || [], products, exists: (f) => fs.existsSync(path.join(ROOT, 'site', f)) });
+  Object.assign(thumbs, rep.thumbs);
+  if (rep.applied.length) console.log(`[FOTOS] ${rep.applied.length} producto(s) con foto cambiada (${rep.applied.map((a) => `${a.id}:${a.mode}`).join(', ')})`);
+  if (rep.problems.length) { console.error('✗ data/catalog/product-images.curated.json:\n  - ' + rep.problems.join('\n  - ') + '\n  Arréglalo con scripts/set_product_photo.py (--deshacer quita la regla de un producto).'); process.exit(2); }
+}
 // ───────────────────────────────────────────────────────────── [PRODUCTS] rutas por idioma, categoría principal
 for (const p of products) {
   p.pathFor = {};

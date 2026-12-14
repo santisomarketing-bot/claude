@@ -1,0 +1,4 @@
+{
+  "_doc": "Fotos de producto cambiadas a mano. NO se edita a mano: lo escribe scripts/set_product_photo.py (python3 -I scripts/set_product_photo.py --producto=<id|slug|sku> --foto=<archivo>). Se aplica en memoria al compilar (site/lib/product-images.mjs); los JSON de products.json no se tocan. Para volver a la foto original: --deshacer.",
+  "products": []
+}
