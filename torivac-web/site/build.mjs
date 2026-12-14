@@ -10,7 +10,7 @@ import { Ctx, writeFile, esc, attr, mapLink, plain, setCleanUrls, setVersionedAs
 import { htaccess, langHtaccess, robotsTxt, basePathOf } from './lib/hosting.mjs';
 import { LANGS, T, t } from './lib/i18n.mjs';
 import * as TPL from './templates.mjs';
-import { productNode, itemListNode, postNode, jsonScript, clip } from './lib/seo.mjs';
+import { productNode, videoNode, itemListNode, postNode, jsonScript, clip } from './lib/seo.mjs';
 import { loadGoogle, cspHosts, verifyFileBody } from './lib/google.mjs';
 import { cookieTitle } from './lib/cookies.mjs';
 import { THEMES, themeBootJs } from './lib/themes.mjs';
@@ -170,7 +170,7 @@ for (const [from, to] of pathRedirects) aliases.set(from, to);   // URL renombra
 {
   const rep = applyProductImages({ rules: jl('product-images.curated.json', { products: [] }).products || [], products, exists: (f) => fs.existsSync(path.join(ROOT, 'site', f)) });
   Object.assign(thumbs, rep.thumbs);
-  if (rep.applied.length) console.log(`[FOTOS] ${rep.applied.length} producto(s) con foto cambiada (${rep.applied.map((a) => `${a.id}:${a.mode}`).join(', ')})`);
+  if (rep.applied.length) console.log(`[FOTOS] ${rep.applied.length} producto(s) con foto cambiada (${rep.applied.map((a) => `${a.id}:${a.mode}${a.v ? '+' + a.v + ' vídeo(s)' : ''}`).join(', ')})`);
   if (rep.problems.length) { console.error('✗ data/catalog/product-images.curated.json:\n  - ' + rep.problems.join('\n  - ') + '\n  Arréglalo con scripts/set_product_photo.py (--deshacer quita la regla de un producto).'); process.exit(2); }
 }
 // ───────────────────────────────────────────────────────────── [PRODUCTS] rutas por idioma, categoría principal
@@ -356,7 +356,7 @@ for (const lang of LANGS) {
     const rel = p.related.map((id) => prodById.get(id)).filter(Boolean);
     const alt = Object.fromEntries(LANGS.map((l) => [l, p.pathFor[l]]));
     const seo = p.seo[lang] || p.seo.es || {};
-    emit(pp, TPL.layout(ctx, { title: (seo.title || fitTitle(name)).replace(/&amp;/g, '&'), description: seo.description, template: 'product', body: TPL.productBody(ctx, p, rel), alts: alt, scripts: ['assets/js/shop.js'], ogImage: p.images[0] && (ABS ? ABS + '/' + p.images[0].file : undefined), images: [...p.images.slice(0, 4).map((im) => ({ file: im.file, alt: pickAlt(im.alt, lang) })), ...TPL.drawingImages(site, p, name, lang)], crumbs: [crumbHome(lang), crumbProducts(lang), ...(p.mainCategory ? p.mainCategory.trail.map((x) => ({ name: x.name[lang] || x.name.es, path: x.pathFor[lang] })) : []), { name, path: pp }], ld: [productNode(ABS, { path: pp, name, description: plain(p.short?.[lang] || p.short?.es || []), images: p.images.slice(0, 4).map(absImg).filter(Boolean), category: p.mainCategory ? (p.mainCategory.name[lang] || p.mainCategory.name.es) : null })] }));
+    emit(pp, TPL.layout(ctx, { title: (seo.title || fitTitle(name)).replace(/&amp;/g, '&'), description: seo.description, template: 'product', body: TPL.productBody(ctx, p, rel), alts: alt, scripts: ['assets/js/shop.js'], ogImage: p.images[0] && (ABS ? ABS + '/' + p.images[0].file : undefined), images: [...p.images.slice(0, 4).map((im) => ({ file: im.file, alt: pickAlt(im.alt, lang) })), ...TPL.drawingImages(site, p, name, lang)], crumbs: [crumbHome(lang), crumbProducts(lang), ...(p.mainCategory ? p.mainCategory.trail.map((x) => ({ name: x.name[lang] || x.name.es, path: x.pathFor[lang] })) : []), { name, path: pp }], ld: [productNode(ABS, { path: pp, name, description: plain(p.short?.[lang] || p.short?.es || []), images: p.images.slice(0, 4).map(absImg).filter(Boolean), category: p.mainCategory ? (p.mainCategory.name[lang] || p.mainCategory.name.es) : null }), ...(p.videos || []).map((v) => videoNode(ABS, { path: pp, name: pickAlt(v.alt, lang) || name, description: plain(p.short?.[lang] || p.short?.es || []), contentUrl: absImg(v), thumbnailUrl: absImg({ file: v.poster }), uploadDate: v.date || new Date().toISOString().slice(0, 10), duration: v.duration }))] }));
   }
 
   // blog

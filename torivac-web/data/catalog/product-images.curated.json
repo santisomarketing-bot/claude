@@ -72,7 +72,23 @@
           }
         }
       ],
-      "why": "fotos nuevas enviadas por el cliente (5 vistas de la resistencia de puesta a tierra)",
+      "videos": [
+        {
+          "file": "assets/media/video-966-68a06131.mp4",
+          "poster": "assets/media/video-966-68a06131-poster.webp",
+          "poster_thumb": "assets/media/video-966-68a06131-poster-t.webp",
+          "w": 1280,
+          "h": 720,
+          "duration": 23.0,
+          "alt": {
+            "es": "Vídeo de las resistencias de puesta a tierra de Torivac",
+            "en": "Video: Grounding resistors",
+            "fr": "Vidéo : Résistances de mise à la terre",
+            "de": "Video: Erdungswiderstände"
+          }
+        }
+      ],
+      "why": "fotos y vídeo nuevos enviados por el cliente",
       "date": "2026-12-14"
     }
   ]

@@ -222,5 +222,116 @@ with tempfile.TemporaryDirectory() as td:
     ok(reglas(root)["products"] == [] and media(root) == ["foto-ajena.txt"], f"deshacer todo: sin reglas y solo queda el archivo ajeno ({media(root)})")
     ok(sha(pj) == h_prod and sha(root / "site" / "assets" / "media" / "abc-original.webp") == h_orig, "al final, products.json y la foto original siguen idénticos")
 
+    # ── vídeo en la galería (necesita ffmpeg; si no está, se omite)
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        def sonda(ruta, ent):
+            """Valor(es) de ffprobe para el primer flujo `ent` ('v:0' o 'a:0') de `ruta`: (codec, ancho, alto, pix_fmt) del vídeo o el códec del audio; None si no hay flujo."""
+            r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", ent, "-show_entries", "stream=codec_name,width,height,pix_fmt", "-of", "json", str(ruta)], capture_output=True, text=True)
+            fl = json.loads(r.stdout).get("streams", [])
+            return (fl[0].get("codec_name"), fl[0].get("width"), fl[0].get("height"), fl[0].get("pix_fmt")) if fl else None
+
+        def clip(ruta, fuente="testsrc=size=1920x1080:rate=10", seg=3, audio=True):
+            """Crea un vídeo de prueba corto (imagen de test de ffmpeg y un tono) en `ruta` y devuelve la ruta."""
+            cmd = ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", fuente]
+            if audio:
+                cmd += ["-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100"]
+            cmd += ["-t", str(seg), "-c:v", "libx264", "-pix_fmt", "yuv420p", *(["-c:a", "aac"] if audio else []), str(ruta)]
+            subprocess.run(cmd, check=True)
+            return ruta
+
+        v1 = clip(src / "demo.mp4")
+        c, o, e = correr(root, "--producto=10", f"--video={v1}", "--video-alt=Vídeo de prueba")
+        r = {x["product_id"]: x for x in reglas(root)["products"]}
+        vi = r[10]["videos"][0] if c == 0 and 10 in r else None
+        ok(c == 0 and vi is not None, f"vídeo: se añade a un producto que ya tenía una foto en el catálogo ({e})")
+        if vi:
+            mp4, po, pt = root / "site" / vi["file"], root / "site" / vi["poster"], root / "site" / vi["poster_thumb"]
+            ok(mp4.exists() and po.exists() and pt.exists() and mp4.name.startswith("video-10-") and mp4.suffix == ".mp4", "vídeo: existen el MP4, el póster y su miniatura con el nombre esperado")
+            vv, aa = sonda(mp4, "v:0"), sonda(mp4, "a:0")
+            ok(vv[0] == "h264" and vv[3] == "yuv420p" and vv[1] == 1280 and vv[2] == 720 and (vi["w"], vi["h"]) == (1280, 720), f"vídeo: H.264 yuv420p reducido de 1920×1080 a 1280×720 ({vv})")
+            ok(aa and aa[0] == "aac", "vídeo: conserva el audio en AAC")
+            cab = mp4.read_bytes()[:400000]
+            ok(0 <= cab.find(b"moov") < (cab.find(b"mdat") if cab.find(b"mdat") >= 0 else 10 ** 9), "vídeo: «faststart» (moov antes que mdat: empieza a verse sin bajarlo entero)")
+            with Image.open(po) as p1, Image.open(pt) as p2:
+                ok(max(p1.size) <= 1280 and max(p2.size) == 480, f"vídeo: póster de {p1.size} y miniatura de {p2.size}")
+            ok(vi["alt"]["es"] == "Vídeo de prueba" and vi["alt"]["en"] == "Video: Voltage variator one" and vi["alt"]["fr"] == "Vidéo : Variador uno" and vi["alt"]["de"] == "Video: Spannungsregler eins", "vídeo: título por idioma (--video-alt en castellano, el resto con el nombre del producto)")
+            ok(abs(vi["duration"] - 3.0) < 0.3 and r[10]["images"] == [], "vídeo: duración anotada; sin --foto no se inventan fotos (la galería usa las del catálogo)")
+            ok(sha(pj) == h_prod, "vídeo: products.json intacto")
+        # la biblioteca de Node acepta lo escrito (con el vídeo)
+        if nodo and vi:
+            js2 = ("import fs from 'node:fs'; import { applyProductImages } from '" + (ROOT / "site" / "lib" / "product-images.mjs").as_uri() + "';"
+                   "const r = JSON.parse(fs.readFileSync(process.argv[1],'utf8')); const ps = JSON.parse(fs.readFileSync(process.argv[2],'utf8'));"
+                   "const rep = applyProductImages({ rules: r.products, products: ps, exists: (f) => fs.existsSync(process.argv[3] + '/' + f) });"
+                   "console.log(JSON.stringify({ p: rep.problems, v: (ps.find((x)=>x.id===10).videos||[]).length, imgs: ps.find((x)=>x.id===10).images.length }));")
+            res = subprocess.run([nodo, "--input-type=module", "-e", js2, str(root / "data" / "catalog" / "product-images.curated.json"), str(pj), str(root / "site")], capture_output=True, text=True)
+            try:
+                v = json.loads(res.stdout.strip().splitlines()[-1])
+            except Exception:  # noqa: BLE001
+                v = {"p": [res.stderr[:200]], "v": 0, "imgs": 0}
+            ok(v["p"] == [] and v["v"] == 1 and v["imgs"] == 1, f"vídeo: la biblioteca de Node acepta la regla con vídeo y deja la foto del catálogo: {v}")
+
+        # repetir el mismo vídeo: mismos archivos
+        antes = media(root)
+        c, _, _ = correr(root, "--producto=10", f"--video={v1}", "--video-alt=Vídeo de prueba")
+        ok(c == 0 and [n for n in media(root) if n.startswith("video-")] == [n for n in antes if n.startswith("video-")], "vídeo repetido: mismos archivos, sin duplicar")
+
+        # --foto sin --video conserva el vídeo; --video sin --foto conserva las fotos
+        c, _, _ = correr(root, "--producto=10", f"--foto={f1}")
+        r = {x["product_id"]: x for x in reglas(root)["products"]}
+        ok(c == 0 and len(r[10]["images"]) == 1 and len(r[10]["videos"]) == 1, "cambiar la foto conserva el vídeo")
+        c, _, _ = correr(root, "--producto=10", f"--video={v1}")
+        r = {x["product_id"]: x for x in reglas(root)["products"]}
+        ok(c == 0 and len(r[10]["images"]) == 1 and len(r[10]["videos"]) == 1, "cambiar el vídeo conserva la foto")
+
+        # sin audio, otro vídeo (sustituye al anterior y borra sus archivos)
+        v2 = clip(src / "mudo.mp4", "testsrc=size=640x360:rate=10", 2, audio=False)
+        c, o, _ = correr(root, "--producto=10", f"--video={v2}", "--sin-audio", "--poster-seg=0.5")
+        r = {x["product_id"]: x for x in reglas(root)["products"]}
+        v_nuevo = r[10]["videos"][0]
+        ok(c == 0 and v_nuevo["file"] != vi["file"] and not (root / "site" / vi["file"]).exists() and not (root / "site" / vi["poster"]).exists(), "otro vídeo: sustituye al anterior y borra el MP4 y el póster viejos")
+        ok(sonda(root / "site" / v_nuevo["file"], "a:0") is None and sonda(root / "site" / v_nuevo["file"], "v:0")[1] == 640, "otro vídeo: --sin-audio lo deja mudo y no se amplía (640 px)")
+        ok(not list((root / "site" / "assets" / "media").glob("*.parte")), "no quedan archivos .parte de conversiones")
+
+        # póster en blanco: aviso
+        blanco = clip(src / "blanco.mp4", "color=c=white:size=640x360:rate=10", 2, audio=False)
+        c, o, _ = correr(root, "--producto=10", f"--video={blanco}")
+        ok(c == 0 and "casi en blanco" in o, "póster en blanco: se avisa de que pruebe otro segundo")
+
+        # productos sin foto: el vídeo se rechaza y no deja rastro
+        estado = (media(root), json.dumps(reglas(root), sort_keys=True))
+        c, _, e = correr(root, "--producto=12", f"--video={v2}")
+        ok(c == 2 and "ninguna foto" in e and (media(root), json.dumps(reglas(root), sort_keys=True)) == estado, "producto sin ninguna foto: el vídeo se rechaza y no deja archivos ni reglas")
+        # vídeo ilegible, inexistente o demasiado largo
+        falso = src / "falso.mp4"
+        falso.write_text("no soy un vídeo")
+        c, _, e = correr(root, "--producto=10", f"--video={falso}")
+        ok(c == 2 and "no se puede leer como vídeo" in e, "archivo que no es un vídeo: se rechaza")
+        c, _, e = correr(root, "--producto=10", f"--video={src / 'nada.mp4'}")
+        ok(c == 2 and "no existe el vídeo" in e, "vídeo inexistente: se rechaza")
+        estado = (media(root), json.dumps(reglas(root), sort_keys=True))
+        c, _, e = correr(root, "--producto=10", f"--foto={f3}", f"--video={falso}")
+        ok(c == 2 and "no se puede leer como vídeo" in e, "foto buena y vídeo malo: se rechaza")
+        ok((media(root), json.dumps(reglas(root), sort_keys=True)) == estado, "foto buena y vídeo malo: nada queda a medias (la foto nueva se borra y la regla anterior sigue intacta)")
+
+        # --lista, --quitar-video y --deshacer
+        c, o, _ = correr(root, "--lista")
+        ok(c == 0 and "1 vídeo(s)" in o, "--lista cuenta los vídeos")
+        c, _, _ = correr(root, "--producto=10", f"--foto={f1}", "--modo=primera")
+        c, o, _ = correr(root, "--producto=10", "--quitar-video")
+        r = {x["product_id"]: x for x in reglas(root)["products"]}
+        ok(c == 0 and "vídeo quitado" in o and "videos" not in r[10] and len(r[10]["images"]) == 1, "--quitar-video: quita el vídeo y deja la foto cambiada")
+        ok(not any(n.startswith("video-") for n in media(root)) and any(n.startswith("foto-10-") for n in media(root)), "--quitar-video: borra el MP4 y el póster, no la foto")
+        c, o, _ = correr(root, "--producto=10", "--quitar-video")
+        ok(c == 0 and "no tenía ningún vídeo" in o, "--quitar-video dos veces: lo dice sin fallar")
+        c, _, _ = correr(root, "--producto=10", f"--video={v2}")
+        c, _, _ = correr(root, "--producto=10", "--deshacer")
+        ok(reglas(root)["products"] == [] and media(root) == ["foto-ajena.txt"], f"--deshacer: quita la regla, las fotos y el vídeo ({media(root)})")
+        c, _, _ = correr(root, "--producto=10", f"--video={v2}")
+        c, _, _ = correr(root, "--producto=10", "--quitar-video")
+        ok(reglas(root)["products"] == [] and media(root) == ["foto-ajena.txt"], "--quitar-video sin fotos cambiadas: desaparece la regla entera")
+        ok(sha(pj) == h_prod, "al final del vídeo, products.json sigue idéntico")
+    else:
+        print("  (ffmpeg no está: se omiten las pruebas del vídeo)")
+
 print(f"✗ {FAIL} fallo(s), {PASS} correctas" if FAIL else f"✓ {PASS} comprobaciones del script de fotos")
 sys.exit(1 if FAIL else 0)

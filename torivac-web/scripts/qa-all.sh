@@ -39,6 +39,7 @@ paso "Idioma"                                   node scripts/qa-lang.mjs
 paso "Gráficos"                                 node scripts/qa-art.mjs
 paso "Aspectos (Ficha técnica / Clásico)"       node scripts/qa-theme.mjs
 paso "Tienda: filtros, orden, precio y compra"  node scripts/qa-shop.mjs
+paso "Galería de la ficha con vídeo (3 aspectos, 4 idiomas)"  node scripts/qa-gallery-video.mjs
 for B in "" "--php"; do
   paso "Web ↔ backend ${B:-worker}: pedido y contacto"  node scripts/qa-live.mjs $B
   paso "Panel ↔ backend ${B:-worker}"                   node scripts/qa-admin-live.mjs $B

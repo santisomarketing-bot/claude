@@ -28,6 +28,14 @@ export function productNode(base, { path, name, description, images, category })
     ...(category ? { category } : {}),
   };
 }
+/** Nodo VideoObject de un vídeo de la ficha (URL absolutas; `uploadDate` es obligatorio para Google; la duración va en formato ISO 8601, p. ej. PT23S). */
+export function videoNode(base, { path, name, description, contentUrl, thumbnailUrl, uploadDate, duration }) {
+  const min = Math.floor(duration / 60), seg = Math.round(duration % 60);
+  return {
+    '@type': 'VideoObject', '@id': `${base}${path}#video`, name, description: clip(description || name, 300), contentUrl, thumbnailUrl, uploadDate,
+    ...(duration ? { duration: `PT${min ? min + 'M' : ''}${seg || !min ? seg + 'S' : ''}` } : {}),
+  };
+}
 /** ItemList de un listado (productos de una categoría / todas las fichas). */
 export function itemListNode(base, path, items) {
   return { '@type': 'ItemList', '@id': `${base}${path}#list`, numberOfItems: items.length, itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: base + it.path, name: it.name })) };

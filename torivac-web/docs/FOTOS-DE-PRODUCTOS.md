@@ -49,6 +49,31 @@ Para varias fotos, repetir `--foto=a.jpg --foto=b.jpg`. Ejecutar otra vez sobre 
 
 Sin opciones, el alt es el nombre del producto en cada idioma. Si hace falta algo más descriptivo: `--alt="Variador portátil con maletín cerrado"`, y `--alt-en`, `--alt-fr`, `--alt-de` para los otros idiomas (los que se omitan usan el nombre del producto). Con varias fotos, la segunda y las siguientes llevan « (2)», « (3)».
 
+## Colgar un vídeo en la galería de un producto
+
+Un vídeo va **dentro de la galería de fotos de la ficha**, como una miniatura más con una marca de «play», al final de las fotos. Al elegirla, el reproductor sustituye a la foto grande (con controles; no arranca solo). Hace falta que la ficha tenga **al menos una foto**.
+
+```bash
+# Colgar un vídeo (se puede combinar con --foto en la misma orden)
+python3 -I scripts/set_product_photo.py --producto=966 --video=/ruta/al/video.mp4 \
+    --video-alt="Vídeo de las resistencias de puesta a tierra de Torivac"
+
+# Quitar solo el vídeo (las fotos se quedan)
+python3 -I scripts/set_product_photo.py --producto=966 --quitar-video
+```
+
+Opciones: `--video-alt` (el título en castellano; sin él, «Vídeo de <producto>», y en los otros tres idiomas lo deriva del nombre del producto en cada uno), `--sin-audio` (quita el sonido), `--poster-seg=<segundos>` (el fotograma de la portada; por defecto el segundo 3, porque el primero suele ser un fundido en blanco). Si solo se pasa `--video`, las fotos que ya tenía la regla se conservan; si solo se pasan `--foto`, se conserva el vídeo.
+
+Qué hace: necesita `ffmpeg` y `ffprobe` (los trae el entorno del equipo). Reduce el vídeo a 1280 px de ancho como mucho, H.264 con `faststart` (empieza a verse sin esperar a bajarlo entero) y audio AAC de 96 kbit/s; saca la portada (WebP de 1280 px y miniatura de 480 px) y lo guarda como `video-<id>-<huella>.mp4` en `site/assets/media`. Un vídeo de 42 MB de 1080p suele quedar en 2–5 MB. Avisa si el resultado pasa de 15 MB o si la portada sale en blanco, y rechaza los vídeos de más de 10 minutos.
+
+Lo que conviene saber:
+
+- **Si el vídeo de origen trae barras negras a los lados** (pasa con vídeos 16:9 que en realidad son verticales o cuadrados), se verán también en la web. Lo mejor es pedir al cliente que lo exporte sin barras.
+- El vídeo **no se carga al abrir la página** (`preload="none"`): solo se descarga cuando alguien le da al play, así que no pesa en el rendimiento de la ficha ni de los listados. Las tarjetas, categorías y el sitemap de imágenes siguen usando solo las fotos.
+- La ficha lleva un `VideoObject` en el JSON-LD (nombre, portada, duración, fecha).
+- **No se añade a la tarjeta de la tienda ni al PDF del presupuesto**: allí sigue saliendo la primera foto.
+- El `.htaccess` de Torivac no tiene regla de caché para `.mp4` (usa la general de «archivos estáticos» del servidor); no hace falta tocarla. El actualizador sí lleva el vídeo y su portada.
+
 ## Qué hace el script
 
 Abre la foto, corrige la orientación del móvil, la guarda como WebP de hasta 1200 px y su miniatura de 480 px en `site/assets/media/foto-<id>-<huella>.webp`, prepara la miniatura de 96 px del PDF del presupuesto y anota todo en `product-images.curated.json` (con la fecha y el motivo; `--motivo="…"` lo personaliza). La misma foto da siempre los mismos nombres.
@@ -61,7 +86,7 @@ Es un cambio de la web como cualquier otro: compilar y empaquetar con el mismo a
 
 ## Lo que NO hace
 
-- No cambia las fotos de **categorías, portada, blog, logo ni vídeos**: cada una tiene su propio camino. La tarjeta de una categoría muestra la primera foto de su primer producto, así que cambia sola si se cambia esa.
+- No cambia las fotos de **categorías, portada, blog ni logo**, ni cuelga vídeos fuera de la galería de un producto: cada una tiene su propio camino. La tarjeta de una categoría muestra la primera foto de su primer producto, así que cambia sola si se cambia esa.
 - No genera ni retoca fotos con IA ni quita fondos: se trabaja con la foto que se recibe.
 - No sustituye el logo ni lo genera.
 - No guarda la foto original del cliente: conservarla es cosa del equipo (la carpeta de entrega del cliente).

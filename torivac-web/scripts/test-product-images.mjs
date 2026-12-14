@@ -97,6 +97,44 @@ const una = (r, exists = todos) => { const ps = mk(); const rep = applyProductIm
   ok(rep.problems.length === 0 && Object.keys(rep.thumbs).length === 0, 'pdf_thumb que no es data:image/: se ignora, no se cuela en thumbs');
 }
 
+// ── vídeos de la galería (p.videos)
+{
+  /** Vídeo de regla de prueba (el que escribe set_product_photo.py --video): MP4, póster y miniatura del póster. */
+  const vid = (n, extra = {}) => ({ file: `assets/media/video-1-${n}.mp4`, poster: `assets/media/video-1-${n}-poster.webp`, poster_thumb: `assets/media/video-1-${n}-poster-t.webp`, w: 1280, h: 720, duration: 23, alt: { es: `vídeo ${n}`, en: `video ${n}` }, ...extra });
+  let [ps, rep] = una({ product_id: 1, mode: 'main', images: [nueva('a')], videos: [vid('a')], date: '2026-12-14' });
+  ok(rep.problems.length === 0 && rep.applied[0].v === 1, 'vídeo + foto: sin problemas y se cuenta el vídeo');
+  ok(ps[0].videos.length === 1 && ps[0].videos[0].file.endsWith('video-1-a.mp4') && ps[0].videos[0].poster.endsWith('video-1-a-poster.webp') && ps[0].videos[0].thumb.endsWith('-poster-t.webp'), 'vídeo: archivo, póster y miniatura del póster');
+  ok(ps[0].videos[0].duration === 23 && ps[0].videos[0].alt.en === 'video a' && ps[0].videos[0].date === '2026-12-14', 'vídeo: duración, título por idioma y fecha de la regla (para el JSON-LD)');
+  ok(ps[0].images[0].file.endsWith('foto-1-a.webp') && ps[0].images.length === 3, 'vídeo + foto: la foto se aplica como siempre y el vídeo no entra en la lista de fotos');
+
+  [ps, rep] = una({ product_id: 1, mode: 'main', images: [], videos: [vid('b')] });
+  ok(rep.problems.length === 0 && ps[0].videos.length === 1 && JSON.stringify(ps[0].images) === JSON.stringify(mk()[0].images), 'solo vídeo: las fotos del producto no se tocan');
+  ok(!('videos' in ps[1]) && !('videos' in ps[2]), 'solo vídeo: los demás productos no ganan la propiedad videos');
+
+  [ps, rep] = una({ product_id: 1, mode: 'main', images: [], videos: [{ file: 'assets/media/v.webm', poster: 'assets/media/p.webp', alt: { es: 'x' } }] });
+  ok(rep.problems.length === 0 && ps[0].videos[0].thumb === 'assets/media/p.webp' && ps[0].videos[0].duration === null, 'vídeo sin miniatura del póster ni duración: thumb = póster y duración nula; admite .webm');
+
+  [ps, rep] = una({ product_id: 3, mode: 'main', images: [], videos: [vid('c')] });
+  ok(rep.applied.length === 0 && rep.problems.some((p) => p.includes('al menos una foto')), 'un vídeo en un producto sin fotos se rechaza');
+  [ps, rep] = una({ product_id: 3, mode: 'main', images: [nueva('d')], videos: [vid('d')] });
+  ok(rep.problems.length === 0 && ps[2].images.length === 1 && ps[2].videos.length === 1, 'un vídeo en un producto sin fotos vale si la regla trae una foto');
+
+  /** Comprueba que la regla `r` da un problema que contiene `texto` y deja los productos como estaban. */
+  const malo = (r, texto, msg, exists = todos) => {
+    const [pp, rr] = una(r, exists);
+    ok(rr.applied.length === 0 && rr.problems.some((p) => p.includes(texto)), `${msg}: se avisa («${texto}»)`);
+    ok(JSON.stringify(pp) === JSON.stringify(mk()), `${msg}: los productos no cambian (ni fotos ni vídeos)`);
+  };
+  malo({ product_id: 1, mode: 'main', images: [nueva('a')], videos: [vid('a')] }, 'no existe assets/media/video-1-a.mp4', 'MP4 ausente', (f) => !f.endsWith('.mp4'));
+  malo({ product_id: 1, mode: 'main', images: [], videos: [vid('a')] }, 'no existe el póster', 'póster ausente', (f) => !f.endsWith('-poster.webp'));
+  malo({ product_id: 1, mode: 'main', images: [], videos: [vid('a')] }, 'no existe la miniatura', 'miniatura del póster ausente', (f) => !f.endsWith('-poster-t.webp'));
+  malo({ product_id: 1, mode: 'main', images: [], videos: [vid('a', { file: 'assets/media/video-1-a.mov' })] }, 'no es un .mp4 ni un .webm', 'extensión no web');
+  malo({ product_id: 1, mode: 'main', images: [], videos: [vid('a', { alt: {} })] }, 'título (alt) en castellano', 'vídeo sin título');
+  malo({ product_id: 1, mode: 'main', images: [], videos: [vid('a', { poster: '' })] }, 'falta el póster', 'vídeo sin póster');
+  malo({ product_id: 1, mode: 'main', images: [nueva('a')], videos: [vid('a', { alt: {} })] }, 'vídeo 1', 'un vídeo malo invalida también la foto buena de la regla');
+  malo({ product_id: 1, mode: 'main', images: [], videos: [] }, 'ni vídeos', 'regla sin fotos ni vídeos');
+}
+
 // ── sin reglas no hace nada
 {
   const ps = mk();

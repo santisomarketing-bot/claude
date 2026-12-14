@@ -157,6 +157,25 @@
   refresh(); document.addEventListener('tv:prices', refresh);
 
   // ───────────────────────────────────────── [GALLERY]
-  var main = $('[data-main]'), zoom = $('[data-zoom]');
-  $$('[data-thumb]').forEach(function (b) { b.addEventListener('click', function () { main.src = b.getAttribute('data-thumb'); if (zoom) zoom.href = b.getAttribute('data-thumb'); $$('[data-thumb]').forEach(function (x) { x.setAttribute('aria-current', x === b); }); }); });
+  var main = $('[data-main]'), zoom = $('[data-zoom]'), vid = $('[data-video]');
+  // Cada miniatura de foto muestra su foto (y para el vídeo, si está sonando); la miniatura de vídeo enseña el reproductor y le da al play (un clic del usuario lo permite). Sin JavaScript la ficha
+  // sigue mostrando la primera foto, como siempre.
+  /** Marca como actual (aria-current) la miniatura `btn` y desmarca las demás. */
+  function mark(btn) { $$('[data-thumb],[data-vthumb]').forEach(function (x) { x.setAttribute('aria-current', x === btn); }); }
+  /** Muestra la foto de la miniatura `btn` (parando el vídeo si estaba sonando). */
+  function showImage(btn) {
+    if (vid) { vid.pause(); vid.hidden = true; }
+    main.hidden = false; if (zoom) zoom.hidden = false;
+    main.src = btn.getAttribute('data-thumb'); if (zoom) zoom.href = btn.getAttribute('data-thumb'); mark(btn);
+  }
+  /** Muestra el reproductor con el vídeo de la miniatura `btn` y lo pone en marcha. */
+  function showVideo(btn) {
+    if (!vid) return;
+    var src = btn.getAttribute('data-vthumb');
+    if (vid.getAttribute('src') !== src) { vid.setAttribute('src', src); vid.setAttribute('poster', btn.getAttribute('data-poster')); vid.setAttribute('aria-label', btn.getAttribute('data-title')); }
+    main.hidden = true; if (zoom) zoom.hidden = true; vid.hidden = false; mark(btn);
+    var pr = vid.play(); if (pr && pr.catch) pr.catch(function () { /* el navegador no deja reproducir solo: queda el póster con los controles */ });
+  }
+  $$('[data-thumb]').forEach(function (b) { b.addEventListener('click', function () { showImage(b); }); });
+  $$('[data-vthumb]').forEach(function (b) { b.addEventListener('click', function () { showVideo(b); }); });
 })();

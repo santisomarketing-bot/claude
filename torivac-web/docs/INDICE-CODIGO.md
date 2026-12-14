@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2523/2523 funciones descritas (100 %) · 255/255 archivos con cabecera.
+**Cobertura**: 2540/2540 funciones descritas (100 %) · 256/256 archivos con cabecera.
 
 
 ## `site/`
@@ -113,14 +113,15 @@ Secciones: `[TEMPLATES]` · `[ART]` · `[A11Y]` · `[META]` · `[LAYOUT]` · `[T
 - `drawingImages` (l. 637) — Imágenes de los dibujos de un producto para el sitemap (con su alt).
 - `drawingsSection` (l. 642) — Sección «Dibujos técnicos» de la ficha: una figura por dibujo (un <img> normal con tamaño, alt y carga diferida; funciona sin JS), que se amplía en una pestaña nueva. Vacía si el producto no tiene.
 - `productBody` (l. 655) — Ficha de producto: galería, etiquetas de tensión, descripción, fichas PDF, tabla de modelos con cantidades y relacionados.
-- `quoteBody` (l. 721) — Página del presupuesto: tabla del pedido, carga de CSV/Excel y formulario de datos para enviarlo o descargar el PDF.
-- `filesNote` (l. 751) — Aviso de que la web no recibe archivos: el texto `key` en el idioma, con el correo de pedidos como enlace (los archivos técnicos se mandan por correo, nunca por el formulario).
-- `contactForm` (l. 757) — Formulario de contacto accesible (nombre, email, mensaje, privacidad y campo trampa antispam); `where` hace únicos los ids.
-- `contactIntro` (l. 774) — introducción de la página de contacto: textos originales (sin el formulario de WPForms, que se sustituye por el propio)
-- `contactPageOriginal` (l. 779) — «Original»: página de contacto como la de la web actual: recuadro blanco con sombra naranja y el formulario a la izquierda; a la derecha el texto y los datos (dirección, teléfono, correo) con su icono. `blocks` son los textos de la página sin el título (que es el h1); `logo` es la foto del logotipo si la página la trae y `bg` la del fondo de la sección (trazos del logotipo). Con selector de aspecto va aparte del bloque de siempre (el formulario lleva otros ids).
-- `plainOf` (l. 784) — Texto de un párrafo sin etiquetas.
-- `li` (l. 791) — Fila de datos de contacto («Original»): icono, texto y enlace de teléfono o correo según el tipo.
-- `lv2` (l. 794) — Encabezados de un trozo de HTML con aria-level 2.
+- `vTitle` (l. 669) — nombre accesible de un vídeo: su texto alternativo en el idioma de la página o, si falta, el nombre del producto
+- `quoteBody` (l. 727) — Página del presupuesto: tabla del pedido, carga de CSV/Excel y formulario de datos para enviarlo o descargar el PDF.
+- `filesNote` (l. 757) — Aviso de que la web no recibe archivos: el texto `key` en el idioma, con el correo de pedidos como enlace (los archivos técnicos se mandan por correo, nunca por el formulario).
+- `contactForm` (l. 763) — Formulario de contacto accesible (nombre, email, mensaje, privacidad y campo trampa antispam); `where` hace únicos los ids.
+- `contactIntro` (l. 780) — introducción de la página de contacto: textos originales (sin el formulario de WPForms, que se sustituye por el propio)
+- `contactPageOriginal` (l. 785) — «Original»: página de contacto como la de la web actual: recuadro blanco con sombra naranja y el formulario a la izquierda; a la derecha el texto y los datos (dirección, teléfono, correo) con su icono. `blocks` son los textos de la página sin el título (que es el h1); `logo` es la foto del logotipo si la página la trae y `bg` la del fondo de la sección (trazos del logotipo). Con selector de aspecto va aparte del bloque de siempre (el formulario lleva otros ids).
+- `plainOf` (l. 790) — Texto de un párrafo sin etiquetas.
+- `li` (l. 797) — Fila de datos de contacto («Original»): icono, texto y enlace de teléfono o correo según el tipo.
+- `lv2` (l. 800) — Encabezados de un trozo de HTML con aria-level 2.
 
 ## `site/lib/`
 
@@ -206,8 +207,9 @@ Secciones: `[NEWCONTENT]` · `[LOAD]` · `[BUILD]`
 
 Secciones: `[PRODUCT-IMAGES]`
 
-- `defectsOf` (l. 18) — Comprueba una imagen de regla y devuelve la lista de defectos (vacía si está bien); `exists(ruta)` dice si el archivo está en site/.
-- `applyProductImages` (l. 29) — Aplica las reglas sobre los productos en memoria; devuelve lo aplicado, los problemas y las miniaturas del PDF a añadir a thumbs.
+- `defectsOf` (l. 20) — Comprueba una imagen de regla y devuelve la lista de defectos (vacía si está bien); `exists(ruta)` dice si el archivo está en site/.
+- `videoDefectsOf` (l. 31) — Comprueba un vídeo de regla (archivo MP4/WebM, póster y título en castellano) y devuelve la lista de defectos (vacía si está bien).
+- `applyProductImages` (l. 45) — Aplica las reglas sobre los productos en memoria; devuelve lo aplicado, los problemas y las miniaturas del PDF a añadir a thumbs.
 
 ### `proposals-apply.mjs`
 
@@ -260,11 +262,12 @@ Secciones: `[SEO]`
 - `ogLocale` (l. 11) — Código de locale de Open Graph (es_ES, en_GB, fr_FR, de_DE) del idioma; es_ES si no se reconoce.
 - `clip` (l. 14) — Recorta un texto a `max` caracteres sin partir palabras.
 - `productNode` (l. 22) — Nodo Product de una ficha. `images`: URLs absolutas.
-- `itemListNode` (l. 32) — ItemList de un listado (productos de una categoría / todas las fichas).
-- `postNode` (l. 36) — BlogPosting de una entrada.
-- `pageGraph` (l. 48) — Grafo completo de una página.
-- `ldScript` (l. 75) — <script type="application/ld+json"> seguro para incrustar (escapa < y el separador U+2028/2029).
-- `jsonScript` (l. 81) — Bloque de datos <script type="application/json" id="…"> (no se ejecuta: la CSP de producción puede prohibir TODO script en línea). Escapa < y los separadores U+2028/2029.
+- `videoNode` (l. 32) — Nodo VideoObject de un vídeo de la ficha (URL absolutas; `uploadDate` es obligatorio para Google; la duración va en formato ISO 8601, p. ej. PT23S).
+- `itemListNode` (l. 40) — ItemList de un listado (productos de una categoría / todas las fichas).
+- `postNode` (l. 44) — BlogPosting de una entrada.
+- `pageGraph` (l. 56) — Grafo completo de una página.
+- `ldScript` (l. 83) — <script type="application/ld+json"> seguro para incrustar (escapa < y el separador U+2028/2029).
+- `jsonScript` (l. 89) — Bloque de datos <script type="application/json" id="…"> (no se ejecuta: la CSP de producción puede prohibir TODO script en línea). Escapa < y los separadores U+2028/2029.
 
 ### `shared-client.mjs`
 
@@ -939,6 +942,9 @@ Secciones: `[SHOP]` · `[FILTERS]` · `[STORE]` · `[MODELS]` · `[EXTRAS]` · `
 - `updatePrice` (l. 145) — Actualiza el precio unitario, los tramos y el importe de una fila de la tabla de modelos según la cantidad escrita.
 - `allPrices` (l. 154) — Actualiza el precio de todas las filas y muestra u oculta el aviso de demo según el modo de la hoja de precios.
 - `refresh` (l. 156) — Rehace las referencias extra y los precios de las filas; corre al cargar y en cada evento tv:prices.
+- `mark` (l. 164) — Cada miniatura de foto muestra su foto (y para el vídeo, si está sonando); la miniatura de vídeo enseña el reproductor y le da al play (un clic del usuario lo permite). Sin JavaScript la ficha
+- `showImage` (l. 166) — Muestra la foto de la miniatura `btn` (parando el vídeo si estaba sonando).
+- `showVideo` (l. 172) — Muestra el reproductor con el vídeo de la miniatura `btn` y lo pone en marcha.
 
 ## `site/assets/css/`
 
@@ -1354,23 +1360,28 @@ Sesión 16 · Auditoría SEO/GEO/accesibilidad estática de un build con --base 
 
 ### `set_product_photo.py`
 
-Cambiar la foto de un producto (o quitar el cambio) sin tocar products.json.    python3 -I scripts/set_product_photo.py --buscar=variador            # encuentra el producto: id, nombre, fotos actuales
+Cambiar la foto de un producto, colgarle un vídeo en la galería (o quitar el cambio) sin tocar products.json.    python3 -I scripts/set_product_photo.py --buscar=variador            # encuentra el producto: id, nombre, fotos actuales
 
-- `rutas` (l. 43) — Rutas del proyecto bajo `root`: catálogo, archivo de reglas y carpeta de medios.
-- `cargar_productos` (l. 49) — Lee products.json (lista de productos).
-- `cargar_reglas` (l. 56) — Lee el archivo de reglas (o uno vacío si aún no existe) → dict con `_doc` y `products`.
-- `guardar_reglas` (l. 65) — Escribe el archivo de reglas ordenado por producto, con sangría y salto de línea final.
-- `nombre_es` (l. 73) — Nombre del producto en castellano.
-- `buscar` (l. 78) — Productos cuyo id, nombre, slug, SKU o referencia de variante contienen `texto` (sin distinguir mayúsculas).
-- `resolver` (l. 90) — El producto que nombra `ref`: id exacto, slug exacto, SKU exacto o referencia exacta de una variante; si no hay uno solo, explica qué pasa.
-- `miniatura_pdf` (l. 104) — Miniatura cuadrada `lado`×`lado` en JPEG (fondo blanco, imagen centrada) como URI data:, igual que scripts/make_thumbs.py, para el PDF del presupuesto.
-- `preparar_foto` (l. 120) — Convierte la foto `ruta` en los archivos del sitio y devuelve su registro {file, thumb, w, h, pdf_thumb}; añade a `avisos` lo que el equipo debe saber.
-- `textos_alt` (l. 150) — Texto alternativo en los cuatro idiomas: el indicado con --alt* o el nombre del producto; con varias fotos, la n-ésima lleva « (n)».
-- `referenciados` (l. 161) — Conjunto de archivos (grande y miniatura) que alguna regla usa.
-- `limpiar_huerfanos` (l. 166) — Borra de site/assets/media los foto-<pid>-* que ya ninguna regla usa; devuelve cuántos.
-- `aplicar` (l. 177) — Anota la regla de `args.producto` con las fotos de `args.foto` (sustituye la que hubiera); devuelve (producto, regla, avisos, borrados).
-- `deshacer` (l. 199) — Quita la regla del producto `ref` y borra sus archivos; devuelve (producto, había_regla, borrados).
-- `main` (l. 209) — Punto de entrada: interpreta las opciones y ejecuta buscar, lista, deshacer o cambio de foto; devuelve 0 si fue bien y 2 si hubo un fallo explicable.
+- `rutas` (l. 54) — Rutas del proyecto bajo `root`: catálogo, archivo de reglas y carpeta de medios.
+- `cargar_productos` (l. 60) — Lee products.json (lista de productos).
+- `cargar_reglas` (l. 67) — Lee el archivo de reglas (o uno vacío si aún no existe) → dict con `_doc` y `products`.
+- `guardar_reglas` (l. 76) — Escribe el archivo de reglas ordenado por producto, con sangría y salto de línea final.
+- `nombre_es` (l. 84) — Nombre del producto en castellano.
+- `buscar` (l. 89) — Productos cuyo id, nombre, slug, SKU o referencia de variante contienen `texto` (sin distinguir mayúsculas).
+- `resolver` (l. 101) — El producto que nombra `ref`: id exacto, slug exacto, SKU exacto o referencia exacta de una variante; si no hay uno solo, explica qué pasa.
+- `miniatura_pdf` (l. 115) — Miniatura cuadrada `lado`×`lado` en JPEG (fondo blanco, imagen centrada) como URI data:, igual que scripts/make_thumbs.py, para el PDF del presupuesto.
+- `preparar_foto` (l. 131) — Convierte la foto `ruta` en los archivos del sitio y devuelve su registro {file, thumb, w, h, pdf_thumb}; añade a `avisos` lo que el equipo debe saber.
+- `textos_alt` (l. 161) — Texto alternativo en los cuatro idiomas: el indicado con --alt* o el nombre del producto; con varias fotos, la n-ésima lleva « (n)».
+- `titulos_video` (l. 172) — Título del vídeo en los cuatro idiomas: --video-alt en castellano o «Vídeo de <producto>» (y su equivalente en en, fr y de); con varios vídeos, el n-ésimo lleva « (n)».
+- `sha_archivo` (l. 183) — Huella sha256 (8 primeros caracteres) del contenido de `ruta`, leído por trozos (un vídeo puede pesar decenas de MB).
+- `sonda_video` (l. 192) — Lee con ffprobe (duración en segundos, ancho, alto) del primer vídeo de `ruta`; Fallo si no es un vídeo que se pueda leer.
+- `ejecutar` (l. 203) — Ejecuta `cmd` sin mostrar nada; si falla, lanza Fallo con el motivo de ffmpeg.
+- `preparar_video` (l. 211) — Convierte el vídeo `ruta` en MP4 H.264 (hasta 1280 px, faststart) y le saca un póster WebP; devuelve {file, poster, poster_thumb, w, h, duration}.
+- `referenciados` (l. 265) — Conjunto de archivos (fotos, miniaturas, vídeos y pósters) que alguna regla usa.
+- `limpiar_huerfanos` (l. 272) — Borra de site/assets/media los foto-<pid>-* y video-<pid>-* que ya ninguna regla usa (y los .parte de conversiones a medias); devuelve cuántos.
+- `aplicar` (l. 284) — Anota la regla de `args.producto` con las fotos de `args.foto` y/o el vídeo de `args.video` (lo que no se pase se conserva de la regla anterior); devuelve (producto, regla, avisos, borrados).
+- `deshacer` (l. 323) — Quita la regla del producto `ref` (o solo su vídeo) y borra los archivos que dejan de usarse; devuelve (producto, había_algo_que_quitar, borrados).
+- `main` (l. 339) — Punto de entrada: interpreta las opciones y ejecuta buscar, lista, deshacer o cambio de foto; devuelve 0 si fue bien y 2 si hubo un fallo explicable.
 
 ### `slice.py`
 
@@ -1401,6 +1412,8 @@ Pruebas de scripts/set_product_photo.py sobre una copia mínima del proyecto en 
 - `reglas` (l. 56) — Lee el archivo de reglas del proyecto de prueba.
 - `media` (l. 61) — Nombres de los archivos foto-* de la carpeta de medios.
 - `sha` (l. 66) — Huella sha256 de un archivo.
+- `sonda` (l. 227) — Valor(es) de ffprobe para el primer flujo `ent` ('v:0' o 'a:0') de `ruta`: (codec, ancho, alto, pix_fmt) del vídeo o el códec del audio; None si no hay flujo.
+- `clip` (l. 233) — Crea un vídeo de prueba corto (imagen de test de ffmpeg y un tono) en `ruta` y devuelve la ruta.
 
 ### `ux_proposals.py`
 
@@ -1671,6 +1684,15 @@ Secciones: `[QA-DRAWINGS]`
 - `pathOf` (l. 38) — Ruta de la ficha de un producto en un idioma (la misma regla que site/build.mjs: la de la web original o /<idioma>/product/<slug>/).
 - `unesc` (l. 41) — Deshace las entidades HTML básicas (&quot; &amp; &lt; &gt; &#39;) del atributo alt para compararlo con el texto plano.
 - `pick` (l. 77) — Rutas de la ficha del producto `id` en cada idioma, para abrirla en el navegador.
+
+### `qa-gallery-video.mjs`
+
+[QA-GALLERY-VIDEO] El vídeo de la galería de la ficha (data/catalog/product-images.curated.json › videos, que escribe scripts/set_product_photo.py --video): la ficha lo ofrece como una miniatura más con su reproductor oculto y SIN descargar el archivo hasta que se elige; al elegirlo se ve el reproductor y se pone en marcha; al volver a una foto se para y se ve la foto; funciona en los tres aspectos y en los cuatro idiomas, sin desbordes en móvil y sin fallos de accesibilidad graves; en producción lleva su VideoObject (JSON-LD); y una ficha sin vídeo no cambia.
+
+Secciones: `[QA-GALLERY-VIDEO]`
+
+- `ok` (l. 22) — Registra una comprobación: muestra el mensaje m como acierto o error según c y, si falla, suma un fallo.
+- `build` (l. 24) — Compila una variante del sitio en TMP/<name> con las opciones `args` y devuelve su carpeta.
 
 ### `qa-google.mjs`
 
@@ -1964,6 +1986,8 @@ Secciones: `[TEST-PRODUCT-IMAGES]`
 - `mk` (l. 25) — Productos de prueba: 1 con 3 fotos, 2 con una, 3 sin fotos.
 - `una` (l. 27) — Aplica una sola regla a productos nuevos y devuelve [productos, informe].
 - `malo` (l. 68) — Comprueba que la regla `r` da un problema que contiene `texto` y deja los productos como estaban.
+- `vid` (l. 103) — Vídeo de regla de prueba (el que escribe set_product_photo.py --video): MP4, póster y miniatura del póster.
+- `malo` (l. 123) — Comprueba que la regla `r` da un problema que contiene `texto` y deja los productos como estaban.
 
 ### `test-proposals.mjs`
 
