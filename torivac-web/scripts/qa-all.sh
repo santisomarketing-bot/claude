@@ -23,7 +23,7 @@ paso "Texto plano (navegador = Worker = PHP)"    node scripts/test-plain-text.mj
 paso "Conversor de texto del blog"              node scripts/test-blog-markdown.mjs
 paso "Conversor del blog: JavaScript = PHP"       node scripts/test-blog-markdown-php.mjs
 paso "Propuestas aprobadas con texto propio"    node scripts/test-proposals.mjs
-paso "Terminología (variadores de tensión)"        node scripts/test-terminology.mjs
+paso "Terminología y redacción (fabricantes, no distribuidores)"  bash -c 'node scripts/test-terminology.mjs && node scripts/test-wording.mjs'
 paso "Actualizador (paquete con solo lo que cambia)" python3 -I scripts/test-package-updater.py
 paso "Recuperar PDF técnicos (carpeta local y sha256)" python3 -I scripts/test-restore-pdfs.py
 paso "Fotos de producto (cambio y deshacer)"        bash -c 'node scripts/test-product-images.mjs && python3 -I scripts/test-set-product-photo.py'

@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2540/2540 funciones descritas (100 %) · 256/256 archivos con cabecera.
+**Cobertura**: 2547/2547 funciones descritas (100 %) · 257/257 archivos con cabecera.
 
 
 ## `site/`
@@ -11,7 +11,7 @@
 
 [BUILD] Generador del sitio estático Torivac (demo).  Uso:  node site/build.mjs [--base=https://dominio] [--out=carpeta] Lee data/catalog/*.json (fuente única de verdad) y escribe dist/ (HTML por idioma + assets + datos para JS). Secciones: [LOAD] [CATS] [PRODUCTS] [SITE] [EMIT] [DATA] [ASSETS]
 
-Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EMIT]` · `[DATA]` · `[ASSETS]` · `[THEME]` · `[NEWCONTENT]` · `[LIVE]` · `[GOOGLE]` · `[SEO-OVERRIDES]` · `[OVERRIDES]` · `[TERMINOLOGY]` · `[URL-FIXES]` · `[PROPOSALS-APPLIED]` · `[PRODUCT-IMAGES]` · `[DRAWINGS]` · `[ORIGINAL]` · `[SEO]` · `[BLOG]` · `[WORKER]` · `[ADMIN]` · `[PRICE-SHEET]` · `[PLAIN-TEXT]` · `[CSS]` · `[SEO-FILES]` · `[HOSTING]` · `[VERSIONES]`
+Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EMIT]` · `[DATA]` · `[ASSETS]` · `[THEME]` · `[NEWCONTENT]` · `[LIVE]` · `[GOOGLE]` · `[SEO-OVERRIDES]` · `[OVERRIDES]` · `[TERMINOLOGY]` · `[URL-FIXES]` · `[WORDING]` · `[PROPOSALS-APPLIED]` · `[PRODUCT-IMAGES]` · `[DRAWINGS]` · `[ORIGINAL]` · `[SEO]` · `[BLOG]` · `[WORKER]` · `[ADMIN]` · `[PRICE-SHEET]` · `[PLAIN-TEXT]` · `[CSS]` · `[SEO-FILES]` · `[HOSTING]` · `[VERSIONES]`
 
 - `arg0` (l. 28) — Valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
 - `arg` (l. 31) — Igual que arg0: valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
@@ -19,30 +19,30 @@ Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EM
 - `normName` (l. 83) — Normaliza un nombre de categoría para detectar duplicados: minúsculas, sin tildes ni signos y con las palabras en singular.
 - `depthOf` (l. 87) — Profundidad de una categoría en el árbol (0 = raíz), subiendo por `parent`.
 - `canon` (l. 90) — Id de la categoría que se conserva tras fusionar duplicados (el mismo `id` si no se fusionó).
-- `subtreeIds` (l. 152) — Ids de una categoría y de todas sus descendientes.
-- `prodIdsOf` (l. 154) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
-- `visible` (l. 158) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
-- `prune` (l. 160) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
-- `pth` (l. 190) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
-- `pickCats` (l. 251) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
-- `groupEquiv` (l. 271) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
-- `emit` (l. 282) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
-- `mkctx` (l. 284) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
-- `fitTitle` (l. 289) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
-- `crumbHome` (l. 291) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
-- `crumbProducts` (l. 293) — Miga de pan «Productos» del idioma `lang`: { name, path }.
-- `pickAlt` (l. 295) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
-- `absImg` (l. 297) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
-- `alts` (l. 304) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
-- `a` (l. 490) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
-- `copyDir` (l. 508) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
-- `css` (l. 518) — Texto del archivo site/assets/css/<n>.css.
-- `xml` (l. 538) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
-- `url` (l. 540) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
-- `sec` (l. 552) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
-- `t` (l. 579) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
-- `hashOf` (l. 597) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
-- `walk` (l. 607) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
+- `subtreeIds` (l. 158) — Ids de una categoría y de todas sus descendientes.
+- `prodIdsOf` (l. 160) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
+- `visible` (l. 164) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
+- `prune` (l. 166) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
+- `pth` (l. 196) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
+- `pickCats` (l. 257) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
+- `groupEquiv` (l. 277) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
+- `emit` (l. 288) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
+- `mkctx` (l. 290) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
+- `fitTitle` (l. 295) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
+- `crumbHome` (l. 297) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
+- `crumbProducts` (l. 299) — Miga de pan «Productos» del idioma `lang`: { name, path }.
+- `pickAlt` (l. 301) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
+- `absImg` (l. 303) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
+- `alts` (l. 310) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
+- `a` (l. 496) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
+- `copyDir` (l. 514) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
+- `css` (l. 524) — Texto del archivo site/assets/css/<n>.css.
+- `xml` (l. 544) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
+- `url` (l. 546) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
+- `sec` (l. 558) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
+- `t` (l. 585) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
+- `hashOf` (l. 603) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
+- `walk` (l. 613) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
 
 ### `templates.mjs`
 
@@ -2013,6 +2013,20 @@ Secciones: `[TEST-TERMINOLOGY]`
 - `ok` (l. 20) — Anota una comprobación: correcta, o fallo con su mensaje.
 - `byId` (l. 56) — Elemento de una lista de productos o categorías por su id.
 - `byId` (l. 106) — Elemento de una lista de productos o categorías por su id.
+
+### `test-wording.mjs`
+
+[TEST-WORDING] Pruebas de las correcciones de redacción (data/catalog/wording.curated.json, aplicadas con site/lib/terminology.mjs): Torivac FABRICA, así que la web no dice «distribuimos» ni habla de «distribuidores» (ni distributors, distributeurs, Händler…). Con el catálogo real: todas las frases de todas las reglas aparecen (si el catálogo cambia y una frase desaparece, falla); tras aplicarlas, en ninguno de los cuatro idiomas queda la palabra en nombres, textos cortos, descripciones, SEO, categorías ni páginas; antes sí estaba (la prueba no es vacía); no cambian nombres, URL, fotos ni otras
+
+Secciones: `[TEST-WORDING]`
+
+- `load` (l. 15) — Lee un JSON de data/catalog.
+- `clone` (l. 17) — Copia profunda de datos JSON.
+- `ok` (l. 20) — Anota una comprobación: correcta, o fallo con su mensaje.
+- `cadenas` (l. 32) — Todas las cadenas de un valor JSON (cadena, lista u objeto), con su ruta, para buscar texto.
+- `contar` (l. 39) — Cuántas cadenas del catálogo (productos, categorías y páginas) de un idioma llevan la palabra prohibida de ese idioma.
+- `byId` (l. 81) — lo que NO se pidió tocar
+- `txt` (l. 96) — Todo el texto de la descripción de un producto en un idioma, en una sola cadena.
 
 ### `verify-production.mjs`
 

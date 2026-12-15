@@ -1,0 +1,696 @@
+{
+ "_doc": "Correcciones de REDACCIÓN, en los cuatro idiomas, aplicadas en memoria al compilar con el mismo motor que la terminología (site/lib/terminology.mjs::applyTerminology). Hoy hay una sola: Torivac FABRICA, así que ni se presenta como distribuidora («fabricamos y distribuimos», «Somos distribuidores…») ni nombra a los «distribuidores» entre sus clientes: queda «fabricantes» y «fabricamos» (en inglés manufacturers, en francés fabricants, en alemán Hersteller). Cada regla tiene el formato de terminology.curated.json: scope, destino, lang, fields y pairs [[frase literal, frase nueva]]; una frase que ya no aparece se avisa en la compilación y la prueba (scripts/test-wording.mjs) falla. Se revierte borrando la regla. No toca nombres, URL ni los verbos «distribuir» (p. ej. «no solo distribuyen componentes, sino que también los fabrican»).",
+ "rules": [
+  {
+   "scope": "product",
+   "id": 966,
+   "lang": "es",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "Somos distribuidores",
+     "Somos fabricantes"
+    ],
+    [
+     "el número de distribuidores con capacidad",
+     "el número de fabricantes con capacidad"
+    ]
+   ],
+   "why": "Resistencias de puesta a tierra: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 892,
+   "lang": "es",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "fabricantes y distribuidores de equipos",
+     "fabricantes de equipos"
+    ]
+   ],
+   "why": "Transformador trifásico: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 891,
+   "lang": "es",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "fabricantes de equipos eléctricos y distribuidores que necesitan",
+     "fabricantes de equipos eléctricos que necesitan"
+    ],
+    [
+     "muchos distribuidores y técnicos",
+     "muchos fabricantes y técnicos"
+    ],
+    [
+     "fabricantes de cuadros eléctricos o distribuidores profesionales del sector",
+     "fabricantes de cuadros eléctricos o profesionales del sector"
+    ],
+    [
+     "a distribuidores y fabricantes europeos",
+     "a los fabricantes europeos"
+    ],
+    [
+     "un fabricante, un integrador o un distribuidor eléctrico que busca",
+     "un fabricante o un integrador que busca"
+    ]
+   ],
+   "why": "Transformadores convencionales encapsulados: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 888,
+   "lang": "es",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "variadores de tensión y distribuidores especializados en Europa",
+     "variadores de tensión en Europa"
+    ]
+   ],
+   "why": "Serie circuito impreso: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 886,
+   "lang": "es",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "fabricantes y distribuidores de equipos",
+     "fabricantes de equipos"
+    ],
+    [
+     "para distribuidores y fabricantes de variadores",
+     "para fabricantes de variadores"
+    ],
+    [
+     "fabricantes y distribuidores que requieren",
+     "fabricantes que requieren"
+    ]
+   ],
+   "why": "Serie encapsulada: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 884,
+   "lang": "es",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "fabricantes y distribuidores de equipos",
+     "fabricantes de equipos"
+    ],
+    [
+     "ingenierías y distribuidores europeos",
+     "ingenierías y fabricantes europeos"
+    ]
+   ],
+   "why": "Transformadores serie TT: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "page",
+   "path": "/eficiencia-de-los-transformadores-clave-en-europa/",
+   "lang": "es",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "compra de distribuidores y operadores",
+     "compra de fabricantes y operadores"
+    ],
+    [
+     "los distribuidores de equipos eléctricos están",
+     "los fabricantes de equipos eléctricos están"
+    ],
+    [
+     "muchos distribuidores recurren",
+     "muchos fabricantes recurren"
+    ],
+    [
+     "Para los distribuidores de equipos eléctricos que operan",
+     "Para los fabricantes de equipos eléctricos que operan"
+    ],
+    [
+     "reputación del distribuidor",
+     "reputación del fabricante"
+    ],
+    [
+     "socio estratégico para distribuidores que",
+     "socio estratégico para fabricantes que"
+    ],
+    [
+     "Torivac, los distribuidores no solo aumentan",
+     "Torivac, las empresas del sector no solo aumentan"
+    ],
+    [
+     "Distribuidores que desean mantenerse",
+     "Los fabricantes que desean mantenerse"
+    ],
+    [
+     "comprobado por distribuidores y especialistas",
+     "comprobado por fabricantes y especialistas"
+    ]
+   ],
+   "why": "Artículo «Eficiencia de los transformadores»: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 101,
+   "lang": "es",
+   "fields": [
+    "seo.description"
+   ],
+   "pairs": [
+    [
+     "fabricamos y distribuimos",
+     "fabricamos"
+    ]
+   ],
+   "why": "Control industrial (descripción para Google; en inglés, francés y alemán la web usa esta misma): Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 966,
+   "lang": "en",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "We are specialized distributors in voltage regulation",
+     "We are specialized manufacturers in voltage regulation"
+    ],
+    [
+     "the number of distributors able",
+     "the number of manufacturers able"
+    ]
+   ],
+   "why": "Resistencias de puesta a tierra: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 892,
+   "lang": "en",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "For manufacturers and distributors of medium",
+     "For manufacturers of medium"
+    ]
+   ],
+   "why": "Transformador trifásico: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 891,
+   "lang": "en",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "electrical equipment manufacturers and distributors who need",
+     "electrical equipment manufacturers who need"
+    ],
+    [
+     "many European distributors and technicians",
+     "many European manufacturers and technicians"
+    ],
+    [
+     "switchboard manufacturers or professional distributors in the industry",
+     "switchboard manufacturers or professionals in the industry"
+    ],
+    [
+     "European distributors and manufacturers essential confidence",
+     "European manufacturers essential confidence"
+    ],
+    [
+     "a manufacturer, an integrator or an electrical distributor looking",
+     "a manufacturer or an integrator looking"
+    ]
+   ],
+   "why": "Transformadores convencionales encapsulados: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 888,
+   "lang": "en",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "voltage converter manufacturers and specialized distributors in Europe",
+     "voltage converter manufacturers in Europe"
+    ]
+   ],
+   "why": "Serie circuito impreso: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 886,
+   "lang": "en",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "for manufacturers and distributors of regulation",
+     "for manufacturers of regulation"
+    ],
+    [
+     "preferred choice for distributors and manufacturers of",
+     "preferred choice for manufacturers of"
+    ],
+    [
+     "manufacturers and distributors who require",
+     "manufacturers who require"
+    ]
+   ],
+   "why": "Serie encapsulada: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 884,
+   "lang": "en",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "voltage equipment manufacturers and distributors",
+     "voltage equipment manufacturers"
+    ],
+    [
+     "European engineering companies and distributors in Torivac",
+     "European engineering companies and manufacturers in Torivac"
+    ]
+   ],
+   "why": "Transformadores serie TT: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "page",
+   "path": "/en/eficiencia-de-los-transformadores-clave-en-europa/",
+   "lang": "en",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "purchasing processes of electricity distributors and operators",
+     "purchasing processes of manufacturers and electricity operators"
+    ],
+    [
+     "electrical equipment distributors are increasingly",
+     "electrical equipment manufacturers are increasingly"
+    ],
+    [
+     "many distributors are turning",
+     "many manufacturers are turning"
+    ],
+    [
+     "For electrical equipment distributors operating",
+     "For electrical equipment manufacturers operating"
+    ],
+    [
+     "compromise the distributor’s reputation",
+     "compromise the manufacturer’s reputation"
+    ],
+    [
+     "strategic partner for distributors who",
+     "strategic partner for manufacturers who"
+    ],
+    [
+     "Torivac, distributors not only increase",
+     "Torivac, companies in the sector not only increase"
+    ],
+    [
+     "Distributors who want to stay ahead",
+     "Manufacturers who want to stay ahead"
+    ],
+    [
+     "proven by distributors and specialists",
+     "proven by manufacturers and specialists"
+    ]
+   ],
+   "why": "Artículo «Eficiencia de los transformadores»: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 966,
+   "lang": "fr",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "Nous sommes des distributeurs",
+     "Nous sommes des fabricants"
+    ],
+    [
+     "le nombre de distributeurs capables",
+     "le nombre de fabricants capables"
+    ]
+   ],
+   "why": "Resistencias de puesta a tierra: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 892,
+   "lang": "fr",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "Pour les fabricants et les distributeurs d’équipements",
+     "Pour les fabricants d’équipements"
+    ]
+   ],
+   "why": "Transformador trifásico: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 891,
+   "lang": "fr",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "pour les fabricants et les distributeurs d’équipements électriques qui doivent",
+     "pour les fabricants d’équipements électriques qui doivent"
+    ],
+    [
+     "pour de nombreux distributeurs et techniciens",
+     "pour de nombreux fabricants et techniciens"
+    ],
+    [
+     "ou les distributeurs professionnels de l’industrie",
+     "ou les professionnels de l’industrie"
+    ],
+    [
+     "Cela donne aux distributeurs et aux fabricants européens",
+     "Cela donne aux fabricants européens"
+    ],
+    [
+     "un fabricant, un intégrateur ou un distributeur électrique à la recherche",
+     "un fabricant ou un intégrateur à la recherche"
+    ]
+   ],
+   "why": "Transformadores convencionales encapsulados: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 888,
+   "lang": "fr",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "fabricants de convertisseurs de tension et les distributeurs spécialisés en Europe",
+     "fabricants de convertisseurs de tension en Europe"
+    ]
+   ],
+   "why": "Serie circuito impreso: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 886,
+   "lang": "fr",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "les fabricants et les distributeurs d’équipements de contrôle",
+     "les fabricants d’équipements de contrôle"
+    ],
+    [
+     "le choix préféré des distributeurs et des fabricants de variateurs",
+     "le choix préféré des fabricants de variateurs"
+    ],
+    [
+     "pour les fabricants et les distributeurs qui exigent",
+     "pour les fabricants qui exigent"
+    ]
+   ],
+   "why": "Serie encapsulada: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 884,
+   "lang": "fr",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "pour les fabricants et les distributeurs d’équipements de tension",
+     "pour les fabricants d’équipements de tension"
+    ],
+    [
+     "les sociétés d’ingénierie et les distributeurs européens",
+     "les sociétés d’ingénierie et les fabricants européens"
+    ]
+   ],
+   "why": "Transformadores serie TT: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "page",
+   "path": "/fr/eficiencia-de-los-transformadores-clave-en-europa/",
+   "lang": "fr",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "processus d’achat des distributeurs et des opérateurs",
+     "processus d’achat des fabricants et des opérateurs"
+    ],
+    [
+     "les distributeurs d’équipements électriques se concentrent",
+     "les fabricants d’équipements électriques se concentrent"
+    ],
+    [
+     "de nombreux distributeurs se tournent",
+     "de nombreux fabricants se tournent"
+    ],
+    [
+     "Pour les distributeurs de matériel électrique",
+     "Pour les fabricants de matériel électrique"
+    ],
+    [
+     "la réputation d’un distributeur",
+     "la réputation d’un fabricant"
+    ],
+    [
+     "partenaire stratégique pour les distributeurs qui",
+     "partenaire stratégique pour les fabricants qui"
+    ],
+    [
+     "tels que Torivac, les distributeurs augmentent",
+     "tels que Torivac, les entreprises du secteur augmentent"
+    ],
+    [
+     "Les distributeurs qui veulent garder",
+     "Les fabricants qui veulent garder"
+    ],
+    [
+     "prouvé par les distributeurs et les spécialistes",
+     "prouvé par les fabricants et les spécialistes"
+    ]
+   ],
+   "why": "Artículo «Eficiencia de los transformadores»: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 966,
+   "lang": "de",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "Wir sind spezialisierte Distributoren",
+     "Wir sind spezialisierte Hersteller"
+    ],
+    [
+     "die Zahl der Händler, die",
+     "die Zahl der Hersteller, die"
+    ]
+   ],
+   "why": "Resistencias de puesta a tierra: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 892,
+   "lang": "de",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "Für Hersteller und Händler von Mittel",
+     "Für Hersteller von Mittel"
+    ]
+   ],
+   "why": "Transformador trifásico: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 891,
+   "lang": "de",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "für Hersteller und Händler von elektrischen Geräten",
+     "für Hersteller von elektrischen Geräten"
+    ],
+    [
+     "bei vielen europäischen Händlern und Technikern",
+     "bei vielen europäischen Herstellern und Technikern"
+    ],
+    [
+     "Schalttafelhersteller oder professionelle Verteiler in der Industrie",
+     "Schalttafelhersteller oder Fachleute in der Industrie"
+    ],
+    [
+     "europäischen Händlern und Herstellern das nötige",
+     "europäischen Herstellern das nötige"
+    ],
+    [
+     "als Hersteller, Integrator oder Elektrohändler auf der Suche",
+     "als Hersteller oder Integrator auf der Suche"
+    ]
+   ],
+   "why": "Transformadores convencionales encapsulados: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 888,
+   "lang": "de",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "Herstellern von Spannungswandlern und spezialisierten Händlern in Europa",
+     "Herstellern von Spannungswandlern in Europa"
+    ]
+   ],
+   "why": "Serie circuito impreso: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 886,
+   "lang": "de",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "Hersteller und Vertreiber von Steuer- und Regelungsgeräten",
+     "Hersteller von Steuer- und Regelungsgeräten"
+    ],
+    [
+     "bevorzugten Wahl für Händler und Hersteller von Antrieben",
+     "bevorzugten Wahl für Hersteller von Antrieben"
+    ],
+    [
+     "für Hersteller und Händler, die absolute",
+     "für Hersteller, die absolute"
+    ]
+   ],
+   "why": "Serie encapsulada: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 884,
+   "lang": "de",
+   "fields": [
+    "description"
+   ],
+   "pairs": [
+    [
+     "Hersteller und Vertreiber von Spannungsanlagen",
+     "Hersteller von Spannungsanlagen"
+    ],
+    [
+     "Ingenieurbüros und Distributoren in Torivac",
+     "Ingenieurbüros und Hersteller in Torivac"
+    ]
+   ],
+   "why": "Transformadores serie TT: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  },
+  {
+   "scope": "page",
+   "path": "/de/eficiencia-de-los-transformadores-clave-en-europa/",
+   "lang": "de",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "Kaufprozessen von Stromversorgern und -betreibern",
+     "Kaufprozessen von Herstellern und Stromnetzbetreibern"
+    ],
+    [
+     "konzentrieren sich die Händler von Elektrogeräten",
+     "konzentrieren sich die Hersteller von Elektrogeräten"
+    ],
+    [
+     "viele Händler sich an asiatische Anbieter",
+     "viele Hersteller sich an asiatische Anbieter"
+    ],
+    [
+     "Für Elektrofachhändler, die in anspruchsvollen Märkten",
+     "Für Hersteller von Elektrogeräten, die in anspruchsvollen Märkten"
+    ],
+    [
+     "den Ruf eines Händlers ernsthaft",
+     "den Ruf eines Herstellers ernsthaft"
+    ],
+    [
+     "strategischer Partner für Händler positioniert",
+     "strategischer Partner für Hersteller positioniert"
+    ],
+    [
+     "wie Torivac erhöhen die Händler nicht nur",
+     "wie Torivac erhöhen die Unternehmen der Branche nicht nur"
+    ],
+    [
+     "Händler, die der Zeit voraus sein",
+     "Hersteller, die der Zeit voraus sein"
+    ],
+    [
+     "von Händlern und Fachleuten bewiesen",
+     "von Herstellern und Fachleuten bewiesen"
+    ]
+   ],
+   "why": "Artículo «Eficiencia de los transformadores»: Torivac fabrica: la web no la presenta como distribuidora ni habla de «distribuidores» (decisión del cliente, 15 dic 2026)"
+  }
+ ]
+}

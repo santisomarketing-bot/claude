@@ -52,6 +52,19 @@ Para revertir una: borrar su regla de `paths` (el build deja de renombrarla y de
   de los motores de inducción», «Alimenta, regula y controla un motor de CA», «los variadores suelen tener una eficiencia entre el 95 % y…»). Se tradujeron fielmente; el
   contenido en sí conviene que lo revise Torivac.
 
+## Redacción: Torivac «fabrica», no «distribuye» (15 dic 2026)
+
+La web decía en 8 páginas «distribuimos», «Somos distribuidores especializados…» y «fabricantes y distribuidores de…» (como cliente al que se dirige el texto). Torivac **fabrica**: por decisión del cliente solo quedan «fabricamos» y «fabricantes» (*manufacturers*, *fabricants*, *Hersteller*). Se hizo **sin tocar `products.json`, `categories.json` ni `pages.json`**, con el mismo motor que la terminología pero en su propio archivo, `data/catalog/wording.curated.json` (la terminología es solo del inglés y su prueba lo exige; esta es de los cuatro idiomas). Se aplica en `build.mjs` justo después de la terminología (`[REDACCIÓN]` en el registro de compilación).
+
+| Dónde | Cambio |
+|---|---|
+| Ficha 966 Resistencias de puesta a tierra | «Somos distribuidores especializados en regulación de tensión» → «Somos **fabricantes** especializados…»; «el número de distribuidores con capacidad…» → «de fabricantes» |
+| Fichas 892, 891, 888, 886, 884 | «fabricantes y distribuidores de…» → «fabricantes de…»; donde «distribuidores» iba suelto (p. ej. «o distribuidores profesionales del sector» en la 891) la frase se acorta para que siga leyéndose bien |
+| Artículo «Eficiencia de los transformadores: clave en Europa» (9 apariciones) | «distribuidores» → «fabricantes»; en una frase («Al asociarse con fabricantes consolidados como Torivac, **las empresas del sector**…») para no repetir «fabricantes» |
+| Categoría 101 Control industrial (descripción para Google) | «fabricamos y distribuimos todo tipo de equipos…» → «fabricamos todo tipo de equipos…». En inglés, francés y alemán la web usa esta misma descripción (siguen en castellano: **está sin traducir**, pendiente de una persona nativa) |
+
+No se tocaron los verbos «distribuir» de otro sentido («proveedores que no solo distribuyen componentes, sino que también los fabrican») ni los «intermediarios» (*Zwischenhändler*), que hablan de otras empresas. `scripts/test-wording.mjs` (468 comprobaciones) vigila que todas las frases de las reglas sigan existiendo, que en ningún idioma quede la palabra y que no cambie nada más (nombres, URL, fotos, otras páginas). Para revertir: borrar la regla.
+
 ## Pendiente de validar: francés y alemán tienen el mismo error
 No se aplicó nada en FR/DE (las traducciones las valida una persona, ver `TEXTOS-DE-INTERFAZ.md`). Encontrado:
 

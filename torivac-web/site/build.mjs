@@ -121,6 +121,12 @@ for (const o of jl('content-overrides.json', { overrides: [] }).overrides) {
   console.log(`[TERMINOLOGÍA] ${rep.applied.length} regla(s), ${rep.applied.reduce((n, a) => n + a.hits, 0)} sustitución(es)`);
   for (const m of rep.missing) console.warn(`[TERMINOLOGÍA] sin efecto: ${m.rule} · «${m.from}»`);
 }
+// [WORDING] correcciones de redacción en los cuatro idiomas (data/catalog/wording.curated.json): Torivac fabrica, así que la web no dice «distribuimos» ni «distribuidores». Mismo motor y mismo formato que la terminología; se aplican en memoria, después de ella.
+{
+  const rep = applyTerminology({ rules: jl('wording.curated.json', { rules: [] }).rules, products, categories: [...byId.values()], pages });
+  console.log(`[REDACCIÓN] ${rep.applied.length} regla(s), ${rep.applied.reduce((n, a) => n + a.hits, 0)} sustitución(es)`);
+  for (const m of rep.missing) console.warn(`[REDACCIÓN] sin efecto: ${m.rule} · «${m.from}»`);
+}
 // [PROPOSALS-APPLIED] propuestas aprobadas con SU texto desde el panel (data/catalog/proposals.applied.json, que sale de scripts/apply_proposals.mjs): sustituyen un párrafo, traducen una ficha o cambian
 //   el título de la portada. Se aplica sobre los datos en memoria (los JSON de data/catalog no se tocan) y todo lo escrito se escapa. Lo que no encaja se avisa aquí y en apply_proposals.mjs.
 {
