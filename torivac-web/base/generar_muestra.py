@@ -153,7 +153,7 @@ def main():
              "contact": {"address": ["Calle Ejemplo 1", "00000 Ciudad"], "phone": "+00 000 000 000", "email": "info@ejemplo-marca.test"},
              "order_recipients": {"to": ["info@ejemplo-marca.test"], "status": "EJEMPLO: sustituir por los destinatarios reales"},
              "nav": {l: nav_de(l, nombre_pag, pages) for l in LANGS},
-             "footer": {l: {"lines": ["Calle Ejemplo 1", "00000 Ciudad", f"© 2026 {MARCA}."], "links": [{"label": nombre_pag[r][l], "href": f"{DOM}{LANGS[l]}{r}"} for r in ("/aviso-legal/", "/politica-de-privacidad/", "/declaracion-de-accesibilidad/")]} for l in LANGS},
+             "footer": {l: {"lines": ["Calle Ejemplo 1", "00000 Ciudad", f"© 2026 {MARCA}.", {"es": "Desarrollado por", "en": "Developed by", "fr": "Développé par", "de": "Entwickelt von"}[l]], "links": [{"label": nombre_pag[r][l], "href": f"{DOM}{LANGS[l]}{r}"} for r in ("/aviso-legal/", "/politica-de-privacidad/", "/declaracion-de-accesibilidad/")]} for l in LANGS},
              "catalogs": {}, "generated_by": "base/generar_muestra.py"})
     escribir(out, "categories.json", cats)
     escribir(out, "products.json", prods)

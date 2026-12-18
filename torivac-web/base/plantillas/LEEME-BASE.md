@@ -34,7 +34,8 @@ Léelo entero antes de tocar nada. Después, `CLAUDE.md` (reglas) y `docs/ARCHIV
 6. **IDs de Google:** `site/google.config.json` está vacío (sin GA4, sin Ads, sin Search Console): se rellena con los de la marca nueva.
 7. **Textos de interfaz:** `site/lib/i18n.mjs`. Los de la base se escribieron para el proyecto de origen; revísalos con `docs/TEXTOS-DE-INTERFAZ.md` (se regenera con `node scripts/audit_i18n.mjs`).
 8. **Descripción de la empresa en el código:** `data/catalog/meta.json › llms_summary` (la frase que abre `llms.txt`) y la primera línea de las instrucciones de la IA de precios (`backend-php/api/lib/Ai.php`, `workers/api/src/ai.js`: «describe aquí a qué se dedica la empresa…»). Hay que escribirlas.
-9. **Correo y claves:** `backend-php/api/config.sample.php` y `workers/api/wrangler.toml` traen valores de ejemplo. Ningún secreto real viaja en la base.
+9. **Crédito del pie:** el pie de cada página dice «Desarrollado por» y enlaza a Santiso Marketing (el texto sale de `meta.json › footer › lines`; el enlace está en `site/templates.mjs`). Algunos documentos de `docs/` también nombran a Santiso Marketing como el equipo que mantiene la web. Es el estudio que hizo la base: se deja si la web es suya y se cambia si no.
+10. **Correo y claves:** `backend-php/api/config.sample.php` y `workers/api/wrangler.toml` traen valores de ejemplo. Ningún secreto real viaja en la base.
 
 ## Por dónde empezar
 
@@ -59,9 +60,19 @@ Léelo entero antes de tocar nada. Después, `CLAUDE.md` (reglas) y `docs/ARCHIV
 
 ## Qué se comprobó (y qué no)
 
-Dentro de la base, con el catálogo de ejemplo, pasan: escáner de secretos, índice de código, pruebas del API PHP y del Worker, texto plano, conversor del blog (JavaScript = PHP), actualizador, fotos de producto (cambio y deshacer), contenido nuevo, textos de interfaz, compilación en demo y en producción con auditoría SEO/GEO, humo del demo, idioma, galería con vídeo, pedido y panel contra los dos backends, clientes y precios por categoría, propietaria y comercial, paquete del hosting, actualizar sin caché vieja, Google (la parte sin Apache), CAPTCHA y seguridad del panel.
+**En la base tal como sale** (con el catálogo de ejemplo), `bash scripts/qa-all.sh` completo terminó en verde (39 pasos):
+- API PHP: 6.789 comprobaciones y Worker: 236 pruebas, sin fallos. Texto plano, conversor del blog (JavaScript = PHP, 195.066 comparaciones iguales), actualizador, fotos de producto, contenido nuevo y escáner de secretos.
+- Compilación en demo y en producción con auditoría SEO/GEO, humo del demo, idioma, galería con vídeo y paquete del hosting tal como se sube.
+- Pedido, contacto, clientes y precios por categoría, propietaria y comercial, contra **los dos backends** (Worker y PHP).
+- 92 páginas en escritorio y en móvil sin incidencias duras (`qa-ux`), y axe-core sin reglas serias ni críticas (WCAG 2.1 AA) en «Ficha técnica» y en «Clásico». Rendimiento en móvil, seguridad del panel, CAPTCHA y Google (la parte sin Apache).
 
-**No se pudo comprobar aquí:** los pasos que necesitan Apache real (`qa-apache`, `qa-blog-apache`, `qa-blog-panel`, y las partes 2 a 4 de `qa-google`), la prueba de rendimiento en móvil y el envío real de un formulario. Se pasan en cuanto haya Apache y servidor de pruebas (Maestro 14). Un envío real de formulario no se puede simular: se hace a mano.
+**En una copia con la marca cambiada** (`renombrar_marca.py --marca="Mi Marca" --dominio=mimarca.com`): API PHP, Worker, compilación en producción e índice de código, sin fallos y sin restos de la marca de ejemplo.
+
+**No se pudo comprobar aquí:**
+- Los pasos que necesitan Apache real: `qa-apache`, `qa-blog-apache`, `qa-blog-panel` y las partes 2 a 4 de `qa-google`. En `qa-all.sh` salen en verde con el aviso «se omite: falta Apache»; no cuentan como comprobados. Se pasan en cuanto haya Apache (Maestro 14).
+- El envío real de un formulario (no se puede simular: se hace a mano) y la prueba de foco, zoom 200 %, lector de pantalla y objetivos táctiles (manual).
+- El aspecto «Original»: se compila, pero la prueba que lo recorre (`qa-theme`) no viene en la base.
+- Una segunda web real: nadie ha usado esta base todavía para entregar otra.
 
 ## Limitaciones conocidas de la base
 
