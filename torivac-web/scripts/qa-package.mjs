@@ -95,12 +95,15 @@ const diag = await page.locator('.diag').innerText();
 ok((await page.locator('.diag li').count()) >= 10 && !/✗/.test(diag), `Ajustes → Diagnóstico del servidor: ${await page.locator('.diag li').count()} comprobaciones, sin fallos`);
 
 // la vista previa de una propuesta abre la página real en un marco: con la CSP del .htaccess aplicada (frame-src 'self') tiene que cargarse y enseñar el cambio
+// (solo si el catálogo trae la propuesta de prueba PR-57830, un párrafo de un aviso legal: la base limpia no la trae y se salta este tramo)
+if (JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog/proposals.json'), 'utf8')).some((x) => x.id === 'PR-57830')) {
 await page.click('.side nav a[href="#propuestas"]'); await page.waitForSelector('details.prop', { timeout: 8000 });
 await page.fill('[data-pa-q]', 'PR-57830'); await page.press('[data-pa-q]', 'Enter'); await page.waitForFunction(() => document.querySelectorAll('details.prop').length === 1);
 await page.locator('details.prop summary').click(); await page.locator('[data-pa=load]').click();
 await page.waitForFunction(() => /perfiles demogr/.test(document.querySelector('details.prop[open] [name=text]').value), null, { timeout: 8000 });
 await page.locator('[data-pa=try]').click(); await page.waitForFunction(() => /Así quedaría el párrafo/.test(document.querySelector('details.prop[open] [data-try-msg]').textContent), null, { timeout: 8000 });
 ok(true, 'Propuestas: la vista previa de la página real carga bajo la CSP del paquete y enseña el cambio');
+} else console.log('  (se omite la vista previa de propuestas: el catálogo no trae la propuesta de prueba PR-57830)');
 
 console.log('\n4) seguridad del API');
 /** Pide una ruta del API y devuelve el código HTTP y si la respuesta enseña código PHP. */

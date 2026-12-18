@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2561/2561 funciones descritas (100 %) · 260/260 archivos con cabecera.
+**Cobertura**: 2603/2603 funciones descritas (100 %) · 264/264 archivos con cabecera.
 
 
 ## `site/`
@@ -1177,13 +1177,13 @@ Sesión 3 · Imágenes en local para el demo (solo GET sobre la web original, nu
 
 Sesión 15 · Índice de código para programadores: archivo → propósito → secciones [ETIQUETA] → funciones y qué hace cada una.    python3 -I scripts/gen_code_index.py            # escribe docs/INDICE-CODIGO.md y muestra la cobertura
 
-- `header_of` (l. 35) — Primer comentario del archivo (la «cabecera»).
-- `comment_above` (l. 57) — Comentario inmediatamente encima de la línea idx (o al final de esa línea).
-- `scan_js` (l. 71) — Lee un archivo JS/MJS: cabecera, etiquetas [SECCIÓN] y funciones con el comentario que llevan encima.
-- `scan_php` (l. 87) — PHP: la cabecera es el primer docblock tras `<?php`; cada método/función lleva encima un docblock o un comentario `//`.
-- `scan_py` (l. 103) — Lee un archivo Python: cabecera, etiquetas [SECCIÓN] y funciones con su docstring o comentario.
-- `scan_css` (l. 129) — Lee un archivo CSS: comentario de cabecera y etiquetas [SECCIÓN].
-- `main` (l. 142) — Recorre los archivos, escribe docs/INDICE-CODIGO.md y, con --check, falla si hay archivos sin cabecera o funciones sin describir.
+- `header_of` (l. 36) — Primer comentario del archivo (la «cabecera»).
+- `comment_above` (l. 58) — Comentario inmediatamente encima de la línea idx (o al final de esa línea).
+- `scan_js` (l. 72) — Lee un archivo JS/MJS: cabecera, etiquetas [SECCIÓN] y funciones con el comentario que llevan encima.
+- `scan_php` (l. 88) — PHP: la cabecera es el primer docblock tras `<?php`; cada método/función lleva encima un docblock o un comentario `//`.
+- `scan_py` (l. 104) — Lee un archivo Python: cabecera, etiquetas [SECCIÓN] y funciones con su docstring o comentario.
+- `scan_css` (l. 130) — Lee un archivo CSS: comentario de cabecera y etiquetas [SECCIÓN].
+- `main` (l. 143) — Recorre los archivos, escribe docs/INDICE-CODIGO.md y, con --check, falla si hay archivos sin cabecera o funciones sin describir.
 
 ### `inline_fonts.py`
 
@@ -1212,6 +1212,30 @@ Secciones: `[TOKENS]` · `[LOAD]`
 - `load_docs` (l. 104) — Documentos de data/analysis/pdfs/p*.json, cada uno con el trabajo (`job`) del que procede.
 - `main` (l. 114) — Enlaza cada producto con las familias de los PDF verificados (confianza alta, media o baja) y escribe pdf-product-links.json.
 - `mkeys` (l. 203) — Conjunto de claves de modelo (model_key) de las referencias de una familia de PDF.
+
+### `make_base.py`
+
+[BASE-LIMPIA] Genera la BASE LIMPIA: una copia del proyecto sin la marca, los datos ni los activos de Torivac, lista para empezar otra web.    python3 -I scripts/make_base.py --out=/ruta/base-web [--zip=entrega/base-web-multilingue-AAAAMMDD.zip]
+
+- `archivos_del_repo` (l. 103) — Lista de rutas (relativas a la raíz del proyecto) que el repositorio versiona.
+- `excluido` (l. 109) — True si la ruta es de Torivac y no viaja (coincide con un archivo exacto o cae dentro de una carpeta excluida).
+- `es_texto` (l. 114) — True si el archivo se puede leer como UTF-8 (los binarios por extensión o por contenido se copian sin tocar).
+- `_dominio` (l. 125) — Sustituye un dominio de la empresa por `ejemplo-marca.test` conservando mayúsculas y la barra de las expresiones regulares.
+- `neutralizar` (l. 131) — Aplica REEMPLAZOS (marca y dominios de Torivac → los de ejemplo) a un texto.
+- `copiar_proyecto` (l. 139) — Copia lo versionado que no es de Torivac a `out`, neutralizando la marca en el texto. Devuelve (copiados, excluidos).
+- `aplicar_descripciones` (l. 157) — Cambia en `out` los textos del sector de origen (DESCRIPCIONES) por texto genérico; si uno ya no existe, detiene la generación.
+- `imagenes_de_relleno` (l. 167) — Crea el logo, el favicon y las fotos del aspecto «Original» con Pillow (placeholders; los reales los pone quien arme la web).
+- `fuente` (l. 173) — Fuente por defecto de Pillow al tamaño pedido (cae a la mínima si la versión no admite `size`).
+- `cita_excluido` (l. 196) — True si el texto nombra algún script excluido (por su ruta `scripts/x` o `workers/api/test/x`).
+- `filtrar_pasos` (l. 201) — Quita de `qa-all.sh` y de `ci.yml` lo que ejecuta scripts excluidos: la línea entera si es un `paso`, o solo el tramo si es una cadena `a && b && c`.
+- `poner_plantillas` (l. 218) — Copia a la base lo propio de ella: `CLAUDE.md`, `LEEME-BASE.md`, `qa-all.sh`, `ci.yml`, la muestra, el renombrador y el buscador de restos.
+- `vaciar_google` (l. 236) — Deja `site/google.config.json` sin identificadores (ni el archivo de verificación de Search Console de la marca original).
+- `ejecutar` (l. 245) — Ejecuta un comando dentro de `out`, imprime sus últimas líneas y devuelve el código de salida.
+- `datos_reales` (l. 253) — Cadenas de contacto REALES de la empresa (dirección, teléfono, correos, razón social) leídas del `meta.json` original, para rastrearlas en la base.
+- `recoge` (l. 259) — Añade a `cadenas` todos los textos (de 6 o más caracteres) de un valor JSON anidado.
+- `buscar_restos` (l. 276) — Rastrea en `out` restos de la marca, de los identificadores de Google y de los datos de contacto reales de Torivac; devuelve {archivo: nº de líneas}.
+- `empaquetar` (l. 293) — Comprime `out` (sin dist ni node_modules) en un .zip con la carpeta raíz `base-web/`.
+- `main` (l. 304) — Punto de entrada: copia, neutraliza, genera la muestra, compila, regenera índices, rastrea restos y (opcional) empaqueta.
 
 ### `make_ficha_fonts.py`
 
@@ -1610,12 +1634,12 @@ Secciones: `[QA-ADMIN-LIVE]`
 - `login` (l. 56) — Abre /admin/ y envía el formulario de acceso con el correo y la contraseña dados (no espera al resultado).
 - `navs` (l. 58) — Textos de los enlaces del menú lateral del panel.
 - `toastText` (l. 60) — Texto del aviso emergente (#toast), leído tras una pausa corta para que aparezca.
-- `open` (l. 216) — Busca una propuesta por texto (la búsqueda se confirma con Intro) y la deja abierta; devuelve su tarjeta.
-- `clearQ` (l. 218) — Vacía la búsqueda y la confirma (para volver a ver todas las del estado elegido).
-- `pubG` (l. 290) — La vista pública de los ajustes de Google (GET /api/google): lo mismo que recibe un visitante.
-- `getO` (l. 344) — El registro del presupuesto `n` (por defecto el de la prueba), tal como lo ve el manager.
-- `go` (l. 346) — Va a la dirección `hash` del panel y espera a que aparezca el elemento `sel`.
-- `say` (l. 348) — Texto del aviso de la pantalla de presupuestos (data-qr-msg).
+- `open` (l. 217) — Busca una propuesta por texto (la búsqueda se confirma con Intro) y la deja abierta; devuelve su tarjeta.
+- `clearQ` (l. 219) — Vacía la búsqueda y la confirma (para volver a ver todas las del estado elegido).
+- `pubG` (l. 291) — La vista pública de los ajustes de Google (GET /api/google): lo mismo que recibe un visitante.
+- `getO` (l. 345) — El registro del presupuesto `n` (por defecto el de la prueba), tal como lo ve el manager.
+- `go` (l. 347) — Va a la dirección `hash` del panel y espera a que aparezca el elemento `sel`.
+- `say` (l. 349) — Texto del aviso de la pantalla de presupuestos (data-qr-msg).
 
 ### `qa-apache.mjs`
 
@@ -1795,7 +1819,7 @@ Secciones: `[QA-PACKAGE]` · `[PAQUETE]`
 - `round2` (l. 30) — Redondea a 2 decimales (importe de línea).
 - `unit` (l. 32) — Precio unitario de una referencia para una cantidad, con los tramos de la hoja.
 - `ok` (l. 43) — Anota una comprobación: la cuenta como fallo si no se cumple y la imprime.
-- `peek` (l. 107) — Pide una ruta del API y devuelve el código HTTP y si la respuesta enseña código PHP.
+- `peek` (l. 110) — Pide una ruta del API y devuelve el código HTTP y si la respuesta enseña código PHP.
 
 ### `qa-quote.mjs`
 
@@ -2153,6 +2177,46 @@ Secciones: `[PKG-APACHE]`
 Secciones: `[STATIC-SERVER]`
 
 - `serve` (l. 11) — Sirve root por http en un puerto libre de 127.0.0.1 (con gzip opcional del texto); devuelve { server, base }.
+
+## `base/`
+
+### `buscar_restos.py`
+
+[BASE-RESTOS] Rastrea lo que queda del proyecto de origen en una web nacida de la base limpia: marca, IDs de Google y palabras de su sector.    python3 -I base/buscar_restos.py [--raiz=.] [--palabras=otra,palabra] [--detalle] [--estricto]
+
+- `es_texto` (l. 36) — True si el archivo es de texto (no binario por extensión ni por bytes nulos).
+- `archivos` (l. 46) — Genera (ruta relativa, ruta) de los archivos de texto del proyecto, sin las carpetas ni documentos saltados.
+- `clasificar` (l. 57) — Recorre el proyecto y devuelve tres dicts {archivo: [(nº de línea, línea)]}: marca, ids de Google (reales) y palabras del sector.
+- `informe` (l. 72) — Imprime un nivel del informe: total de líneas y archivos; con `detalle`, cada línea.
+- `main` (l. 83) — Punto de entrada: clasifica los restos, imprime el informe y devuelve 1 si hay marca de origen (o sector con --estricto).
+
+### `generar_muestra.py`
+
+[BASE-MUESTRA] Genera el catálogo de EJEMPLO de la base limpia (sin nada de la marca original): `data/catalog/*.json` y las imágenes de relleno.    python3 -I base/generar_muestra.py --out=<carpeta del proyecto base>
+
+- `lg` (l. 28) — Un texto en los cuatro idiomas.
+- `bloques` (l. 33) — Lista de bloques de contenido (un párrafo) en el idioma dado.
+- `imagen` (l. 38) — Crea una imagen de relleno `assets/media/<nombre>.webp` y su miniatura `-t.webp`; devuelve el dict `img` que usa el catálogo.
+- `cat` (l. 52) — Una categoría con rutas en los cuatro idiomas (`/categoria-producto/<slug>/`).
+- `prod` (l. 61) — Un producto de ejemplo con nombre, textos y fotos en los cuatro idiomas.
+- `pagina` (l. 74) — Una página (o entrada) con una sección de texto; `alternos` = {idioma: ruta} para hreflang.
+- `portada_home` (l. 83) — Siete secciones (portada, fabricación, fábrica, servicios, catálogo, presentación y contacto) y la lista `services` que exige la plantilla de la portada. `foto` va de fondo de la primera; `cuadrada` (o `foto`) en las rejillas de fotos, que se ven en casillas cuadradas.
+- `nav_de` (l. 102) — Menú de siete ítems en el orden fijo de la plantilla: inicio, empresa, productos, proyectos, catálogo (PDF), blog y contacto.
+- `escribir` (l. 111) — Escribe `data/catalog/<nombre>` como JSON legible.
+- `main` (l. 118) — Genera el catálogo de ejemplo y las imágenes de relleno en `--out`.
+
+### `renombrar_marca.py`
+
+[BASE-RENOMBRAR] Cambia la marca y el dominio de ejemplo de la base limpia por los de la marca real, en todo el proyecto de una vez.    python3 -I base/renombrar_marca.py --marca="Mi Marca" --dominio=mimarca.com [--slug=mimarca] [--dry-run]
+
+- `slug_de` (l. 26) — Nombre → slug: minúsculas, sin acentos y solo letras y números (`Mi Marca S.L.` → `mimarcasl`).
+- `camel_de` (l. 32) — Nombre → forma sin espacios para identificadores (`Mi Marca` → `MiMarca`).
+- `reemplazar` (l. 37) — Aplica las cuatro sustituciones a un texto y devuelve el texto nuevo (`es_php`: en PHP la barra invertida entre letras separa espacios de nombres).
+- `visible` (l. 45) — `MarcaEjemplo` → nombre visible, salvo pegado a letras, cifras, guiones, guiones bajos o barras, o como espacio de nombres (entonces, la forma sin espacios).
+- `texto_de` (l. 59) — Contenido UTF-8 del archivo, o None si es binario o no se puede leer como texto.
+- `plan` (l. 69) — Recorre el proyecto y devuelve [(ruta, texto_nuevo)] solo de los archivos que cambian.
+- `aplicar` (l. 85) — Escribe los archivos cambiados.
+- `main` (l. 91) — Lee los argumentos, enseña qué cambiaría y (sin --dry-run) lo aplica.
 
 ## `workers/api/src/`
 
@@ -2593,11 +2657,11 @@ Pruebas de [AI]: cambios de precios por instrucción en castellano (API de Anthr
 
 Secciones: `[AI]`
 
-- `aiReply` (l. 12) — Respuesta simulada de la API de Anthropic: un bloque tool_use de la herramienta de precios con el input dado.
-- `env0` (l. 14) — Entorno de pruebas con ANTHROPIC_API_KEY y PRICES ya guardados en KV; devuelve una promesa del entorno.
-- `fetchImpl` (l. 57) — fetch simulado de la IA: guarda en sent la URL, las cabeceras y el cuerpo de la llamada y responde con una propuesta.
-- `call` (l. 92) — POST a la ruta p del Worker con body JSON y cabeceras (por defecto el token maestro); devuelve la Response.
-- `call` (l. 108) — Llama a /api/proposals/state con el método m, body y cabeceras (por defecto el token maestro); devuelve la Response.
+- `aiReply` (l. 15) — Respuesta simulada de la API de Anthropic: un bloque tool_use de la herramienta de precios con el input dado.
+- `env0` (l. 17) — Entorno de pruebas con ANTHROPIC_API_KEY y PRICES ya guardados en KV; devuelve una promesa del entorno.
+- `fetchImpl` (l. 60) — fetch simulado de la IA: guarda en sent la URL, las cabeceras y el cuerpo de la llamada y responde con una propuesta.
+- `call` (l. 95) — POST a la ruta p del Worker con body JSON y cabeceras (por defecto el token maestro); devuelve la Response.
+- `call` (l. 111) — Llama a /api/proposals/state con el método m, body y cabeceras (por defecto el token maestro); devuelve la Response.
 
 ### `api.test.js`
 

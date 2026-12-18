@@ -211,7 +211,8 @@ console.log('\n9) propuestas editables: escribir tu versión, probarla en la pá
 { const { ctx, page, errs } = await newPage(); await login(page, 'jefa@torivac.com', 'Manager-Clave-2026');
   await page.click('.side nav a[href="#propuestas"]'); await page.waitForSelector('details.prop');
   const total = await page.locator('details.prop').count();
-  ok(total > 100, `la vista lista las propuestas pendientes (${total})`);
+  const pendientes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'catalog', 'proposals.json'), 'utf8')).filter((x) => x.status === 'pending').length;   // las del catálogo (la base limpia trae 2 de ejemplo)
+  ok(total > 0 && total === pendientes, `la vista lista las propuestas pendientes (${total} de ${pendientes})`);
   /** Busca una propuesta por texto (la búsqueda se confirma con Intro) y la deja abierta; devuelve su tarjeta. */
   const open = async (q) => { await page.fill('[data-pa-q]', q); await page.press('[data-pa-q]', 'Enter'); await page.waitForFunction((n) => document.querySelectorAll('details.prop').length === n, 1, { timeout: 5000 }); const card = page.locator('details.prop').first(); await card.locator('summary').click(); return card; };
   /** Vacía la búsqueda y la confirma (para volver a ver todas las del estado elegido). */

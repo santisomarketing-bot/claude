@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCAN = [
     ("site", ["*.mjs"]), ("site/lib", ["*.mjs"]), ("site/assets/js", ["*.js"]), ("site/assets/css", ["*.css"]),
     ("scripts", ["*.py", "*.mjs", "*.sh"]), ("scripts/lib", ["*.mjs"]),
+    ("base", ["*.py"]),   # herramientas de la base limpia (catálogo de ejemplo, renombrar marca, buscar restos)
     ("workers/api/src", ["*.js"]), ("workers/api/test", ["*.js"]), ("shared", ["*.mjs"]),
     ("backend-php/api", ["*.php"]), ("backend-php/api/lib", ["*.php"]), ("backend-php/api/tools", ["*.php"]), ("backend-php/api/tests", ["*.php"]),
 ]

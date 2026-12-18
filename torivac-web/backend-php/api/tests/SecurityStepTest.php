@@ -95,7 +95,7 @@ function test_step_manager_must_give_the_email_code()
     $r = ss_login('jefa@torivac.com', PW_JEFE);
     T::same([200, true, 'code'], [$r->status, $r->body['ok'], $r->body['step'] ?? null], 'con la contraseña buena pide el código');
     T::true(!isset($r->body['token']) && !isset($r->body['user']), 'y todavía no hay sesión');
-    T::true(preg_match('/^[0-9a-f]{32}$/', $r->body['challenge']) === 1 && strpos($r->body['hint'], 'j') === 0 && substr($r->body['hint'], -12) === '@torivac.com' && strpos($r->body['hint'], 'efa') === false, 'el aviso oculta el correo: ' . $r->body['hint']);
+    T::true(preg_match('/^[0-9a-f]{32}$/', $r->body['challenge']) === 1 && strpos($r->body['hint'], 'j') === 0 && substr($r->body['hint'], -strlen('@torivac.com')) === '@torivac.com' && strpos($r->body['hint'], 'efa') === false, 'el aviso oculta el correo: ' . $r->body['hint']);
     T::same([600, 45, 30], [$r->body['ttl'], $r->body['resend_after'], $r->body['remember_days']], 'validez, espera de reenvío y días de recuerdo');
     $mail = outbox();
     T::same(1, count($mail), 'sale un solo correo');

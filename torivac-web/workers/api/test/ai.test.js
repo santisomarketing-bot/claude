@@ -3,10 +3,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateChanges, buildTable, applyChanges, suggestPriceChanges, applyPriceChanges, TOOL } from '../src/ai.js';
 import api from '../src/index.js';
+import items from '../src/generated/items.js';
 import { mkEnv, req, MASTER, PRICING_FLAT, setPricing } from './helpers.js';
 
 // referencias REALES del catálogo generado (site/build.mjs → src/generated/items.js)
 const PRICES = { updated_at: '2026-10-28T00:00:00Z', source: 'test', currency: 'EUR', mode: 'live', items: { P8339: { p: 15.82, t: [[10, 15.1], [50, 14.4]] }, P8340: { p: 62.93 }, P884: { p: 49.95 } } };
+/** Nombre del producto P8339 en el catálogo generado, escapado para usarlo dentro de una expresión regular (así la prueba no depende de cómo se llame). */
+const N8339 = items.P8339.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const M = { Authorization: `Bearer ${MASTER}` };
 /** Respuesta simulada de la API de Anthropic: un bloque tool_use de la herramienta de precios con el input dado. */
 const aiReply = (input) => new Response(JSON.stringify({ content: [{ type: 'tool_use', name: TOOL, input }], usage: { input_tokens: 900, output_tokens: 120 } }), { status: 200 });
@@ -33,7 +36,7 @@ test('IA · cambios muy grandes se marcan y el precio base sin tramos avisa', ()
 });
 test('IA · tabla del prompt: ref | nombre | precio | tramos', () => {
   const t = buildTable(PRICES);
-  assert.match(t, /^P8339 \| Resistencias de frenado \| 15\.82 \| desde 10 uds = 15\.1; desde 50 uds = 14\.4/m);
+  assert.match(t, new RegExp('^P8339 \\| ' + N8339 + ' \\| 15\\.82 \\| desde 10 uds = 15\\.1; desde 50 uds = 14\\.4', 'm'));
 });
 test('IA · applyChanges no muta los precios originales y respeta tramos', () => {
   const v = validateChanges([{ ref: 'P8339', price: 16, tiers: [{ qty: 10, price: 15 }] }, { ref: 'P8340', price: 60 }], PRICES);
@@ -59,7 +62,7 @@ test('IA · propone con la herramienta, envía la lista de precios y descarta lo
   assert.equal(sent.url, 'https://api.anthropic.com/v1/messages');
   assert.equal(sent.init.headers['x-api-key'], 'sk-test');
   assert.deepEqual(sent.body.tool_choice, { type: 'tool', name: TOOL });
-  assert.match(sent.body.messages[0].content, /P8339 \| Resistencias de frenado \| 15\.82/);
+  assert.match(sent.body.messages[0].content, new RegExp('P8339 \\| ' + N8339 + ' \\| 15\\.82'));
   assert.equal(r.changes.length, 1); assert.equal(r.changes[0].next.p, 16.2946);
   assert.deepEqual(r.rejected.map((x) => x.ref), ['P-FANTASMA']);
   assert.ok(r.warnings.includes('Redondeo a 4 decimales'));

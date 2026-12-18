@@ -8,12 +8,14 @@ Basado en `torivac-web`. **Primera versión:** 10 de noviembre de 2026 (commit `
 
 ## 0. Cómo usar este archivo
 
-Este documento es el manual de oficio que salió de construir la web de Torivac. Tiene cuatro usos:
+Este documento es el manual de oficio que salió de construir la web de Torivac. Tiene cinco usos:
 
 1. **Leerlo antes de planificar** un proyecto nuevo: las secciones 1 a 5 dicen qué se construye, con qué reglas y en qué orden.
 2. **Copiar la sección 20 («Prompt maestro»)** como `CLAUDE.md` del repositorio nuevo, para que cada sesión de Claude Code arranque con las reglas.
 3. **Usar las secciones 14 (checklist de «terminado») y 18 (cuestionario de arranque)** en cada proyecto: la primera para no entregar a medias, la segunda para no repetir los errores de Torivac.
 4. **Seguir la sección 13.6 (puesta en producción sobre un WordPress existente) y la 14.4 (verificación en producción)** el día del lanzamiento: salieron de un lanzamiento real y de sus fallos.
+
+5. **Si hay una «base limpia» (sección 16.5), empezar por ella** y no por el Maestro solo: el Maestro es el manual; la base es el código sin la marca ni los datos, con este manual dentro y un `CLAUDE.md` listo.
 
 Convenciones de lectura:
 
@@ -40,7 +42,7 @@ Cifras de la web de Torivac, para dar escala:
 | Paneles | 4 roles (`manager`, `client` = Propietario, `customer` = Cliente, `reviewer` = Comercial · Revisor) con 13, 7, 3 y 3 vistas |
 | Pruebas de punta a punta | `scripts/qa-all.sh`: 54 pasos (45 con `--rapido`) |
 | Medición | Analytics 4 y Google Ads con Consent Mode v2 desde el panel, verificación de Search Console en la compilación |
-| Código documentado | 260 de 260 archivos con cabecera; 2.561 de 2.561 funciones descritas |
+| Código documentado | 264 de 264 archivos con cabecera; 2.603 de 2.603 funciones descritas |
 
 ## 2. Reglas inquebrantables
 
@@ -661,6 +663,27 @@ El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catal
 
 **Reglas de aspecto** (las vigila `qa-theme`): todo selector de `ficha.css` empieza por `[data-theme="ficha"]`; sin colores sueltos y con un único `!important`; los `*-tokens.css` solo declaran variables; `classic` no se edita para arreglar `ficha`; `url()` dentro de una variable CSS se resuelve desde la hoja; rejillas con `minmax(0,N)`; `background:none` borra otros fondos (usar `background-color:transparent`).
 
+### 16.5 Base limpia (el código sin la marca, para empezar otra web)
+
+`python3 -I scripts/make_base.py --out=<carpeta> [--zip=<archivo>.zip]` fabrica una copia del proyecto **sin la marca, sin el catálogo y sin los datos de Torivac**, lista para que otra sesión de Claude Code empiece una web nueva. No toca el original: parte de lo que `git ls-files` versiona.
+
+**Qué hace**
+1. Copia lo versionado menos lo de Torivac (`EXCLUIR_DATOS`, `EXCLUIR_DOCS`, `EXCLUIR_SCRIPTS`): datos en bruto y analizados, catálogo, fotos, dibujos, extractores de WordPress, documentos de historia y las pruebas atadas a esos datos.
+2. Cambia la marca en el texto de lo que se queda (`REEMPLAZOS`: `Torivac → MarcaEjemplo`, dominios → `ejemplo-marca.test`, correo personal, IDs de Google y de Tag Manager) y los textos del sector metidos en el código (`DESCRIPCIONES`: la frase de `llms.txt`, las instrucciones de la IA de precios y dos textos de interfaz). Si un texto a cambiar ya no existe, **se detiene**: el código cambió y hay que revisar la lista.
+3. Escribe un catálogo de ejemplo (`base/generar_muestra.py`: 3 categorías, 6 productos, 2 entradas de blog, páginas legales y de cookies, 2 propuestas, en los 4 idiomas) y las imágenes de relleno con Pillow (el logo no se genera para una marca real: es un cuadrado de relleno).
+4. Pone `CLAUDE.md` (esta sección 20 adaptada), `LEEME-BASE.md`, `qa-all.sh` y `ci.yml` sin los pasos de las pruebas quitadas, y tres herramientas en `base/`: `generar_muestra.py`, `renombrar_marca.py` (`--marca` y `--dominio`; cambia la marca de ejemplo por la real en todo el proyecto) y `buscar_restos.py` (marca de origen = error; IDs de Google y palabras del sector = lista por revisar).
+5. Compila, regenera los índices y rastrea restos: ninguna línea fuera del Maestro y de `LEEME-BASE.md` puede nombrar la marca de origen ni llevar sus datos reales.
+
+**Qué se comprobó.** En la base tal como sale: `bash scripts/qa-all.sh` completo (pruebas del API PHP y del Worker, compilación en demo y en producción con auditoría SEO, `qa-ux`, `qa-a11y`, `qa-live`, `qa-customers`, `qa-staff`, `qa-package`…) salvo lo que necesita Apache. En una copia con la marca cambiada a otra con `renombrar_marca.py`: pruebas PHP y del Worker, compilación e índice de código. **No** se pudo comprobar aquí: Apache real (`qa-apache`, `qa-blog-apache`, `qa-blog-panel` y las partes 2 a 4 de `qa-google`) y el envío real de un formulario.
+
+**Límites que hay que decir al encargar**
+- **Nunca se ha usado para una segunda web real.** Lo que se separó como genérico se separó leyendo el código, no probándolo con otro cliente.
+- La portada tiene siete secciones y el menú siete ítems, con forma fija (`homeBody`, `NAVKEYS`).
+- Los tres aspectos visuales vienen; «Original» reproduce la web anterior del cliente de origen y probablemente se quite.
+- Quedan piezas del sector de origen (bobinado y ondas de la portada, el osciloscopio de variadores, el filtro por tensión): están en el código y el catálogo de ejemplo no las activa (`base/buscar_restos.py` las lista).
+- Las pruebas de navegador atadas al catálogo de origen **no vienen** y hay que rehacerlas con los datos nuevos (`LEEME-BASE.md` dice cuáles y qué cubrían).
+- El modelo de datos conserva campos de WordPress (`wp_id`, `elementor_id`, `source_url`…) y el prefijo `tv` en clases y nombres: no estorban.
+
 ## 17. Lecciones aprendidas
 
 1. **La marca llegó mal por dictado** («Toriback»): confirmar nombre, dominio, hosting y accesos en la fase 0.
@@ -699,6 +722,9 @@ El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catal
 33. **Dos páginas que se llaman igual compiten.** La ficha «Estabilizadores de tensión» y su categoría; tres URL de «Reóstatos y potenciómetros bobinados». Dar a una de ellas una segunda palabra clave (o dividirlas) antes de publicar.
 34. **Una instrucción por voz llega cortada y con cifras:** antes de tocar, resumir las decisiones y preguntar solo lo que cambia el resultado (en esta ronda fueron cuatro preguntas: el H1 del blog, qué hacer con los estabilizadores, qué hacer con «Columna izquierda» y hasta dónde llegar con las negritas).
 35. **Comprobar lo que no se pidió ver.** La pregunta «¿de dónde sacaste esa foto?» (una foto de la ficha de estabilizadores, importada de la web original con el nombre «Sin título (6)») mostró que el texto alternativo de esa imagen es solo el nombre del archivo («Sin título (6)») y que nadie sabía quién la hizo ni de qué producto era: revisar el `alt` y el origen de **todas** las fotos del catálogo antes de dar por buenos la accesibilidad y el SEO de imágenes (no medido para el resto; queda como tarea).
+36. **Una prueba que cita el catálogo real no se reutiliza.** Para sacar la base limpia hubo que reescribir o quitar las pruebas que buscaban productos, referencias o textos concretos (Worker con `P8339`, `security-sheets` con 40 referencias, `qa-quote`, `qa-art`, `qa-shop`…). Al escribir una prueba, que lea el dato de donde sale (`items.P8339.n`) en lugar de copiar el texto; así se reutiliza y no se rompe cuando cambia el catálogo.
+37. **Un número fijo que supone un nombre también se rompe.** El cargador automático de PHP hacía `substr($class, 8)` («Torivac\\» tiene 8 letras) y dos pruebas cortaban cadenas a -12 o -26: al cambiar la marca, fallaron. Calcular siempre con `strlen()` de lo que se quita.
+38. **El nombre de la marca no es lo único del cliente que se cuela en el código:** también su sector (la frase de `llms.txt`, las instrucciones de la IA de precios, ejemplos como «sube un 3 % las resistencias»), un contenedor de Tag Manager en un aviso del panel y un banner de financiación en cada pie. Se rastrea con `base/buscar_restos.py`, no con un solo `grep` del nombre.
 
 ## 18. Cuestionario de arranque (fase 0)
 
@@ -835,6 +861,6 @@ Manda el código. Las discrepancias conocidas al escribir este archivo:
 - La primera versión de este archivo decía «3 roles, 12 vistas» en la tabla de cifras y «cuatro roles» en la sección 11: son 4 roles (13, 7, 3 y 3 vistas).
 - `DESPLIEGUE-CPANEL.md` decía que las entradas del blog escritas en pruebas «están en *su* carpeta de datos»; con `storage_dir` vacío la carpeta es **la misma** que la de producción (corregido en esa guía y en 13.6).
 - Con la prueba del esquema de encabezados (`test-outline`), `qa-all.sh` pasó de 53 a **54 pasos (45 con `--rapido`)**.
-- Esta actualización (18 de diciembre de 2026): las cifras del código son **260 archivos y 2.561 funciones**, y `qa-all.sh` tiene **54 pasos (45 con `--rapido`)**; `semantica.curated.json` tiene 50 reglas: 3 erratas, 4 nombres de la ficha 895 (uno por idioma) y 43 metas por idioma de 14 categorías.
+- Esta actualización (18 de diciembre de 2026): las cifras del código son **264 archivos y 2.603 funciones** (con las herramientas de `base/`), y `qa-all.sh` tiene **54 pasos (45 con `--rapido`)**; `semantica.curated.json` tiene 50 reglas: 3 erratas, 4 nombres de la ficha 895 (uno por idioma) y 43 metas por idioma de 14 categorías.
 - La revisión del 2 de diciembre (commit `a371ff6`) anunció «48 pasos (39 con `--rapido`)» en `qa-all.sh`; eran 50 (41) y, con la prueba de recuperación de PDF, la de cambio de fotos de producto y la del vídeo de la galería, hoy son **53 (44)**. También decía «334 textos» a validar (son 358) y «570 imágenes `.webp`» (son 612).
 - Una segunda revisión, hecha por una persona sin contexto previo que contrastó este archivo con el código, encontró estas y otras 20 imprecisiones (CSP, vistas por rol, qué servidor responde 501, nombre del actualizador, cobertura de la CI y de `verify-production`); están corregidas en esta versión.

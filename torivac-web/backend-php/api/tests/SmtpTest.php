@@ -289,7 +289,7 @@ function test_mail_message_headers_are_encoded_safely()
 {
     fresh(['order_from' => 'Torivac Web ñandú <pedidos@grupotorivac.com>']);
     $sender = Mail::sender();
-    T::true($sender['ok'] && strpos($sender['header'], '=?UTF-8?B?') === 0 && substr($sender['header'], -26) === '<pedidos@grupotorivac.com>', 'el nombre con ñ va en una palabra MIME');
+    T::true($sender['ok'] && strpos($sender['header'], '=?UTF-8?B?') === 0 && substr($sender['header'], -strlen('<pedidos@grupotorivac.com>')) === '<pedidos@grupotorivac.com>', 'el nombre con ñ va en una palabra MIME');
     T::same('Torivac Web ñandú <pedidos@grupotorivac.com>', $sender['from'], 'y `from` (para las APIs) lleva el nombre tal cual');
     $subject = str_repeat('Presupuesto ñandú útil · ', 6);
     $msg = Mail::message($sender, ['to' => ['a@b.es'], 'cc' => [], 'subject' => $subject, 'text' => 'x', 'html' => '<p>x</p>']);
