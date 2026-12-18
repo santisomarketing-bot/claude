@@ -1,0 +1,72 @@
+[
+ {
+  "name": "portada",
+  "url": "/",
+  "fcp": 1328,
+  "lcp": 2072,
+  "cls": 0,
+  "tbt": 339,
+  "kb": 383,
+  "reqs": 13
+ },
+ {
+  "name": "portada EN",
+  "url": "/en/",
+  "fcp": 1268,
+  "lcp": 1708,
+  "cls": 0.102,
+  "tbt": 244,
+  "kb": 321,
+  "reqs": 12
+ },
+ {
+  "name": "productos",
+  "url": "/productos/",
+  "fcp": 1160,
+  "lcp": 1160,
+  "cls": 0,
+  "tbt": 319,
+  "kb": 465,
+  "reqs": 22
+ },
+ {
+  "name": "ficha TT",
+  "url": "/product/transformadores-serie-tt/",
+  "fcp": 1264,
+  "lcp": 1484,
+  "cls": 0,
+  "tbt": 319,
+  "kb": 308,
+  "reqs": 12
+ },
+ {
+  "name": "ficha botones",
+  "url": "/product/botones-de-mando-serie-bo-brillante-2/",
+  "fcp": 1176,
+  "lcp": 1244,
+  "cls": 0,
+  "tbt": 223,
+  "kb": 274,
+  "reqs": 12
+ },
+ {
+  "name": "presupuesto",
+  "url": "/presupuesto/",
+  "fcp": 1092,
+  "lcp": 1092,
+  "cls": 0.138,
+  "tbt": 159,
+  "kb": 462,
+  "reqs": 15
+ },
+ {
+  "name": "contacto",
+  "url": "/contacto/",
+  "fcp": 1084,
+  "lcp": 1084,
+  "cls": 0,
+  "tbt": 187,
+  "kb": 266,
+  "reqs": 12
+ }
+]

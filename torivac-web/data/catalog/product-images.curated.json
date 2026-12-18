@@ -1,0 +1,95 @@
+{
+  "_doc": "Fotos de producto cambiadas a mano. NO se edita a mano: lo escribe scripts/set_product_photo.py (python3 -I scripts/set_product_photo.py --producto=<id|slug|sku> --foto=<archivo>). Se aplica en memoria al compilar (site/lib/product-images.mjs); los JSON de products.json no se tocan. Para volver a la foto original: --deshacer.",
+  "products": [
+    {
+      "product_id": 966,
+      "producto": "Resistencias de puesta a tierra",
+      "mode": "gallery",
+      "images": [
+        {
+          "file": "assets/media/foto-966-88b67e33.webp",
+          "thumb": "assets/media/foto-966-88b67e33-t.webp",
+          "w": 1200,
+          "h": 800,
+          "pdf_thumb": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABgAGADASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAIFAwQGAQf/xAA1EAABBAEBBgMFBgcAAAAAAAABAAIDBBEFBhIhMUFRE2FyInGBscEUJDJCU6EHIzRDYnOi/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERAhIhIv/aAAwDAQACEQMRAD8A+4oiICIiAiIgIiICIiAiIgIiICiXtHNwVBYu2W3JWeIS0PIAPIDKzR3HfmYD7imUWj7LWjgCVgddkz7LW481rmwx4wQQoNcARl4PfgQmUbgvOH4ox8CvRqEf5muHuWuAx3VRdGOgQbgv1+rnD3tU23K7uUzficLn9Qv1KQIlfvSfps4n49ly2pazZshzIj4MZ6MPE+8qD6cx7ZG7zHBze4OQpKm2Pbu7O1PMOP8A0VcqgiIg5qyPvs/rPzXjeCla4XJ/WfmotK0jJvcFEvUg3Ki5hVQEnZY7lh7Kcxa5wIYcEHihaVr6jlunTuPRv1Sq5id3EnutZ3FTe7eWNxWGn0zZYY2fpej6lWqrNmhjQaX+oKzRBERBztv+rm9ZXyva+ttK7bB09avafXG59lkhzujlwPQcc5Xd3NoqTdfs6c9szZ2zFoxGXBx8sK1cySM4kY5vqGE6nqY1x14up1t8wx+KB4m6N7HfHFZpHMihfLK4NYxpc5x5ADmVijcvLtVmoULFOVzmssROicWniA4Y4LTKm0TazR9etvq0JZPFaMhsjN3fHcLf11m5otp3+I+YXIbJfw6saBrUNyfUmTxV94xNYwtJzyB8hkrs9f8Aa0aw0cyGj9wsy3PrXc5l/LiGZLclRf1wr+jpUbofvDTxHIHGFqDQ3atqTaemueKwGZ5zxDR2CMu92ebu6HRB/Raf2VisVWBlWtFXizuRMDG57AYWVAREQasWn04rcluOtE2xJ+KUN9o/FbJAcMOAI7FeogotpZItO0501etI+w47kTYmFwLjy3scgvNIq6jNRZLqEMVed39pricDz7HyV8iaKaaKaLJcw47jiFo3ZQ2AbxwPEZnPqC6dcrtvSv6nFDpun0gW2CPFsnkwA8vqro09pJC3TwK7TvySNZhg4uz0V5stpUml0T9od/OmIc9o5N7BZtF0OrpVKvXbmZ8PHxZDkl3UjsrRQEREBERAREQEREBERAREQEREH//Z",
+          "alt": {
+            "es": "Resistencias de puesta a tierra",
+            "en": "Grounding resistors",
+            "fr": "Résistances de mise à la terre",
+            "de": "Erdungswiderstände"
+          }
+        },
+        {
+          "file": "assets/media/foto-966-de2be695.webp",
+          "thumb": "assets/media/foto-966-de2be695-t.webp",
+          "w": 1200,
+          "h": 800,
+          "pdf_thumb": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABgAGADASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAUGAgMEAQf/xAA6EAABBAEBBgIFCAsAAAAAAAABAAIDBAURBhIhMUFRE7EUImFyoQcWJDNicYGRIzI0QkNTVGNzosH/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAaEQEBAQEBAQEAAAAAAAAAAAAAARECEiEi/9oADAMBAAIRAxEAPwD7iiIgIiICIiAiIgIiICIiAiIgLCWaOJpdLI1jRzLjoFAWLlkW5meIS0PIAPQKGyOzmPyjy+064XHqLLiPydqEyibyG2eDpag3GzPH7sI3/iOCrs/ykudYDaeMLoteLpZN0/kNVo+Y1Nv1NyUfZkYD8QuSzsfcZIXVpK729BvFp+ITD4s0G2pe0GXGv0PWOUHz0XZHthjz9bDaiPtj18iqlBjMnW9WSnI5vUsId5LcK1mSQRMrSl56bhCuJq4R7UYd/A3Aw/3GFvmF218pQs6+j3IZNOe68HRUiSlXpcclPrJ/TwnU/ieijrmSkcwxVI21oTzbHzP3lRX1Jj2SN3o3Bze7TqFkoXY5u7s7U9ocf9ippAREQVqyPps/vnzXjOCytcLk/vnzWIK0jZvcFiXrIN1WLmFVASdlruWHspzFrnAhh0IPFelpXNkdW46dx6N/6lVWJ3cSe65ncVm928tbisNPpmyw02fpe4fMqVUZs0NMDS/xBSaIIiIK5b/a5vfK+WbX1tpXbYOsVq9p9cbnoskOu6OWoPQcddVe7m0VJufs457ZmztmLRpGXBx9milXMkjOkjHN94aJ1PUxrjrxdZ198wx+KB4m6N7TvpxW6RzIoXyyuDWMaXOceQA5lao3Ly7VZkMfYpyuc1liJ0Ti08QHDTgtMobCbWYfPW31aEsnitGobIzd3x3C786wswtp32R5hVDZL5OrGAzUNyfJMsQ194xNYwtJ15A/dqVc8/62GsNHMho+IWZbn1rucy/lSI9S3UrF/XRT9HFRuh+kNPEcgdNFxjBuy2SbTxrnisBrPO7iGjsEZX7Z1u7g6IP8lp+CkVqqwMq1oq8Wu5EwMbr2A0W1AREQcsWPpxW5LcdaJtiT9aUN9Y/iukgOGjgCOxXqIILaWSLHY501etI+w47kTYmFwLjy3tOQXmIq5GaiyXIQxV53fwmuJ0Ht7H2KeRNENNFNFqXMOnccVw3ZQ2Abx0HiM5+8FZ1VNt6V/JxQ43H0gW2CPFsnkwA8j5q6OTaSQtx7RXad+SRrNGDi7XopzZbFSYuifSHfppiHPb0b2C3YXB1cVSr126zPh4+LIdTvdSOylFAREQEREBERAREQEREBERAREQf/2Q==",
+          "alt": {
+            "es": "Resistencias de puesta a tierra (2)",
+            "en": "Grounding resistors (2)",
+            "fr": "Résistances de mise à la terre (2)",
+            "de": "Erdungswiderstände (2)"
+          }
+        },
+        {
+          "file": "assets/media/foto-966-248d0ae3.webp",
+          "thumb": "assets/media/foto-966-248d0ae3-t.webp",
+          "w": 1200,
+          "h": 800,
+          "pdf_thumb": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAQDBQIGBwEI/8QANhAAAgEEAAMGAwUIAwAAAAAAAQIDAAQFERIhMQYTIkFRYTJxgRQjUrHBBxVDYpGh0fFCwuH/xAAYAQEAAwEAAAAAAAAAAAAAAAAAAQIDBP/EAB0RAQEBAQADAQEBAAAAAAAAAAABAhEDITESQVH/2gAMAwEAAhEDEQA/AO40UUUBRRRQFFFFAUUUUBRRRQFFFFBz+S5wvZi3EShI3YeGGIcUsn06/U8qor7N5LKHgLGxtG/hxNuRx/M3l8h/WqyG3SJmYcTSP8cjkszH3JpmKInk30oPbeFIY+6hQIo5gCm4wNgnzFR8gAfTrWPeelTwNcQFe73SyyLxAMdcXSs7iRUtmuA3gQHj9V1UhuM6jPzpLHZuyv7mS2t5CXj5bI0D8qo7jPNc2skaxH7JIpiaVW0+yORA8qrezuGvUvLW4e6jaCE74kPiceQNU/fbzLWeOSd23uVN0udrTCuGGj0rx0FaMj+OzTQ6iutvH0Dea/5qfN4HH5+ASMdScOo54+o+fqPatfkQjpWdlkZ7CTcTbQ/Eh6Go4K+Le6YWQa0RphWeQsHx141vJsp1jf8AEKVuJFgTjl2APPVQhLIfTzrxF0NtUtxZzqIJrEG4t5gD3gHw+5+VWosrXHIHu37yT01zJ9hVdbmfq2c3XxVrjri7dGUiGOM8TSP0ArG/uhBLHDi7N7qR2AklPmOY1r8P+6sHNxkt74YbROv4R/k1HJcLGncY4uhfl3wG5JD/ACiubXl1a3njkntreXwM2Ivft+MjWSGMl5rbkxibW9e6moezUd1d3LzwqEQv4kHQb9q2GWCPAQyXM08iTSdIEPHonXxk+Xl9acwq2zW7XlnGER2++RB8DeZA9K28fL7U3vUz+WckDRH2pa6vLezj47qZIlJ0C51s1fgRTR6Zl0RyffL61zL9o9jkYclayG1M1lw6BRSSrH19ula6vJ6Z4n61ytt7xJUEkbBkYbDA7peWPfSqDsb9titJvtqskZYd0rddeZ/KtgaQn4RoVObbOmpJeRueZxoyNmVUDvk8UZ9/T61pqpDPE8M4K8O1ZSPED6aroFpLHPCksTh45FDKw6EHoa1jtjimgkGWtV5HS3Cj+zfpUVVWdmmfGSG3lc/ZwxKScXOInzpq9txaXrPk5HeNt8B2C8zb3y10GqixyCXTPyFWbWMGetWxFy7xSoeO1mXQbXmmz7dP/Kz8mOxbx75VO09xk5xb28YCr/DHJIx6sfM+1SXV7Z4KFmWQS3LcmnI2d+iioMxfrhymHx9u/eseGK2B4pGPq5/rUEVpBh1/eOdlSe+A2se/BD8q4/jr+iKxkvE/eGeLQ2m+KO2J8Uh9W/xWFvmrq7yot8SFW3twBw8B7sbPME/3+tVaNku2d0zxyPbYpD95cHkXHotM5bK22Jsjj8NGUQeFnQ+JifPfmavm2VXUlhnty+QlwEv7lRZWEwW8VDtkUe3mN9fb61Ng3TI4q1guZpUWAEBwdgE89a/CD5eQpHswrW/dTibu2HgPD0mUjeyD0POrlIkillEQCoeE6HLR1/qu6d/rkt/wvdY+S1k1sMPUdNU3i8ZLeyaHhjX439PYe9N421myDmM8oVPif8PsK2aKGO3iWKFQqL0FLRoX7KO0XeIcHdP40Be2JPVfNfp1H1rpjRpLG0cihkYaZT0Ir5ps7mayuorq1cpNE4dGHkRX0H2YzcGew9vfRFVZxwyR7+Bx1H6/KlI1u5sJMTkjbEkwv4oGPmvp8xV7joYZtF+TAggjqDVnlLGPIWpjbk4PFG34WrXorloGKv4ZYzwuvv60Vs4m7VWKvbXmSsYEfJwxAsQu2dV3pl9+oP8AqubYbGXHayU5LNSNBi00UhO1afz2d/8AH866He386cNzanUyb1/MPMUh2mt5L3FWl9YSObPXC8bdYj5gge9Yb8fvsb+PyeuVQ5fLL3Qs8egit0Ggqchqk8dgvtKme5kKxgcQHXiPuKatsfoh5F5A70f1q58JhAjGl86t48TKu93SrkY8ZZlBPlroB6CrPAWNxk5SOawKfvJf0HvU2Nwr5KXnuO3U+N/X2HvW5wQRWsCQ26BI0GgorX4zntHFBHbQrFCoVF6CqDtd2jgwNpy4ZLyQfdRf9j7fnTHavtHbdn7HvZNPcyAiGHfNj6n2FcVyWQuMjdyXV5KZJpDsk/kPaoS+nqKKKhIooooCiiigKKKKAooooCiiig//2Q==",
+          "alt": {
+            "es": "Resistencias de puesta a tierra (3)",
+            "en": "Grounding resistors (3)",
+            "fr": "Résistances de mise à la terre (3)",
+            "de": "Erdungswiderstände (3)"
+          }
+        },
+        {
+          "file": "assets/media/foto-966-fa7c4e04.webp",
+          "thumb": "assets/media/foto-966-fa7c4e04-t.webp",
+          "w": 1200,
+          "h": 800,
+          "pdf_thumb": "data:image/jpeg;base64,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",
+          "alt": {
+            "es": "Resistencias de puesta a tierra (4)",
+            "en": "Grounding resistors (4)",
+            "fr": "Résistances de mise à la terre (4)",
+            "de": "Erdungswiderstände (4)"
+          }
+        },
+        {
+          "file": "assets/media/foto-966-d22bb690.webp",
+          "thumb": "assets/media/foto-966-d22bb690-t.webp",
+          "w": 1200,
+          "h": 800,
+          "pdf_thumb": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABgAGADASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAMGBAUHAgH/xAA2EAABBAEDAAgEAwgDAAAAAAABAAIDEQQFEiEGEzFBUVJhgRQiI6EyNHEHFSRCkcHR4WKx8P/EABcBAQEBAQAAAAAAAAAAAAAAAAABAgP/xAAcEQEBAQACAwEAAAAAAAAAAAAAARECMQMhQRL/2gAMAwEAAhEDEQA/AO4oiICIiAiIgIiICIiAiIg4Nhu6nLhk8rwfuru38Q+ah4+CpuXjmCd7PKeP0Vtw39ZBE/zNBVgyi3HaDTpHO9GgBeI73imhxvgHsKy3iRrAS6GIEdwF/wBysMVfPI76VRPKZQwh7omjyN239uVA3Zf1A4ju20vZMdEMir1c6yoJ8kYjQ4ucC40NvaVUSyACqjcwf8jdr4HODR9YMHg0c/ZQYmV8WJHFjhtNW43alLUEM08OOx02S/bE3lz3HsHiUy2ltHazYeWuabB91HnwifFlhcLEjC0+4Wj6Pao7TIW6bqZMmJ+FrjyY/wDX/Sg2UhJFEmh3XwsaVZ+fjOhAkYesgd+F47FrZCgzulGAcfLdx2Gj+ncmkMY6COavqNaY7s9gKtnTPBEkXXhvaKdQVP0d30HggjkOoiiLCzO2vjdaPMzUsCRh2ieF5Y7xsHgrxyCQ7gjtVb0nUv3Zr7nPNQyyFknoD2H2KtGvyMwohlu27SQHAG+VqM18FVa1+pMdklobv6mEnrnRH52WPD1CgxsdusB8z5nhjXbWtbwAvmNjZmmaw34eSR8EjCC49xHdS35OP49TtOFnLvpstKwtjeqjZLtNudLISd3rz/ZTuYQSD3KNkOVkS3MXGMO7ybP+FmnHcGcCqHFlc5v1q58YL20bIJoFVXUIGuYXHgq6Swt2OFkEirVT1mN0Iexw5Wke9Mc+PRGNLnFrnHaCboWopHVyTQ9V4zpn4uBiRRkAltn/AN7rSyyySH53kqJrveo44ysOSMjkix+q5xJGcfNkYRW4X7hdQVI6VYfw+S6YCm0Xe3estudaqP4yX1oq2tjdqGlxRmSt8beTz3Kn6rMyTODoiTGWkEkVz3V91adHledKxzFy/bQ4v0Wp2lbzTsDHwsUQwn5bLq7eT2qV7tvDW2vGB13UD4it/oKv2WQaVt2+2Y8xvf38BTbrHKxJMmCM8vBPg3lTQxahlflcJ4af55flCivkreFXekmK/Ix29TRka4cE1Y71cIejuTNznZtDyQivutli6Fp2Ly3Ha93mk+Y/dNJHOHdG9U1mSN+HCOoa3aJZHU319VuNP/Zqzh2o5xd4sgbX3P8AhdAADQA0AAdgC+qauCr/AE3wcnM6PZnwDi3LZE4xkCzY5r37PdWBFFcCyoA5jXgcEAhWHo4ZWY8LTFIXtcTs2myF07G0fTcV5fBhQteTe7bZ+6zQ1oduDRfZdK6mKhj6fq2UQWQNx2H+aU8/0/0tjB0aYadm5Ukp8rflC36JpjFxdOw8T8vjxtPmqz/UrKRFFEREBERAREQEREBERAREQEREBERB/9k=",
+          "alt": {
+            "es": "Resistencias de puesta a tierra (5)",
+            "en": "Grounding resistors (5)",
+            "fr": "Résistances de mise à la terre (5)",
+            "de": "Erdungswiderstände (5)"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "file": "assets/media/video-966-68a06131.mp4",
+          "poster": "assets/media/video-966-68a06131-poster.webp",
+          "poster_thumb": "assets/media/video-966-68a06131-poster-t.webp",
+          "w": 1280,
+          "h": 720,
+          "duration": 23.0,
+          "alt": {
+            "es": "Vídeo de las resistencias de puesta a tierra de Torivac",
+            "en": "Video: Grounding resistors",
+            "fr": "Vidéo : Résistances de mise à la terre",
+            "de": "Video: Erdungswiderstände"
+          }
+        }
+      ],
+      "why": "fotos y vídeo nuevos enviados por el cliente",
+      "date": "2026-12-14"
+    }
+  ]
+}
