@@ -283,7 +283,7 @@ try {
   const list = await ctx.newPage(); errs.length = 0;
   list.on('pageerror', (e) => errs.push(e.message));
   await list.goto(d.BASE + '/blog/');
-  ok((await list.locator('.post-card').first().locator('h3').textContent()) === 'Cómo elegir un transformador toroidal', 'es la primera tarjeta (la más reciente)');
+  ok((await list.locator('.post-card').first().locator('h2').textContent()) === 'Cómo elegir un transformador toroidal', 'es la primera tarjeta (la más reciente)');
   const firstImg = await list.locator('.post-card').first().locator('img').evaluate((i) => i.complete || new Promise((r) => { i.onload = () => r(true); i.onerror = () => r(false); }));
   ok(firstImg === true || firstImg, 'su miniatura carga');
   await list.locator('.post-card').first().click();

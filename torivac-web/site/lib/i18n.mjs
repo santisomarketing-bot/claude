@@ -141,6 +141,8 @@ export const T = {
   read_more: { es: 'Leer más', en: 'Read more', fr: 'Lire la suite', de: 'Weiterlesen' },
   published: { es: 'Publicado', en: 'Published', fr: 'Publié', de: 'Veröffentlicht' },
   blog_table: { es: 'Tabla', en: 'Table', fr: 'Tableau', de: 'Tabelle' },
+  blog_h1: { es: 'Aplicaciones de transformadores y variadores de tensión', en: 'Applications of transformers and voltage variators', fr: 'Applications des transformateurs et variateurs de tension', de: 'Anwendungen von Transformatoren und Spannungsvariatoren' },
+  blog_crumb: { es: 'Blog', en: 'Blog', fr: 'Blog', de: 'Blog' },
   catalog: { es: 'Catálogo', en: 'Catalogue', fr: 'Catalogue', de: 'Katalog' },
   catalog_dl: { es: 'Descargar catálogo', en: 'Download catalogue', fr: 'Télécharger le catalogue', de: 'Katalog herunterladen' },
   lang_banner: { es: 'Esta página está disponible en tu idioma.', en: 'This page is available in your language.', fr: 'Cette page est disponible dans votre langue.', de: 'Diese Seite ist in Ihrer Sprache verfügbar.' },

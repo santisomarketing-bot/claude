@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2547/2547 funciones descritas (100 %) · 257/257 archivos con cabecera.
+**Cobertura**: 2558/2558 funciones descritas (100 %) · 259/259 archivos con cabecera.
 
 
 ## `site/`
@@ -11,38 +11,38 @@
 
 [BUILD] Generador del sitio estático Torivac (demo).  Uso:  node site/build.mjs [--base=https://dominio] [--out=carpeta] Lee data/catalog/*.json (fuente única de verdad) y escribe dist/ (HTML por idioma + assets + datos para JS). Secciones: [LOAD] [CATS] [PRODUCTS] [SITE] [EMIT] [DATA] [ASSETS]
 
-Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EMIT]` · `[DATA]` · `[ASSETS]` · `[THEME]` · `[NEWCONTENT]` · `[LIVE]` · `[GOOGLE]` · `[SEO-OVERRIDES]` · `[OVERRIDES]` · `[TERMINOLOGY]` · `[URL-FIXES]` · `[WORDING]` · `[PROPOSALS-APPLIED]` · `[PRODUCT-IMAGES]` · `[DRAWINGS]` · `[ORIGINAL]` · `[SEO]` · `[BLOG]` · `[WORKER]` · `[ADMIN]` · `[PRICE-SHEET]` · `[PLAIN-TEXT]` · `[CSS]` · `[SEO-FILES]` · `[HOSTING]` · `[VERSIONES]`
+Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EMIT]` · `[DATA]` · `[ASSETS]` · `[THEME]` · `[NEWCONTENT]` · `[LIVE]` · `[GOOGLE]` · `[SEO-OVERRIDES]` · `[OVERRIDES]` · `[TERMINOLOGY]` · `[URL-FIXES]` · `[WORDING]` · `[LIMPIEZA]` · `[PROPOSALS-APPLIED]` · `[PRODUCT-IMAGES]` · `[DRAWINGS]` · `[ORIGINAL]` · `[SEO]` · `[BLOG]` · `[WORKER]` · `[ADMIN]` · `[PRICE-SHEET]` · `[PLAIN-TEXT]` · `[CSS]` · `[SEO-FILES]` · `[HOSTING]` · `[VERSIONES]`
 
-- `arg0` (l. 28) — Valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
-- `arg` (l. 31) — Igual que arg0: valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
-- `jl` (l. 45) — Lee data/catalog/<f> como JSON; devuelve `d` si el archivo no existe o no es JSON válido.
-- `normName` (l. 83) — Normaliza un nombre de categoría para detectar duplicados: minúsculas, sin tildes ni signos y con las palabras en singular.
-- `depthOf` (l. 87) — Profundidad de una categoría en el árbol (0 = raíz), subiendo por `parent`.
-- `canon` (l. 90) — Id de la categoría que se conserva tras fusionar duplicados (el mismo `id` si no se fusionó).
-- `subtreeIds` (l. 158) — Ids de una categoría y de todas sus descendientes.
-- `prodIdsOf` (l. 160) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
-- `visible` (l. 164) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
-- `prune` (l. 166) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
-- `pth` (l. 196) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
-- `pickCats` (l. 257) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
-- `groupEquiv` (l. 277) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
-- `emit` (l. 288) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
-- `mkctx` (l. 290) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
-- `fitTitle` (l. 295) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
-- `crumbHome` (l. 297) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
-- `crumbProducts` (l. 299) — Miga de pan «Productos» del idioma `lang`: { name, path }.
-- `pickAlt` (l. 301) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
-- `absImg` (l. 303) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
-- `alts` (l. 310) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
-- `a` (l. 496) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
-- `copyDir` (l. 514) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
-- `css` (l. 524) — Texto del archivo site/assets/css/<n>.css.
-- `xml` (l. 544) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
-- `url` (l. 546) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
-- `sec` (l. 558) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
-- `t` (l. 585) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
-- `hashOf` (l. 603) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
-- `walk` (l. 613) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
+- `arg0` (l. 29) — Valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
+- `arg` (l. 32) — Igual que arg0: valor de la opción `--k=valor` de la línea de comandos ('' si no se pasó).
+- `jl` (l. 46) — Lee data/catalog/<f> como JSON; devuelve `d` si el archivo no existe o no es JSON válido.
+- `normName` (l. 84) — Normaliza un nombre de categoría para detectar duplicados: minúsculas, sin tildes ni signos y con las palabras en singular.
+- `depthOf` (l. 88) — Profundidad de una categoría en el árbol (0 = raíz), subiendo por `parent`.
+- `canon` (l. 91) — Id de la categoría que se conserva tras fusionar duplicados (el mismo `id` si no se fusionó).
+- `subtreeIds` (l. 170) — Ids de una categoría y de todas sus descendientes.
+- `prodIdsOf` (l. 172) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
+- `visible` (l. 176) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
+- `prune` (l. 178) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
+- `pth` (l. 208) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
+- `pickCats` (l. 269) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
+- `groupEquiv` (l. 289) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
+- `emit` (l. 300) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
+- `mkctx` (l. 302) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
+- `fitTitle` (l. 307) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
+- `crumbHome` (l. 309) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
+- `crumbProducts` (l. 311) — Miga de pan «Productos» del idioma `lang`: { name, path }.
+- `pickAlt` (l. 313) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
+- `absImg` (l. 315) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
+- `alts` (l. 322) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
+- `a` (l. 508) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
+- `copyDir` (l. 526) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
+- `css` (l. 536) — Texto del archivo site/assets/css/<n>.css.
+- `xml` (l. 556) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
+- `url` (l. 558) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
+- `sec` (l. 570) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
+- `t` (l. 597) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
+- `hashOf` (l. 615) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
+- `walk` (l. 625) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
 
 ### `templates.mjs`
 
@@ -50,78 +50,78 @@ Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EM
 
 Secciones: `[TEMPLATES]` · `[ART]` · `[A11Y]` · `[META]` · `[LAYOUT]` · `[THEME]` · `[ORIGINAL]` · `[SEO-FILES]` · `[NAV]` · `[SOCIAL]` · `[COOKIES]` · `[SHARED]` · `[HOME]` · `[PAGES]` · `[BLOG]` · `[SHOP]` · `[STORE]` · `[PRODUCT]` · `[QUOTE]` · `[CONTACT]`
 
-- `pick` (l. 15) — Valor de un campo traducible en el idioma `lang` (español si falta; '' si no hay objeto).
-- `toroidArt` (l. 22) — Bobinado toroidal visto desde arriba (mismo motivo que el logotipo): 56 espiras que se «dibujan» al entrar en pantalla (CSS + IntersectionObserver en app.js).
-- `waveLab` (l. 31) — Osciloscopio esquemático de un variador de tensión: la onda de salida (cobre) se reduce al mover el mando; la de entrada (230 V) queda fija. JS: assets/js/lab.js
-- `headingOrder` (l. 51) — El contenido original salta de nivel (H1→H4). Se corrige en la ACCESIBILIDAD (aria-level) sin tocar la etiqueta, así el diseño no cambia:
-- `metaDescription` (l. 63) — Usa la descripción original si es útil; si no, el primer párrafo real de la página (sin inventar nada); como último recurso, la descripción de la portada en ese idioma (`fallback`, texto de la web original; sin ella, ninguna).
-- `ok` (l. 65) — Una descripción sirve si tiene al menos 50 caracteres y no es solo signos o cifras.
-- `cssGuard` (l. 76) — Aviso para el demo (solo sin --base): si la página se abre sin sus hojas de estilo (p. ej. index.html dentro del .zip sin extraer), enseña arriba cómo abrirla bien.
-- `oc` (l. 88) — Con selector de aspecto, el HTML lleva los elementos de los tres aspectos y cada hoja de estilos muestra los suyos (los del resto, con `display:none`).
-- `lbl` (l. 90) — Rótulo que cambia según el aspecto: sin «Original», el de siempre; solo «Original», el de la web actual; con selector, los dos (cada hoja muestra uno). Los textos ya vienen escapados.
-- `oHref` (l. 92) — Dirección a la que apunta una tarjeta o un enlace de categoría: en «Original» solo, una categoría hoja con UN producto lleva directa a ese producto (la web actual la redirige).
-- `floatMenu` (l. 94) — Menú flotante «Productos-Torivac»: pestaña en el borde izquierdo que abre un panel oscuro con las categorías (dos niveles, en el orden de la web actual). Nace oculto: app.js lo muestra (sin JS no serviría).
-- `themeSwitch` (l. 113) — Selector de aspecto: dos botones con aria-pressed. Nace oculto (sin JS no serviría de nada); assets/js/app.js lo muestra, marca el activo y guarda la elección. `where` distingue el de la cinta y el del pie.
-- `layout` (l. 116) — Envuelve `hero` + `body` en la página HTML completa (SEO, cabecera, pie, presupuesto, scripts) y la registra para el sitemap.
-- `alt` (l. 120) — selector de idioma: sin traducción cae a la portada de ese idioma
-- `dyn404` (l. 214) — Las páginas de error no llevan aviso (se sirven en cualquier profundidad y no miden nada).
-- `cookieBar` (l. 219) — Aviso de cookies: banda inferior sin bloquear la página, con «Rechazar todas» y «Aceptar todas» con el mismo peso visual y «Configurar» para elegir por categoría.
-- `row` (l. 223) — Casilla de una categoría opcional del aviso (a = estadísticas, p = publicidad) con su explicación.
-- `text` (l. 225) — Párrafo del aviso (`both` = estadísticas y publicidad · `stats` = solo estadísticas); en runtime salen los dos y consent.js deja visible el que toca.
-- `policyInline` (l. 243) — Convierte [texto](destino) de los textos de la política en enlaces: legal/privacy → los del pie del idioma; https://… → externo. Todo lo demás se escapa.
-- `cookiePage` (l. 252) — Página «Política de cookies»: { hero, body, title } como genericPage. Lo que lista depende de lo configurado (cookieBlocks).
-- `on` (l. 256) — ¿Se ve ahora una sección etiquetada `sec`, según lo configurado al compilar? (consent.js la corrige después con los ajustes del servidor).
-- `at` (l. 260) — Atributos de una sección etiquetada (solo en runtime): `data-cookie-sec` y, si no toca, `hidden`.
-- `crumbs` (l. 276) — Migas de pan (nav + ol): todas enlazadas salvo la última, que lleva aria-current=page.
-- `vtext` (l. 279) — Texto de un campo traducible (objeto por idioma o cadena) en el idioma `lang`, con respaldo al español.
-- `vtags` (l. 281) — Fila de etiquetas de tensión (hasta `limit`) de un producto; '' si no hay ninguna conocida.
-- `productCard` (l. 292) — Tarjeta de un producto del listado: foto, nombre, etiquetas de tensión y nº de referencias, con data-* para filtrar.
-- `catTree` (l. 306) — árbol de categorías para la barra lateral. HTML plano (visible sin JS); app.js lo pliega y añade botones accesibles (aria-expanded).
-- `holds` (l. 309) — Indica si la categoría `c` es la activa o contiene a la activa entre sus descendientes.
-- `link` (l. 311) — Enlace a una categoría con su nombre y su nº de productos; marca aria-current si es la activa.
-- `walk` (l. 313) — Lista anidada del árbol de categorías; abre (data-open) las ramas que contienen la activa.
-- `cut` (l. 320) — Texto recortado a `max` caracteres en el último espacio (sin partir palabras) y con «…» si se ha recortado; `max` Infinity = íntegro.
-- `categoryCards` (l. 322) — tarjetas de categorías de primer nivel (página "Productos"): imagen, nombre y arranque de su descripción original
-- `fold` (l. 338) — algunas descripciones originales son copia de otra categoría (ver docs/01-analisis/HALLAZGOS.md #3): en la tarjeta solo se usa si comparte alguna palabra significativa con el nombre
-- `oSecImg` (l. 351) — «Original»: atributo style con la foto de fondo de una sección (los trazos del logotipo de la web actual), en una variable que solo pinta la hoja de ese aspecto. Una URL dentro de una variable se resuelve desde la hoja que la usa (assets/css/site.css), de ahí «../media/…» y no la ruta de la página.
-- `homeBody` (l. 353) — Portada: devuelve { hero, body, heroImg } con el hero, cinco secciones (fotos, servicios, catálogo), el formulario de contacto y la URL de la foto de portada (se precarga en la cabecera: es el elemento más grande de la primera pantalla).
-- `text` (l. 357) — Bloques de título y párrafo de una sección (hoy sin uso en homeBody).
-- `imgs` (l. 359) — Bloques de imagen de una sección.
-- `btn` (l. 361) — Primer bloque de botón de una sección (undefined si no tiene).
-- `oh` (l. 368) — «Original»: clase que engancha cada sección de la portada con la hoja de la web actual (sin «Original» no se emite y el HTML sale idéntico)
-- `oBg` (l. 370) — «Original»: variable con la foto de fondo de una sección de la portada.
-- `eyebrowAndHead` (l. 379) — HTML del antetítulo (encabezado de nivel 4 o más) y del título h2 (nivel 3 o menos) de una sección.
-- `paras` (l. 385) — HTML de los párrafos de una sección, con los enlaces internos reescritos.
-- `bt` (l. 387) — Enlace-botón (clase btn + `cls`) del botón de una sección; '' si no tiene.
-- `waveSvg` (l. 416) — onda de tensión animada (SVG) — elemento gráfico base del hero
-- `cardsHtml` (l. 424) — «Original»: bloques de una sección de tarjetas (Misión, Visión, Valores…) con cada icono y el texto que le sigue dentro de su propia tarjeta; lo que va antes del primer icono (título) queda fuera. Los otros aspectos ven el mismo flujo, solo con un div más.
-- `isIcon` (l. 426) — Indica si el bloque es un icono pequeño (60 × 60) y no una foto.
-- `sectionsHtml` (l. 435) — Secciones de una página genérica en HTML (texto, foto o carrusel, fondo oscuro, formulario de contacto), alternando el fondo. Con «Original», cada sección lleva además clases según cómo la maqueta la web actual (site.oSections, por id de sección de Elementor, igual en los cuatro idiomas).
-- `cls` (l. 440) — Clases de la sección: las de siempre y, con «Original», las del tipo, el lado de la foto y el arte de fondo.
-- `isPhoto` (l. 444) — los iconos pequeños se quedan dentro del texto
-- `genericPage` (l. 470) — Página genérica (empresa, proyectos, legales…): devuelve { hero, body, title }; el primer encabezado pasa a h1 del hero.
-- `contactBlockO` (l. 492) — «Original»: bloque «Contacta con nosotros» (texto de la portada y formulario) que la web actual repite al pie de cada ficha de producto y de cada entrada del blog; '' si la portada no lo trae. `where` hace únicos los ids del formulario; `wrap` lo mete en un `container` (en las fichas ya va dentro de uno).
-- `postCard` (l. 505) — Tarjeta de una entrada en el listado del blog. Con `dyn` (plantilla de las entradas que se crean desde el panel, ver backend-php/api/lib/BlogPage.php) cada dato variable es una marca @@TV:…@@
-- `blogIndexBody` (l. 513) — Listado del blog: tarjetas con imagen, fecha, título y extracto (150 caracteres) de cada entrada.
-- `postBody` (l. 521) — Entrada de blog: devuelve { hero, body } con migas, h1, fecha y el contenido sin su H1 original. Con `dyn` es la plantilla de las entradas que se crean desde el panel: lo variable son marcas
-- `shopBody` (l. 541) — Listado de productos (tienda o categoría): barra lateral con categorías, tensiones y búsqueda, subcategorías y tarjetas.
-- `storeCard` (l. 582) — Tarjeta de un producto en la tienda: foto, categoría, nombre, tensiones, precio y compra (el precio y el «añadir al presupuesto» los pinta shop.js con los precios vigentes; sin JS queda el enlace a la ficha).
-- `storeBody` (l. 599) — Tienda: barra lateral con categorías (de primer nivel), tensiones y búsqueda; barra de orden y contador; y todos los productos como tarjetas de tienda. Filtros y orden: assets/js/shop.js.
-- `topsOf` (l. 602) — Ids de las categorías de primer nivel a las que pertenece el producto `p` (la tienda filtra por ellas).
-- `drawingsOf` (l. 633) — Dibujos técnicos con cotas de un producto (de data/catalog/drawings.json): lista [{file, w, h, caption}] vacía si no tiene.
-- `drawingAlt` (l. 635) — Texto alternativo de un dibujo técnico en `lang`: «Dibujo técnico con cotas de {producto}[: {pie}]».
-- `drawingImages` (l. 637) — Imágenes de los dibujos de un producto para el sitemap (con su alt).
-- `drawingsSection` (l. 642) — Sección «Dibujos técnicos» de la ficha: una figura por dibujo (un <img> normal con tamaño, alt y carga diferida; funciona sin JS), que se amplía en una pestaña nueva. Vacía si el producto no tiene.
-- `productBody` (l. 655) — Ficha de producto: galería, etiquetas de tensión, descripción, fichas PDF, tabla de modelos con cantidades y relacionados.
-- `vTitle` (l. 669) — nombre accesible de un vídeo: su texto alternativo en el idioma de la página o, si falta, el nombre del producto
-- `quoteBody` (l. 727) — Página del presupuesto: tabla del pedido, carga de CSV/Excel y formulario de datos para enviarlo o descargar el PDF.
-- `filesNote` (l. 757) — Aviso de que la web no recibe archivos: el texto `key` en el idioma, con el correo de pedidos como enlace (los archivos técnicos se mandan por correo, nunca por el formulario).
-- `contactForm` (l. 763) — Formulario de contacto accesible (nombre, email, mensaje, privacidad y campo trampa antispam); `where` hace únicos los ids.
-- `contactIntro` (l. 780) — introducción de la página de contacto: textos originales (sin el formulario de WPForms, que se sustituye por el propio)
-- `contactPageOriginal` (l. 785) — «Original»: página de contacto como la de la web actual: recuadro blanco con sombra naranja y el formulario a la izquierda; a la derecha el texto y los datos (dirección, teléfono, correo) con su icono. `blocks` son los textos de la página sin el título (que es el h1); `logo` es la foto del logotipo si la página la trae y `bg` la del fondo de la sección (trazos del logotipo). Con selector de aspecto va aparte del bloque de siempre (el formulario lleva otros ids).
-- `plainOf` (l. 790) — Texto de un párrafo sin etiquetas.
-- `li` (l. 797) — Fila de datos de contacto («Original»): icono, texto y enlace de teléfono o correo según el tipo.
-- `lv2` (l. 800) — Encabezados de un trozo de HTML con aria-level 2.
+- `pick` (l. 16) — Valor de un campo traducible en el idioma `lang` (español si falta; '' si no hay objeto).
+- `toroidArt` (l. 23) — Bobinado toroidal visto desde arriba (mismo motivo que el logotipo): 56 espiras que se «dibujan» al entrar en pantalla (CSS + IntersectionObserver en app.js).
+- `waveLab` (l. 32) — Osciloscopio esquemático de un variador de tensión: la onda de salida (cobre) se reduce al mover el mando; la de entrada (230 V) queda fija. JS: assets/js/lab.js
+- `metaDescription` (l. 53) — Usa la descripción original si es útil; si no, el primer párrafo real de la página (sin inventar nada); como último recurso, la descripción de la portada en ese idioma (`fallback`, texto de la web original; sin ella, ninguna).
+- `ok` (l. 55) — Una descripción sirve si tiene al menos 50 caracteres y no es solo signos o cifras.
+- `cssGuard` (l. 66) — Aviso para el demo (solo sin --base): si la página se abre sin sus hojas de estilo (p. ej. index.html dentro del .zip sin extraer), enseña arriba cómo abrirla bien.
+- `oc` (l. 78) — Con selector de aspecto, el HTML lleva los elementos de los tres aspectos y cada hoja de estilos muestra los suyos (los del resto, con `display:none`).
+- `lbl` (l. 80) — Rótulo que cambia según el aspecto: sin «Original», el de siempre; solo «Original», el de la web actual; con selector, los dos (cada hoja muestra uno). Los textos ya vienen escapados.
+- `oHref` (l. 82) — Dirección a la que apunta una tarjeta o un enlace de categoría: en «Original» solo, una categoría hoja con UN producto lleva directa a ese producto (la web actual la redirige).
+- `floatMenu` (l. 84) — Menú flotante «Productos-Torivac»: pestaña en el borde izquierdo que abre un panel oscuro con las categorías (dos niveles, en el orden de la web actual). Nace oculto: app.js lo muestra (sin JS no serviría).
+- `themeSwitch` (l. 103) — Selector de aspecto: dos botones con aria-pressed. Nace oculto (sin JS no serviría de nada); assets/js/app.js lo muestra, marca el activo y guarda la elección. `where` distingue el de la cinta y el del pie.
+- `layout` (l. 106) — Envuelve `hero` + `body` en la página HTML completa (SEO, cabecera, pie, presupuesto, scripts) y la registra para el sitemap.
+- `alt` (l. 110) — selector de idioma: sin traducción cae a la portada de ese idioma
+- `dyn404` (l. 204) — Las páginas de error no llevan aviso (se sirven en cualquier profundidad y no miden nada).
+- `cookieBar` (l. 209) — Aviso de cookies: banda inferior sin bloquear la página, con «Rechazar todas» y «Aceptar todas» con el mismo peso visual y «Configurar» para elegir por categoría.
+- `row` (l. 213) — Casilla de una categoría opcional del aviso (a = estadísticas, p = publicidad) con su explicación.
+- `text` (l. 215) — Párrafo del aviso (`both` = estadísticas y publicidad · `stats` = solo estadísticas); en runtime salen los dos y consent.js deja visible el que toca.
+- `policyInline` (l. 233) — Convierte [texto](destino) de los textos de la política en enlaces: legal/privacy → los del pie del idioma; https://… → externo. Todo lo demás se escapa.
+- `cookiePage` (l. 242) — Página «Política de cookies»: { hero, body, title } como genericPage. Lo que lista depende de lo configurado (cookieBlocks).
+- `on` (l. 246) — ¿Se ve ahora una sección etiquetada `sec`, según lo configurado al compilar? (consent.js la corrige después con los ajustes del servidor).
+- `at` (l. 250) — Atributos de una sección etiquetada (solo en runtime): `data-cookie-sec` y, si no toca, `hidden`.
+- `crumbs` (l. 266) — Migas de pan (nav + ol): todas enlazadas salvo la última, que lleva aria-current=page.
+- `vtext` (l. 269) — Texto de un campo traducible (objeto por idioma o cadena) en el idioma `lang`, con respaldo al español.
+- `vtags` (l. 271) — Fila de etiquetas de tensión (hasta `limit`) de un producto; '' si no hay ninguna conocida.
+- `productCard` (l. 282) — Tarjeta de un producto del listado: foto, nombre, etiquetas de tensión y nº de referencias, con data-* para filtrar.
+- `catTree` (l. 296) — árbol de categorías para la barra lateral. HTML plano (visible sin JS); app.js lo pliega y añade botones accesibles (aria-expanded).
+- `holds` (l. 299) — Indica si la categoría `c` es la activa o contiene a la activa entre sus descendientes.
+- `link` (l. 301) — Enlace a una categoría con su nombre y su nº de productos; marca aria-current si es la activa.
+- `walk` (l. 303) — Lista anidada del árbol de categorías; abre (data-open) las ramas que contienen la activa.
+- `cut` (l. 310) — Texto recortado a `max` caracteres en el último espacio (sin partir palabras) y con «…» si se ha recortado; `max` Infinity = íntegro.
+- `categoryCards` (l. 312) — tarjetas de categorías de primer nivel (página "Productos"): imagen, nombre y arranque de su descripción original
+- `fold` (l. 328) — algunas descripciones originales son copia de otra categoría (ver docs/01-analisis/HALLAZGOS.md #3): en la tarjeta solo se usa si comparte alguna palabra significativa con el nombre
+- `oSecImg` (l. 341) — «Original»: atributo style con la foto de fondo de una sección (los trazos del logotipo de la web actual), en una variable que solo pinta la hoja de ese aspecto. Una URL dentro de una variable se resuelve desde la hoja que la usa (assets/css/site.css), de ahí «../media/…» y no la ruta de la página.
+- `homeBody` (l. 343) — Portada: devuelve { hero, body, heroImg } con el hero, cinco secciones (fotos, servicios, catálogo), el formulario de contacto y la URL de la foto de portada (se precarga en la cabecera: es el elemento más grande de la primera pantalla).
+- `text` (l. 347) — Bloques de título y párrafo de una sección (hoy sin uso en homeBody).
+- `imgs` (l. 349) — Bloques de imagen de una sección.
+- `btn` (l. 351) — Primer bloque de botón de una sección (undefined si no tiene).
+- `oh` (l. 358) — «Original»: clase que engancha cada sección de la portada con la hoja de la web actual (sin «Original» no se emite y el HTML sale idéntico)
+- `oBg` (l. 360) — «Original»: variable con la foto de fondo de una sección de la portada.
+- `eyebrowAndHead` (l. 369) — HTML del antetítulo (encabezado de nivel 4 o más) y del título h2 (nivel 3 o menos) de una sección.
+- `paras` (l. 375) — HTML de los párrafos de una sección, con los enlaces internos reescritos.
+- `bt` (l. 377) — Enlace-botón (clase btn + `cls`) del botón de una sección; '' si no tiene.
+- `waveSvg` (l. 406) — onda de tensión animada (SVG) — elemento gráfico base del hero
+- `cardsHtml` (l. 414) — «Original»: bloques de una sección de tarjetas (Misión, Visión, Valores…) con cada icono y el texto que le sigue dentro de su propia tarjeta; lo que va antes del primer icono (título) queda fuera. Los otros aspectos ven el mismo flujo, solo con un div más.
+- `isIcon` (l. 416) — Indica si el bloque es un icono pequeño (60 × 60) y no una foto.
+- `sectionsHtml` (l. 425) — Secciones de una página genérica en HTML (texto, foto o carrusel, fondo oscuro, formulario de contacto), alternando el fondo. Con «Original», cada sección lleva además clases según cómo la maqueta la web actual (site.oSections, por id de sección de Elementor, igual en los cuatro idiomas).
+- `cls` (l. 430) — Clases de la sección: las de siempre y, con «Original», las del tipo, el lado de la foto y el arte de fondo.
+- `isPhoto` (l. 434) — los iconos pequeños se quedan dentro del texto
+- `genericPage` (l. 460) — Página genérica (empresa, proyectos, legales…): devuelve { hero, body, title }; el primer encabezado pasa a h1 del hero.
+- `contactBlockO` (l. 482) — «Original»: bloque «Contacta con nosotros» (texto de la portada y formulario) que la web actual repite al pie de cada ficha de producto y de cada entrada del blog; '' si la portada no lo trae. `where` hace únicos los ids del formulario; `wrap` lo mete en un `container` (en las fichas ya va dentro de uno).
+- `postCard` (l. 495) — Tarjeta de una entrada en el listado del blog. Con `dyn` (plantilla de las entradas que se crean desde el panel, ver backend-php/api/lib/BlogPage.php) cada dato variable es una marca @@TV:…@@
+- `blogIndexBody` (l. 503) — Listado del blog: tarjetas con imagen, fecha, título y extracto (150 caracteres) de cada entrada.
+- `postBody` (l. 511) — Entrada de blog: devuelve { hero, body } con migas, h1, fecha y el contenido sin su H1 original. Con `dyn` es la plantilla de las entradas que se crean desde el panel: lo variable son marcas
+- `sameTitle` (l. 517) — La web original repite el título como primer encabezado del texto (H2): el H1 ya lo pone la plantilla, así que ese duplicado se quita y las secciones reales suben de nivel (headingOrder).
+- `shopBody` (l. 534) — Listado de productos (tienda o categoría): barra lateral con categorías, tensiones y búsqueda, subcategorías y tarjetas.
+- `storeCard` (l. 575) — Tarjeta de un producto en la tienda: foto, categoría, nombre, tensiones, precio y compra (el precio y el «añadir al presupuesto» los pinta shop.js con los precios vigentes; sin JS queda el enlace a la ficha).
+- `storeBody` (l. 592) — Tienda: barra lateral con categorías (de primer nivel), tensiones y búsqueda; barra de orden y contador; y todos los productos como tarjetas de tienda. Filtros y orden: assets/js/shop.js.
+- `topsOf` (l. 595) — Ids de las categorías de primer nivel a las que pertenece el producto `p` (la tienda filtra por ellas).
+- `drawingsOf` (l. 626) — Dibujos técnicos con cotas de un producto (de data/catalog/drawings.json): lista [{file, w, h, caption}] vacía si no tiene.
+- `drawingAlt` (l. 628) — Texto alternativo de un dibujo técnico en `lang`: «Dibujo técnico con cotas de {producto}[: {pie}]».
+- `drawingImages` (l. 630) — Imágenes de los dibujos de un producto para el sitemap (con su alt).
+- `drawingsSection` (l. 635) — Sección «Dibujos técnicos» de la ficha: una figura por dibujo (un <img> normal con tamaño, alt y carga diferida; funciona sin JS), que se amplía en una pestaña nueva. Vacía si el producto no tiene.
+- `productBody` (l. 648) — Ficha de producto: galería, etiquetas de tensión, descripción, fichas PDF, tabla de modelos con cantidades y relacionados.
+- `vTitle` (l. 662) — nombre accesible de un vídeo: su texto alternativo en el idioma de la página o, si falta, el nombre del producto
+- `quoteBody` (l. 720) — Página del presupuesto: tabla del pedido, carga de CSV/Excel y formulario de datos para enviarlo o descargar el PDF.
+- `filesNote` (l. 750) — Aviso de que la web no recibe archivos: el texto `key` en el idioma, con el correo de pedidos como enlace (los archivos técnicos se mandan por correo, nunca por el formulario).
+- `contactForm` (l. 756) — Formulario de contacto accesible (nombre, email, mensaje, privacidad y campo trampa antispam); `where` hace únicos los ids.
+- `contactIntro` (l. 773) — introducción de la página de contacto: textos originales (sin el formulario de WPForms, que se sustituye por el propio)
+- `contactPageOriginal` (l. 778) — «Original»: página de contacto como la de la web actual: recuadro blanco con sombra naranja y el formulario a la izquierda; a la derecha el texto y los datos (dirección, teléfono, correo) con su icono. `blocks` son los textos de la página sin el título (que es el h1); `logo` es la foto del logotipo si la página la trae y `bg` la del fondo de la sección (trazos del logotipo). Con selector de aspecto va aparte del bloque de siempre (el formulario lleva otros ids).
+- `plainOf` (l. 783) — Texto de un párrafo sin etiquetas.
+- `li` (l. 790) — Fila de datos de contacto («Original»): icono, texto y enlace de teléfono o correo según el tipo.
+- `lv2` (l. 793) — Encabezados de un trozo de HTML con aria-level 2.
 
 ## `site/lib/`
 
@@ -183,9 +183,9 @@ Secciones: `[HOSTING]`
 
 Secciones: `[I18N]`
 
-- `countLabel` (l. 182) — «1 producto / 2 productos» en los 4 idiomas
-- `refLabel` (l. 184) — «1 referencia / 2 referencias» en los 4 idiomas.
-- `t` (l. 186) — Texto de interfaz de la clave `key` en el idioma `lang` (español si falta; la propia clave si no existe).
+- `countLabel` (l. 184) — «1 producto / 2 productos» en los 4 idiomas
+- `refLabel` (l. 186) — «1 referencia / 2 referencias» en los 4 idiomas.
+- `t` (l. 188) — Texto de interfaz de la clave `key` en el idioma `lang` (español si falta; la propia clave si no existe).
 
 ### `newcontent.mjs`
 
@@ -200,6 +200,18 @@ Secciones: `[NEWCONTENT]` · `[LOAD]` · `[BUILD]`
 - `blocksOf` (l. 106) — Bloques (modelo de página genérica) de una versión: h1, aviso de borrador, párrafo de entrada, secciones y botones.
 - `escapeHtml` (l. 119) — Escapa el texto para HTML.
 - `applyNewContent` (l. 125) — Añade a `pages` (idioma → ruta → página) las versiones que toca publicar: las aprobadas y, con `drafts`, también los borradores.
+
+### `outline.mjs`
+
+[OUTLINE] Esquema de encabezados y limpieza de restos del maquetador de la web original. Todo se aplica en memoria al compilar; los JSON de data/catalog no se tocan. headingOrder(html)         → html con los niveles de encabezado sin saltos (H1→H2→H3…), en la ETIQUETA real y con el mismo aspecto dropBuilderLabels(datos)   → quita los párrafos «Columna izquierda» / «Columna derecha» (etiquetas que dejó Elementor) de productos, categorías y páginas
+
+Secciones: `[OUTLINE]`
+
+- `headingOrder` (l. 14) — Renumera los encabezados de `html` por profundidad en el árbol de niveles (nunca salta de nivel). Idempotente: un HTML ya ordenado no cambia.
+- `isBuilderLabel` (l. 31) — ¿Este bloque es un párrafo con solo una etiqueta sobrante del maquetador?
+- `cleanDeep` (l. 36) — Quita, en `v` (cualquier estructura de datos), los bloques que son solo etiquetas del maquetador; devuelve [nuevoValor, cuántos].
+- `dropBuilderLabels` (l. 51) — Limpia en memoria productos (cada uno), categorías (cada una) y páginas (por idioma y ruta) de las etiquetas del maquetador; devuelve cuántas quitó.
+- `fix` (l. 54) — Limpia `holder[key]` y suma al total los bloques quitados.
 
 ### `product-images.mjs`
 
@@ -285,10 +297,10 @@ Secciones: `[SHARED-CLIENT]`
 
 Secciones: `[TERMINOLOGY]`
 
-- `replaceDeep` (l. 14) — Sustituye `de` por `a` en todas las cadenas de `v` (cadena, lista u objeto); devuelve [nuevoValor, número de sustituciones].
-- `slot` (l. 22) — Lee el campo `field` de `target` en el idioma `lang` → { get(), set(valor) } (null si no existe).
-- `applyTerminology` (l. 29) — Aplica las reglas sobre los datos en memoria y cuenta las sustituciones de cada una.
-- `applyPathFixes` (l. 56) — Cambia en memoria la URL de productos y categorías en un idioma; devuelve las redirecciones 301 (antigua → nueva) y cuántos enlaces internos se actualizaron.
+- `replaceDeep` (l. 16) — Sustituye `de` por `a` en todas las cadenas de `v` (cadena, lista u objeto); devuelve [nuevoValor, número de sustituciones].
+- `slot` (l. 24) — Lee el campo `field` de `target` en el idioma `lang` → { get(), set(valor) } (null si no existe).
+- `applyTerminology` (l. 31) — Aplica las reglas sobre los datos en memoria y cuenta las sustituciones de cada una.
+- `applyPathFixes` (l. 63) — Cambia en memoria la URL de productos y categorías en un idioma; devuelve las redirecciones 301 (antigua → nueva) y cuántos enlaces internos se actualizaron.
 
 ### `themes.mjs`
 
@@ -1961,6 +1973,19 @@ Secciones: `[TEST-NEWCONTENT]`
 - `clone` (l. 31) — Copia profunda para modificar un ejemplo sin tocar el original.
 - `L` (l. 94) — Identificador de un hecho del registro de cambios (L + 12 cifras hexadecimales).
 - `cli` (l. 101) — Ejecuta scripts/apply_newcontent.mjs sobre el archivo y la carpeta de la prueba (más las opciones que se pasen); devuelve su salida.
+
+### `test-outline.mjs`
+
+[TEST-OUTLINE] Esquema de encabezados y metadatos de la web (site/lib/outline.mjs y data/catalog/semantica.curated.json). Comprueba tres cosas: 1. headingOrder: los niveles escritos se ordenan por profundidad (sin saltos) en la etiqueta real, conservan el nivel escrito en data-vl y no cambian lo que ya estaba bien. 2. Restos del maquetador: «Columna izquierda» / «Columna derecha» se quitan solo cuando son un párrafo suelto.
+
+Secciones: `[TEST-OUTLINE]`
+
+- `load` (l. 19) — Lee un JSON de data/catalog.
+- `ok` (l. 22) — Anota una comprobación: correcta, o fallo con su mensaje.
+- `niveles` (l. 24) — Niveles de las etiquetas de encabezado de un HTML, en orden.
+- `o` (l. 29) — Atajo: pasa un HTML por `headingOrder`.
+- `walk` (l. 84) — Recorre la carpeta compilada y anota cada `index.html` en `paginas`.
+- `meta` (l. 126) — Meta descripción de la página `u` de la compilación (vacía si no existe).
 
 ### `test-plain-text.mjs`
 

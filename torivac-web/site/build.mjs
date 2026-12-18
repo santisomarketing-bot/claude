@@ -18,6 +18,7 @@ import { plainTextScript, blogMarkdownScript } from './lib/shared-client.mjs';
 import { applyApproved } from './lib/proposals-apply.mjs';
 import { applyTerminology, applyPathFixes } from './lib/terminology.mjs';
 import { applyProductImages } from './lib/product-images.mjs';
+import { dropBuilderLabels } from './lib/outline.mjs';
 import { loadNewContent, applyNewContent } from './lib/newcontent.mjs';
 import { blogShell, splitIndex, llmsHeads } from './lib/blog-shell.mjs';
 import crypto from 'node:crypto';
@@ -126,6 +127,17 @@ for (const o of jl('content-overrides.json', { overrides: [] }).overrides) {
   const rep = applyTerminology({ rules: jl('wording.curated.json', { rules: [] }).rules, products, categories: [...byId.values()], pages });
   console.log(`[REDACCIÓN] ${rep.applied.length} regla(s), ${rep.applied.reduce((n, a) => n + a.hits, 0)} sustitución(es)`);
   for (const m of rep.missing) console.warn(`[REDACCIÓN] sin efecto: ${m.rule} · «${m.from}»`);
+}
+// [SEMÁNTICA] errata, nombre de la ficha de estabilizadores y metadatos de categorías con poco texto (data/catalog/semantica.curated.json): mismo motor que la redacción, más `set` para escribir meta descripciones que faltaban. Se aplican en memoria, después de ella.
+{
+  const rep = applyTerminology({ rules: jl('semantica.curated.json', { rules: [] }).rules, products, categories: [...byId.values()], pages });
+  console.log(`[SEMÁNTICA] ${rep.applied.length} regla(s), ${rep.applied.reduce((n, a) => n + a.hits, 0)} cambio(s)`);
+  for (const m of rep.missing) console.warn(`[SEMÁNTICA] sin efecto: ${m.rule} · «${m.from}»`);
+}
+// [LIMPIEZA] restos del maquetador de la web original («Columna izquierda», «Columna derecha»): no son contenido y salían tal cual en 3 fichas × 4 idiomas. Ver site/lib/outline.mjs
+{
+  const n = dropBuilderLabels({ products, categories: [...byId.values()], pages });
+  console.log(`[LIMPIEZA] ${n} etiqueta(s) del maquetador quitada(s)`);
 }
 // [PROPOSALS-APPLIED] propuestas aprobadas con SU texto desde el panel (data/catalog/proposals.applied.json, que sale de scripts/apply_proposals.mjs): sustituyen un párrafo, traducen una ficha o cambian
 //   el título de la portada. Se aplica sobre los datos en memoria (los JSON de data/catalog no se tocan) y todo lo escrito se escapa. Lo que no encaja se avisa aquí y en apply_proposals.mjs.
@@ -370,9 +382,9 @@ for (const lang of LANGS) {
   {
     const bp = site.blog[lang];
     const ctx = mkctx(lang, bp, 'blog');
-    const first = (L[bp]?.sections || []).flatMap((s) => s.blocks).find((b) => b.t === 'h');
-    const hero = `<section class="page-hero bp"><div class="container"><h1>${esc(first?.x || 'Blog')}</h1></div></section>`;
-    const indexHtml = TPL.layout(ctx, { title: L[bp]?.title || 'Blog', description: L[bp]?.meta_description, template: 'blog', hero, body: TPL.blogIndexBody(ctx, posts), alts: alts(bp), crumbs: [crumbHome(lang), { name: first?.x || 'Blog', path: bp }] });
+    // El H1 del listado es el título propio del blog (antes salía el titular de la primera entrada, que repetía el H1 de esa entrada). Ver blog_h1 en site/lib/i18n.mjs
+    const hero = `<section class="page-hero bp"><div class="container"><h1>${esc(t('blog_h1', lang))}</h1></div></section>`;
+    const indexHtml = TPL.layout(ctx, { title: L[bp]?.title || 'Blog', description: L[bp]?.meta_description, template: 'blog', hero, body: TPL.blogIndexBody(ctx, posts), alts: alts(bp), crumbs: [crumbHome(lang), { name: t('blog_crumb', lang), path: bp }] });
     emit(bp, indexHtml);
     blog.index[lang] = indexHtml;
     blog.posts[lang] = posts;

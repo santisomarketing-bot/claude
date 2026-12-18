@@ -3,6 +3,7 @@
 // Datos: data/catalog/*.json (ver docs/ARQUITECTURA.md). Textos de interfaz: site/lib/i18n.mjs.
 
 import { esc, attr, blocksHtml, inlineHtml, mapLink, plain, fmtDate, hText } from './lib/render.mjs';
+import { headingOrder } from './lib/outline.mjs';
 import { t, LANGS, countLabel, refLabel } from './lib/i18n.mjs';
 import { pageGraph, ldScript, jsonScript, ogLocale, clip } from './lib/seo.mjs';
 import { THEMES, themeBootJs } from './lib/themes.mjs';
@@ -45,18 +46,7 @@ export function waveLab(ctx) {
 </section>`;
 }
 
-// ───────────────────────────────────────────────────────────── [A11Y] orden de encabezados
-/** El contenido original salta de nivel (H1→H4). Se corrige en la ACCESIBILIDAD (aria-level) sin tocar la etiqueta, así el diseño no cambia:
- *  ningún encabezado sube más de un nivel respecto al anterior. */
-export function headingOrder(html) {
-  let prev = 0;
-  return String(html).replace(/<h([1-6])((?:\s[^>]*)?)>/g, (m, lv, attrs = '') => {
-    const level = +lv; const eff = prev === 0 ? level : Math.min(level, prev + 1);
-    prev = eff;
-    if (eff === level || /\saria-level=/.test(attrs)) return m;
-    return `<h${lv}${attrs} aria-level="${eff}">`;
-  });
-}
+// [A11Y] orden de encabezados: ver headingOrder en site/lib/outline.mjs (niveles sin saltos en la etiqueta real, con el mismo aspecto).
 
 // ───────────────────────────────────────────────────────────── [META] descripción válida (la web original trae «%» o nada en varias páginas)
 /** Usa la descripción original si es útil; si no, el primer párrafo real de la página (sin inventar nada); como último recurso, la descripción de la portada en ese idioma (`fallback`, texto de la web original; sin ella, ninguna). */
@@ -104,7 +94,7 @@ function floatMenu(ctx) {
   <div class="torivac-sidebar-backdrop" data-o-close></div>
   <div class="torivac-sidebar-panel" id="o-panel" role="dialog" aria-label="${attr(t('o_panel_title', lang))}">
     <button class="torivac-sidebar-close" type="button" data-o-close aria-label="${attr(t('o_close', lang))}">×</button>
-    <h3 class="torivac-cat-sidebar-title">${esc(t('o_panel_title', lang))}</h3>
+    <p class="torivac-cat-sidebar-title">${esc(t('o_panel_title', lang))}</p>
     <ul class="torivac-cat-list"><li class="torivac-cat-item o-shoplink"><div class="cat-row"><a class="cat-name" href="${attr(ctx.href(site.shop[lang]))}">${esc(t('shop', lang))}</a></div></li>${items}</ul>
   </div>
 </div>`;
@@ -194,7 +184,7 @@ ${site.O && ['shop', 'product'].includes(template) ? floatMenu(ctx) : ''}
 </div>
 <div class="scrim" data-scrim></div>
 <aside class="quote-drawer no-print" id="quote-drawer" role="dialog" aria-modal="true" aria-label="${attr(t('quote_yours', lang))}" aria-hidden="true">
-  <header><h2>${t('quote_yours', lang)}</h2><button class="icon-btn" type="button" data-close-quote aria-label="×">×</button></header>
+  <header><p class="qd-title">${t('quote_yours', lang)}</p><button class="icon-btn" type="button" data-close-quote aria-label="×">×</button></header>
   <div class="body" data-drawer-body></div>
   <footer data-drawer-foot></footer>
 </aside>
@@ -507,7 +497,7 @@ export function postCard(ctx, p, dyn = false) {
   const href = dyn ? ctx.href(`${lang === 'es' ? '' : '/' + lang}/blog/@@TV:slug@@/`) : ctx.href(p.path);
   const im = dyn ? '@@TV:cardimg@@' : p.featured ? `<img src="${attr(ctx.thumb(p.featured))}" alt="" loading="lazy">` : '';
   const excerpt = dyn ? '@@TV:excerpt@@' : `${esc((p.excerpt || '').slice(0, 150))}${(p.excerpt || '').length > 150 ? '…' : ''}`;
-  return `<a class="post-card" href="${attr(href)}"><div class="im">${im}</div><div class="tx"><time datetime="${dyn ? '@@TV:date@@' : attr(p.date || '')}">${dyn ? '@@TV:datefmt@@' : fmtDate(p.date, lang)}</time><h3>${dyn ? '@@TV:title@@' : esc(p.title)}</h3><p class="muted">${excerpt}</p>${ctx.site.O ? `<span class="${oc(ctx.site, 'o-more')}">${t('read_more', lang)}</span>` : ''}</div></a>`;
+  return `<a class="post-card" href="${attr(href)}"><div class="im">${im}</div><div class="tx"><time datetime="${dyn ? '@@TV:date@@' : attr(p.date || '')}">${dyn ? '@@TV:datefmt@@' : fmtDate(p.date, lang)}</time><h2>${dyn ? '@@TV:title@@' : esc(p.title)}</h2><p class="muted">${excerpt}</p>${ctx.site.O ? `<span class="${oc(ctx.site, 'o-more')}">${t('read_more', lang)}</span>` : ''}</div></a>`;
 }
 /** Listado del blog: tarjetas con imagen, fecha, título y extracto (150 caracteres) de cada entrada. */
 export function blogIndexBody(ctx, posts) {
@@ -523,7 +513,10 @@ export function postBody(ctx, post, dyn = false) {
   const site = ctx.site;
   const body = dyn ? [] : post.sections.flatMap((s) => s.blocks);
   const h1 = body.find((b) => b.t === 'h' && b.l === 1);
-  const content = body.filter((b) => b !== h1);
+  // La web original repite el título como primer encabezado del texto (H2): el H1 ya lo pone la plantilla, así que ese duplicado se quita y las secciones reales suben de nivel (headingOrder).
+  const sameTitle = (b) => b.t === 'h' && b.l <= 2 && plain([b]).toLowerCase() === String(post.title || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const dupIdx = dyn ? -1 : body.findIndex((b) => b !== h1 && sameTitle(b));
+  const content = body.filter((b, i) => b !== h1 && i !== dupIdx);
   const title = dyn ? '@@TV:title@@' : post.title;
   // «Original»: la foto de la entrada va como cabecera de contenido (1140 × 280) y el título debajo; los otros aspectos la usan de fondo del hero
   const banner = dyn ? (site.O ? '@@TV:banner@@' : '') : site.O && post.featured ? `<img class="${oc(site, 'o-banner')}" src="${attr(ctx.img(post.featured))}" alt="" width="1140" height="280" decoding="async">` : '';

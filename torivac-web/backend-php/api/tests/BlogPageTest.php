@@ -22,7 +22,7 @@ function bp_shell(string $lang = 'es', string $base = 'https://demo.example', bo
     $pre = $lang === 'es' ? '' : '/' . $lang;
     $home = ['es' => '/', 'en' => '/en/', 'fr' => '/fr/', 'de' => '/de/'];
     $blog = ['es' => '/blog/', 'en' => '/en/blog/', 'fr' => '/fr/blog/', 'de' => '/de/blog/'];
-    $card = '<a class="post-card" href="../blog/@@TV:slug@@/"><div class="im">@@TV:cardimg@@</div><div class="tx"><time datetime="@@TV:date@@">@@TV:datefmt@@</time><h3>@@TV:title@@</h3><p class="muted">@@TV:excerpt@@</p></div></a>';
+    $card = '<a class="post-card" href="../blog/@@TV:slug@@/"><div class="im">@@TV:cardimg@@</div><div class="tx"><time datetime="@@TV:date@@">@@TV:datefmt@@</time><h2>@@TV:title@@</h2><p class="muted">@@TV:excerpt@@</p></div></a>';
     return ['v' => 1, 'lang' => $lang, 'base' => $base, 'staging' => $staging, 'locale' => $lang . '_XX', 'month' => ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
         'datePattern' => '{d} de {m} de {y}', 'names' => ['es' => 'Español', 'en' => 'English', 'fr' => 'Français', 'de' => 'Deutsch'], 'home' => $home, 'blog' => $blog, 'quote' => ['es' => '/presupuesto/', 'en' => '/en/quote/', 'fr' => '/fr/devis/', 'de' => '/de/angebot/'],
         'logo' => $base . '/assets/logo.webp', 'crumb' => ['home' => 'Inicio', 'blog' => 'Blog'], 'tableLabel' => 'Tabla',
@@ -311,7 +311,7 @@ function test_blogpage_index_merges_new_posts_by_date()
     T::true(strpos($h, '@@TV:') === false, 'sin marcas sin rellenar');
     preg_match_all('#<a class="post-card" href="([^"]+)"#', $h, $m);
     T::same(['../blog/nueva/', '../vieja-2/', '../blog/entre/', '../vieja-1/'], $m[1], 'orden por fecha; sin borrador, sin programada, sin inglés');
-    T::true(strpos($h, '<h3>Nueva &lt;b&gt;</h3>') !== false, 'título escapado');
+    T::true(strpos($h, '<h2>Nueva &lt;b&gt;</h2>') !== false, 'título escapado');
     T::true(strpos($h, "<img src=\"/media/blog/{$im['file']}\" alt=\"\" loading=\"lazy\">") !== false, 'imagen de la tarjeta');
     T::true(strpos($h, '<time datetime="2026-10-20T08:00:00Z">20 de octubre de 2026</time>') !== false, 'fecha de la tarjeta');
     T::true(strpos($h, '<div class="im"><img class="im-ph" src="/assets/logo.webp" alt="" loading="lazy" width="120" height="120"></div><div class="tx"><time datetime="2025-09-01T08:00:00Z">') !== false, 'una entrada sin imagen lleva el logotipo en su tarjeta');

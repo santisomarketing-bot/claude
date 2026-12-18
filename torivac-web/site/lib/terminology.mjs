@@ -9,6 +9,8 @@
 // Regla: { scope:'product'|'category'|'page', id?, path?, lang, fields:[…], pairs:[[de, a], …], why }
 //   fields (producto): name · short · description · seo.title · seo.description · (categoría): name · description · (página): '*' = toda la página
 //   pairs: se sustituye TODA aparición literal (distingue mayúsculas) dentro de esos campos.
+//   set (opcional, en lugar de `fields`/`pairs` o junto a ellos): { 'seo.description': 'texto', 'seo.title': 'texto' } escribe esos metadatos aunque no existieran (categorías sin descripción propia,
+//   o con la del castellano sin traducir). Solo admite campos `seo.*`: el texto visible de la página se cambia con `pairs`, nunca con `set`.
 
 /** Sustituye `de` por `a` en todas las cadenas de `v` (cadena, lista u objeto); devuelve [nuevoValor, número de sustituciones]. */
 function replaceDeep(v, de, a) {
@@ -34,9 +36,14 @@ export function applyTerminology({ rules = [], products = [], categories = [], p
       : rule.scope === 'category' ? categories.find((c) => c.id === rule.id)
       : rule.scope === 'page' ? pages?.[rule.lang]?.[rule.path] : null;
     if (!target) { missing.push({ rule: label, from: '(destino no encontrado)' }); return; }
-    const slots = rule.fields.map((f) => slot(rule.scope, target, rule.lang, f)).filter(Boolean);
+    const slots = (rule.fields || []).map((f) => slot(rule.scope, target, rule.lang, f)).filter(Boolean);
     let total = 0;
-    for (const [de, a] of rule.pairs) {
+    for (const [field, value] of Object.entries(rule.set || {})) {
+      if (rule.scope === 'page' || !field.startsWith('seo.') || typeof value !== 'string' || !value.trim()) { missing.push({ rule: label, from: `set ${field} (solo seo.* con texto)` }); continue; }
+      target.seo = target.seo || {}; target.seo[rule.lang] = target.seo[rule.lang] || {};
+      target.seo[rule.lang][field.slice(4)] = value; total++;
+    }
+    for (const [de, a] of rule.pairs || []) {
       let hits = 0;
       for (const s of slots) { const [nv, n] = replaceDeep(s.get(), de, a); if (n) { s.set(nv); hits += n; } }
       if (!hits) missing.push({ rule: label, from: de }); else total += hits;

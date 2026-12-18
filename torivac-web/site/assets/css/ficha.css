@@ -4,22 +4,23 @@
    Documentación del diseño y de cómo añadir un aspecto: docs/DISENO-TEMAS.md */
 
 /* ───── [BASE] tipografía, enlaces, foco, etiquetas */
-[data-theme="ficha"] :is(h1,h2,h3,h4,h5,h6){font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-.018em;line-height:1.04;color:var(--ink)}
+[data-theme="ficha"] :is(h1,h2,h3,h4,h5,h6,:where(.qd-title)){font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-.018em;line-height:1.04;color:var(--ink)}
 [data-theme="ficha"] :is(.on-dark,.quote-drawer>header,.wave-lab) :is(h1,h3,h4,h5,h6,.eyebrow){color:var(--paper)}
-[data-theme="ficha"] :is(.on-dark,.quote-drawer>header,.wave-lab) h2{color:var(--copper-on-dark)}
-[data-theme="ficha"] :is(h1,h2,h3,h4){word-spacing:.07em;hyphens:manual;overflow-wrap:break-word}
-[data-theme="ficha"]:lang(de) :is(h1,h2,h3,h4){hyphens:auto}
+[data-theme="ficha"] :is(.on-dark,.quote-drawer>header,.wave-lab) :is(h2,:where(.qd-title)){color:var(--copper-on-dark)}
+[data-theme="ficha"] :is(h1,h2,h3,h4,:where(.qd-title)){word-spacing:.07em;hyphens:manual;overflow-wrap:break-word}
+[data-theme="ficha"]:lang(de) :is(h1,h2,h3,h4,:where(.qd-title)){hyphens:auto}
 [data-theme="ficha"] h1{font-family:var(--font-expanded);font-size:clamp(1.75rem,4.1vw,3.5rem);letter-spacing:-.03em;line-height:.98;word-spacing:.1em}
 @media (max-width:640px){[data-theme="ficha"] h1{font-family:var(--font-display);font-size:clamp(1.625rem,8vw,2.125rem);letter-spacing:-.025em;line-height:1.02;word-spacing:.07em}}
-[data-theme="ficha"] h2{font-size:clamp(1.375rem,2.4vw,2.125rem);color:var(--ink)}
-[data-theme="ficha"] h3{font-size:clamp(1.0625rem,1.5vw,1.375rem);font-weight:750}
-[data-theme="ficha"] h4{font-size:1rem;font-weight:700;letter-spacing:.02em}
-[data-theme="ficha"] :is(h5,h6){font-size:.9375rem;font-weight:700;letter-spacing:.01em}
-[data-theme="ficha"] :is(.sec,.panel,.models-bar,.prose) h2:not(.sr-h)::before,
+[data-theme="ficha"] :is(h2,:where(.qd-title)){font-size:clamp(1.375rem,2.4vw,2.125rem);color:var(--ink)}
+[data-theme="ficha"] :is(h3,[data-vl="3"]){font-size:clamp(1.0625rem,1.5vw,1.375rem);font-weight:750}
+[data-theme="ficha"] :is(h4,[data-vl="4"]){font-size:1rem;font-weight:700;letter-spacing:.02em}
+[data-theme="ficha"] :is(h5,h6,[data-vl="5"],[data-vl="6"]){font-size:.9375rem;font-weight:700;letter-spacing:.01em}
+[data-theme="ficha"] :is([data-vl="5"],[data-vl="6"]){hyphens:auto}
+[data-theme="ficha"] :is(.sec,.panel,.models-bar,.prose) h2:not(.sr-h,[data-vl])::before,
 [data-theme="ficha"] h2.sub-h::before{content:"";display:inline-block;width:.46em;height:.46em;background:var(--copper);margin-right:.5em;vertical-align:.06em}
 [data-theme="ficha"] .sec h2.center::before{display:none}
 [data-theme="ficha"] .prose :is(h2,h3,h4,h5,h6){text-transform:none;letter-spacing:-.012em}
-[data-theme="ficha"] .prose h3{color:var(--ink)}
+[data-theme="ficha"] .prose :is(h3,[data-vl="3"]){color:var(--ink)}
 [data-theme="ficha"] .eyebrow{display:flex;align-items:center;gap:.8em;font-family:var(--font-mono);font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 var(--s-3)}
 [data-theme="ficha"] .eyebrow::before{content:"";flex:none;width:28px;height:3px;background:var(--copper)}
 /* ojo con la capa: una regla amplia aquí GANA a las reglas específicas de `classic` (p. ej. `.nav a`), por eso los enlaces de contenido se acotan a su contexto */
@@ -284,8 +285,8 @@
 [data-theme="ficha"] .post-card{background:var(--paper);border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transition:background .12s,color .12s}
 [data-theme="ficha"] .post-card:hover{transform:none;box-shadow:none;background:var(--ink);color:var(--paper)}
 [data-theme="ficha"] .post-card .im{border-bottom:1px solid var(--ink)}
-[data-theme="ficha"] .post-card h3{text-transform:none;font-weight:750;letter-spacing:-.01em;color:var(--ink)}
-[data-theme="ficha"] .post-card:hover :is(h3,time){color:var(--paper)}
+[data-theme="ficha"] .post-card :is(h2,h3){font-size:clamp(1.0625rem,1.5vw,1.375rem);text-transform:none;font-weight:750;letter-spacing:-.01em;color:var(--ink)}
+[data-theme="ficha"] .post-card:hover :is(h2,h3,time){color:var(--paper)}
 [data-theme="ficha"] .post-card time{color:var(--muted);letter-spacing:var(--caps);text-transform:uppercase}
 [data-theme="ficha"] .post-card:hover .muted{color:var(--paper-2)}
 

@@ -34,7 +34,7 @@ Las filas con ✓ ya existen tal cual en la web original en ese idioma (por ejem
 
 Ojo: la web original no es del todo uniforme: «variador de tensión» aparece como *voltage variators*, *voltage regulator* o *variator* según la ficha, y hay categorías sin traducir o con texto en otro idioma que no se listan aquí (están como propuestas en el panel). Cuando un texto de interfaz nombre uno de estos términos, se usa el de la categoría correspondiente de la tabla, nunca uno inventado.
 
-## Inglés (120 textos a validar; 44 ya existen tal cual en la web original)
+## Inglés (121 textos a validar; 45 ya existen tal cual en la web original)
 
 | Clave | Español (referencia) | Inglés |
 |---|---|---|
@@ -136,6 +136,7 @@ Ojo: la web original no es del todo uniforme: «variador de tensión» aparece c
 | `translation_missing` | Esta ficha aún no está traducida: se muestra el texto en español. | This page is not translated yet: Spanish text is shown. |
 | `menu` | Menú | Menu |
 | `read_more` | Leer más | Read more |
+| `blog_h1` | Aplicaciones de transformadores y variadores de tensión | Applications of transformers and voltage variators |
 | `catalog` | Catálogo | Catalogue |
 | `catalog_dl` | Descargar catálogo | Download catalogue |
 | `lang_banner` | Esta página está disponible en tu idioma. | This page is available in your language. |
@@ -159,7 +160,7 @@ Ojo: la web original no es del todo uniforme: «variador de tensión» aparece c
 | `pdf_footer` | Presupuesto orientativo sujeto a confirmación por Torivac. | Indicative quote subject to confirmation by Torivac. |
 | `quote_slug` | presupuesto | quote |
 
-## Francés (117 textos a validar; 47 ya existen tal cual en la web original)
+## Francés (118 textos a validar; 48 ya existen tal cual en la web original)
 
 | Clave | Español (referencia) | Francés |
 |---|---|---|
@@ -260,6 +261,7 @@ Ojo: la web original no es del todo uniforme: «variador de tensión» aparece c
 | `menu` | Menú | Menu |
 | `language` | Idioma | Langue |
 | `read_more` | Leer más | Lire la suite |
+| `blog_h1` | Aplicaciones de transformadores y variadores de tensión | Applications des transformateurs et variateurs de tension |
 | `lang_banner` | Esta página está disponible en tu idioma. | Cette page est disponible dans votre langue. |
 | `lang_switch` | Cambiar | Changer |
 | `staging_banner` | Entorno de pruebas — no es la web oficial y no está indexado | Environnement de test — ce n’est pas le site officiel et il n’est pas indexé |
@@ -281,7 +283,7 @@ Ojo: la web original no es del todo uniforme: «variador de tensión» aparece c
 | `demo_banner` | Versión de demostración | Version de démonstration |
 | `pdf_footer` | Presupuesto orientativo sujeto a confirmación por Torivac. | Devis indicatif soumis à confirmation par Torivac. |
 
-## Alemán (121 textos a validar; 43 ya existen tal cual en la web original)
+## Alemán (122 textos a validar; 44 ya existen tal cual en la web original)
 
 | Clave | Español (referencia) | Alemán |
 |---|---|---|
@@ -386,6 +388,7 @@ Ojo: la web original no es del todo uniforme: «variador de tensión» aparece c
 | `back_to_top` | Subir | Nach oben |
 | `read_more` | Leer más | Weiterlesen |
 | `blog_table` | Tabla | Tabelle |
+| `blog_h1` | Aplicaciones de transformadores y variadores de tensión | Anwendungen von Transformatoren und Spannungsvariatoren |
 | `lang_banner` | Esta página está disponible en tu idioma. | Diese Seite ist in Ihrer Sprache verfügbar. |
 | `staging_banner` | Entorno de pruebas — no es la web oficial y no está indexado | Testumgebung — nicht die offizielle Website und nicht indexiert |
 | `css_missing` | La página se ha abierto sin sus estilos (por eso no se ve la imagen de marca). Descomprime el .zip por completo (clic derecho → «Extraer todo») y abre index.html desde la carpeta resultante, o sírvela con «python3 -m http.server». | Die Seite wurde ohne ihre Stile geöffnet (daher fehlt das Markenbild). Entpacken Sie die ZIP-Datei vollständig (Rechtsklick → „Alle extrahieren“) und öffnen Sie index.html im entstandenen Ordner oder starten Sie «python3 -m http.server». |

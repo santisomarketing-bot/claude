@@ -6,12 +6,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body)
 img,svg,video{max-width:100%;height:auto;display:block}
 img{background:transparent}
 /* palabras largas (alemán: «Datenschutzbestimmungen») no deben desbordar en móvil: se parten con guion (lang del <html>) o, si no, donde haga falta */
-h1,h2,h3,h4,h5,h6,.tile span,.pcard h3,.prose{overflow-wrap:break-word;hyphens:auto}
-h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:600;line-height:1.12;margin:0 0 var(--s-4);letter-spacing:.01em;color:var(--ink)}
+h1,h2,h3,h4,h5,h6,.qd-title,.torivac-cat-sidebar-title,.tile span,.pcard h3,.prose{overflow-wrap:break-word;hyphens:auto}
+h1,h2,h3,h4,h5,h6,.qd-title,.torivac-cat-sidebar-title{font-family:var(--font-display);font-weight:600;line-height:1.12;margin:0 0 var(--s-4);letter-spacing:.01em;color:var(--ink)}
 h1{font-size:var(--fs-7);font-weight:300}
 h2{font-size:var(--fs-6);color:var(--copper-strong)}
-h3{font-size:var(--fs-5);font-weight:600}
-h4{font-size:var(--fs-4);font-weight:500}
+h3,.torivac-cat-sidebar-title,[data-vl="3"]{font-size:var(--fs-5);font-weight:600}
+h4,[data-vl="4"]{font-size:var(--fs-4);font-weight:500}
+[data-vl="5"]{font-size:.83em;font-weight:600}
+[data-vl="6"]{font-size:.67em;font-weight:600}
+[data-vl]{color:var(--ink)}   /* data-vl: ver headingOrder (site/lib/outline.mjs) */
 p{margin:0 0 var(--s-4)}
 a{color:var(--copper-strong);text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{color:var(--copper-hover)}

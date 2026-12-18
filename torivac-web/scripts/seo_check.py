@@ -64,7 +64,7 @@ class Page(HTMLParser):
         elif tag == "link":
             self.links.append((a.get("rel", ""), a.get("hreflang"), a.get("href")))
         elif re.fullmatch(r"h[1-6]", tag):
-            self._h = [int(a.get("aria-level") or tag[1]), ""]       # aria-level: el nivel «efectivo» para lectores de pantalla (ver headingOrder en templates.mjs)
+            self._h = [int(a.get("aria-level") or tag[1]), ""]       # aria-level: solo por compatibilidad; desde el 18 dic 2026 la etiqueta ya lleva su nivel real (site/lib/outline.mjs::headingOrder)
         elif tag == "img":
             self.imgs.append((a.get("src"), a.get("alt")))
         elif tag == "a" and a.get("href"):
