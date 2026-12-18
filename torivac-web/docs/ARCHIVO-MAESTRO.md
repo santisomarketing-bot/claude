@@ -4,6 +4,8 @@
 
 Basado en `torivac-web`. **Primera versión:** 10 de noviembre de 2026 (commit `bbb3046`). **Revisada y ampliada el 2 de diciembre de 2026** (commit `a371ff6` y siguientes; el código que describe es el de `0bb9505` más las correcciones de la revisión), después de publicar `grupotorivac.com` en un cPanel real sustituyendo un WordPress: cifras comprobadas contra el código, y secciones nuevas sobre puesta en producción, actualizador, verificación en producción, terminología y Google en la práctica. Escrito para una persona y para Claude Code.
 
+**Actualizada el 18 de diciembre de 2026** (commit `1f05ac6` y siguientes), con lo aprendido **después** del lanzamiento: cambiar fotos y vídeo de productos, quitar una palabra de toda la web en cuatro idiomas, entregar cada cambio con su «deshacer», y la auditoría del **esquema de encabezados** (H1 a H4) y de los metadatos por idioma de las 546 páginas. Lo nuevo está en las reglas 18 a 20, en las secciones 6.1, 7, 13.7, 14.3 y 19, en las lecciones 29 a 35 y en el cuestionario (19 a 22).
+
 ## 0. Cómo usar este archivo
 
 Este documento es el manual de oficio que salió de construir la web de Torivac. Tiene cuatro usos:
@@ -38,11 +40,11 @@ Cifras de la web de Torivac, para dar escala:
 | Paneles | 4 roles (`manager`, `client` = Propietario, `customer` = Cliente, `reviewer` = Comercial · Revisor) con 13, 7, 3 y 3 vistas |
 | Pruebas de punta a punta | `scripts/qa-all.sh`: 54 pasos (45 con `--rapido`) |
 | Medición | Analytics 4 y Google Ads con Consent Mode v2 desde el panel, verificación de Search Console en la compilación |
-| Código documentado | 257 de 257 archivos con cabecera; 2.547 de 2.547 funciones descritas |
+| Código documentado | 260 de 260 archivos con cabecera; 2.561 de 2.561 funciones descritas |
 
 ## 2. Reglas inquebrantables
 
-Estas diecisiete reglas son lo que más trabajo ahorró (las doce primeras desde el arranque; las cinco últimas salieron del lanzamiento real). Se copian al `CLAUDE.md` del proyecto nuevo (sección 20).
+Estas veinte reglas son lo que más trabajo ahorró (las doce primeras desde el arranque; las ocho últimas salieron del lanzamiento real y de los cambios posteriores). Se copian al `CLAUDE.md` del proyecto nuevo (sección 20).
 
 1. **No se toca la web original.** Solo lecturas (`GET`). Las pruebas van a un subdominio con `noindex`. El cambio de DNS es el último paso.
 2. **No se inventa nada.** Todo dato sale de una fuente con su archivo y página. Lo dudoso va a **propuestas** y no se publica hasta que una persona lo aprueba.
@@ -61,6 +63,9 @@ Estas diecisiete reglas son lo que más trabajo ahorró (las doce primeras desde
 15. **Lo que no está en git se recupera con script y huella.** `data/raw/pdf` y `entrega/` no se versionan: `restore_pdfs.py` los recupera comprobando el sha256 y el empaquetado se niega si faltan (sección 13.3).
 16. **Las correcciones de texto, de redacción, de URL y de fotos de producto viven en catálogos curados** (`terminology.curated.json`, `wording.curated.json`, `semantica.curated.json`, `product-images.curated.json`), aplicados en memoria al compilar y con prueba; nunca a mano en los JSON (sección 6.1). Las URL renombradas llevan 301.
 17. **Ante una petición ambigua, decir qué se entendió antes de construir.** Preguntar lo que no se puede deducir; deducir lo que sí (sección 17, lecciones 25 y 27).
+18. **Todo cambio en producción lleva su «deshacer».** Junto al actualizador se genera el inverso (`package_updater.py --from=<nuevo> --to=<publicado>`) y se entrega con él; si el cambio se ve, también capturas «antes / después» (13.7 y lección 31).
+19. **El esquema de encabezados es parte del contrato de SEO.** Un H1 por página, niveles que bajan de uno en uno, ningún resto del maquetador (etiquetas sueltas, títulos de widgets) hecho encabezado. Se corrige cambiando la **etiqueta real** y conservando el aspecto con `data-vl`, nunca con `aria-level` (7 y lección 29).
+20. **Cada título y cada meta descripción van en el idioma de su página.** Un idioma sin texto propio no cae en silencio al castellano: se completa o no se muestra (7 y lección 32).
 
 ## 3. Arquitectura de referencia
 
@@ -108,7 +113,7 @@ Cada fase lleva un **criterio de hecho** y el script que lo comprueba. El orden 
 | F11 Gráficos y accesibilidad | Piezas gráficas, axe. | `qa-art`, `qa-a11y` |
 | F12 QA final y entrega | Demo y paquete. | `bash scripts/qa-all.sh` en verde |
 | F13 Documentación | Índice de código y guías. | `gen_code_index.py --check` |
-| F14 Revisión final | SEO/GEO, rendimiento, accesibilidad. | `seo_check.py`, `perf`, `qa-a11y` |
+| F14 Revisión final | SEO/GEO (con el esquema de encabezados y las metas por idioma), rendimiento, accesibilidad. | `seo_check.py`, `test-outline`, `perf`, `qa-a11y` |
 | F15 Despliegue | Paquete, `.htaccess`, `noindex` en pruebas, CI. | `package_cpanel.py` verifica y `qa-apache` en verde |
 | Extensiones | Seguridad, blog, correo, Google, roles y precios, cada una con su contrato y su prueba. | Su propio `qa-*` |
 
@@ -164,6 +169,11 @@ Solo se generan con `--base` (producción). En el demo no hay *canonical* ni sit
 | Un `<title>` útil | `fitTitle` (≤ 65 caracteres, «Nombre · Marca»); las fichas usan el `seo.title` original | `seo_check.py`: error si está vacío; aviso fuera de 10–65 |
 | `meta description` | `metaDescription()`: válida si tiene ≥ 50 caracteres, recorte a 158 sin partir palabras; si no, el primer párrafo ≥ 60; si no, la descripción de la portada | `seo_check.py`: error si falta o es basura |
 | Un solo H1 y jerarquía | La plantilla pone el H1; los H1 del contenido bajan de nivel. Los saltos se corrigen cambiando la etiqueta real (`headingOrder`, `site/lib/outline.mjs`); el nivel escrito queda en `data-vl` y el CSS lo usa para que el aspecto no cambie | `seo_check.py` (H1 único = error; salto = aviso) |
+| Sin restos del maquetador en el esquema | La web original (WordPress con constructor visual) deja etiquetas sueltas («Columna izquierda», «Columna derecha») como párrafos, y títulos de piezas de la interfaz (cajón del presupuesto, menú flotante) como H2 o H3. `dropBuilderLabels` los quita al compilar (`[LIMPIEZA]`) y los títulos de interfaz se pintan con `<p class="…">` y el mismo aspecto. En un artículo, el primer encabezado que repite el título del H1 se quita y los apartados suben un nivel | `scripts/test-outline.mjs` |
+| Ningún encabezado se queda con un nivel saltado, y el aspecto no cambia | `headingOrder` calcula el nivel por **profundidad en el árbol** de los niveles escritos (H2 → H4 pasa a H3), cambia la etiqueta de apertura y la de cierre y deja el nivel escrito en `data-vl="4"`; el CSS de cada aspecto duplica sus reglas de `h4` para `[data-vl="4"]` (con `:where()` donde añadir una clase subiría la especificidad). **No se usa `aria-level`:** un rastreador y las auditorías SEO miran la etiqueta | `test-outline` (cada página: un H1, sin saltos) y `compare-styles.mjs` (estilo calculado de cada encabezado antes y después, 3 aspectos, 1280 y 390 px) |
+| H1 del listado del blog fijo y tarjetas H2 | El H1 del listado no depende de la última entrada (antes era su título y cambiaba con cada publicación); las tarjetas son H2 | `test-outline` |
+| Cada título y cada meta descripción en su idioma | Un idioma sin descripción propia cae al castellano (o, si la web original traía otro idioma, a ese: la alemana de una categoría estaba en neerlandés). `data/catalog/semantica.curated.json › rules › set: {"seo.description": …}` la completa (solo metadatos, no cambia el texto visible) | `test-outline`: ninguna categoría en inglés, francés o alemán queda con la meta en castellano, y cada meta coincide con su regla |
+| Una página, una consulta | Dos páginas con el mismo nombre compiten por la misma búsqueda: la categoría y la ficha «Estabilizadores de tensión» (la ficha pasó a «Estabilizadores y variadores de tensión», con una segunda palabra clave); lo mismo con tres URL de «Reóstatos y potenciómetros bobinados» (se dividirán, pendiente) | Revisión manual de H1 y `title` repetidos entre páginas |
 | `canonical` y `hreflang` | Canónica propia; hreflang solo de los idiomas con traducción de esa página, más `x-default` | `seo_check.py` (recíproco, propio, destino) |
 | Open Graph y Twitter | `og:title/description/image/url/locale`; imagen o logotipo de respaldo | `seo_check.py` |
 | Datos estructurados | Un `@graph` JSON-LD por página: Organization, WebSite, WebPage/CollectionPage/ContactPage, BreadcrumbList, Product (**sin `offers`**), ItemList, BlogPosting. Solo datos que existen en el origen: sin precios inventados, reseñas ni valoraciones | `seo_check.py` (un bloque, tipos requeridos, `@id` únicos) |
@@ -177,6 +187,10 @@ Solo se generan con `--base` (producción). En el demo no hay *canonical* ni sit
 | Search Console | La verificación de la propiedad (archivo `googleXXXX.html` o etiqueta meta) va **en la compilación**, `site/google.config.json › searchConsole`; no se puede cambiar desde el panel. El paquete la crea en cada versión | `qa-google.mjs` (el archivo sale con el contenido exacto que exige Google) |
 
 **Search Console en la práctica (lecciones del lanzamiento).** (1) La web que se sustituye ya tiene la propiedad verificada, normalmente con un archivo en la raíz: hay que **conservarlo** al apartar el WordPress y llevarlo a la compilación (de lo contrario depende de que sobreviva en el servidor). (2) Los sitemaps del plugin viejo (`/sitemap_index.xml`, `/page-sitemap.xml`, `/en/sitemap_index.xml`…) dejan de existir: se **eliminan** en Search Console y se envía el nuevo `/sitemap.xml`; los errores que salen mientras tanto vienen de lecturas anteriores al cambio y no afectan al posicionamiento. (3) «Fragmentos de productos» marca como **error** (`Debe especificarse "offers", "review" o "aggregateRating"`) cada ficha con `Product` sin precio ni reseñas: es de elegibilidad, no penaliza, y no se puede cumplir sin publicar precios o reseñas reales (decisión del proyecto: no inventarlos). (4) Una caché del servidor puede seguir sirviendo unas horas un sitemap viejo con una URL exacta.
+
+**Qué se audita en el esquema antes del lanzamiento** (la auditoría de Torivac recorrió las 546 páginas y salió con esta lista; detalle de lo que se decidió en `docs/ESQUEMA-DE-ENCABEZADOS.md`): H1 único por página; H1 repetidos entre páginas; el H1 del listado del blog; H2 que repiten el H1; saltos de nivel (cuántos en fichas, categorías, blog); texto de relleno visible («Columna izquierda»); títulos de piezas de interfaz contados como encabezados (el cajón y el menú, en **todas** las páginas); párrafos en negrita que hacen de título (en Torivac: 24 fichas, **no se convirtieron** por decisión del cliente); encabezados muy largos; categorías con poco texto; llamadas a la acción con H2 repetido (103 páginas, con una errata); falta de datos de preguntas frecuentes. Lo que no se toca se **anota** (qué, por qué y quién lo decidió), para no volver a descubrirlo.
+
+**Preguntas frecuentes (propuesta, sin construir).** Una hoja de cálculo con dos pestañas: «Preguntas» (id, pregunta y respuesta en cada idioma) y «Asignaciones» (a todos los productos, a una categoría con sus subcategorías, a productos concretos por referencia o URL, o por una regla automática según palabras del nombre o de la descripción), con prioridad, un máximo por ficha y variables (`{producto}`, `{categoria}`). Se aplica **al compilar**, como las fotos de producto, con un informe (qué preguntas tiene cada producto, cuáles se quedan sin asignar). Sale como sección con desplegables sin JavaScript, `FAQPage` en el JSON-LD y en `llms-full.txt`; si falta la traducción de una pregunta no se muestra en ese idioma. **Aviso:** desde 2023 Google solo enseña el desplegable de preguntas en el buscador para webs de gobierno y salud: el beneficio es para las respuestas de buscadores con IA y para el contenido de la ficha. Las respuestas con datos de la empresa (plazos, envíos, certificaciones, garantía) las aporta la empresa; no se inventan.
 
 `scripts/seo_check.py <dist> --base=…` sale con código 1 si hay errores. **Errores:** idioma distinto de la ruta, H1 ≠ 1, `title` vacío, descripción ausente o basura, canónica distinta de la URL, hreflang roto, falta algún `og:*`, `<img>` sin `alt`, JSON-LD incompleto, enlace interno roto, sitemap con faltas o sobras. **Avisos:** `title` fuera de 10–65, descripción > 160, salto de nivel, más de 3 imágenes con `alt` vacío, sin migas, `title` duplicado.
 
@@ -514,7 +528,7 @@ Extraer el paquete completo encima no pisa `config.php`, los datos ni `.well-kno
 python3 -I scripts/package_updater.py --from=entrega/<publicado>.zip --to=entrega/<nuevo>.zip
 ```
 
-**Antes de compilar el nuevo, copiar el publicado con otro nombre**: el nombre del paquete lleva solo la fecha y uno compilado el mismo día lo pisa (le pasó a Torivac). Y **compilar con las mismas opciones que el publicado** (`--theme=` incluido; mirar su `build.json`). Genera, junto al paquete nuevo, `actualizador-<últimos 8 caracteres del nombre del publicado>-a-<…del nuevo>.zip` (por ejemplo `…-20261201-a-20261202.zip`; `--out=` lo cambia) con solo los ficheros nuevos o distintos (en Torivac, 563 de 1575, 4,4 MB). **No incluye `.htaccess` ni `robots.txt` si son idénticos**; si cambiaron, entran y el script lo avisa (`--sin-htaccess` los excluye y avisa de que la versión queda incompleta). Se niega a llevar `api/config.php`, `.well-known/`, `wp-content/`, `api/storage/` o ficheros ocultos, **y a mezclar dos paquetes de webs distintas**: si el dominio, el modo (pruebas/producción) o el **aspecto** (`theme` de `api/generated/build.json`) no coinciden, no genera nada (`--permitir-cambio-de-build` lo autoriza cuando el cambio es a propósito), y **simula la actualización** (publicado + actualizador = paquete nuevo, byte a byte: 0 distintos) antes de dar el `.zip` por bueno; los **sobrantes** (ficheros del paquete publicado que el nuevo ya no lleva) no se borran y el script los avisa. Se sube y se extrae encima como el paquete completo. `--to=<paquete> --only=<fichero>` crea un zip con solo ese fichero del paquete (por ejemplo `--only=.htaccess` para restaurarlo; `--only` exige `--to`). **Ojo:** el actualizador compara **un paquete con otro, no con lo que hay en el servidor**: si el `.htaccess` cambió entre los dos paquetes, entra y sobrescribe cualquier retoque hecho en el servidor; con `--sin-htaccess` no lo toca. Prueba: `scripts/test-package-updater.py`, un paso de `qa-all.sh`. Las huellas de versión van en `?v=` y no en el nombre, así que no quedan ficheros huérfanos por esa causa.
+**Antes de compilar el nuevo, copiar el publicado con otro nombre**: el nombre del paquete lleva solo la fecha y uno compilado el mismo día lo pisa (le pasó a Torivac). Y **compilar con las mismas opciones que el publicado** (`--theme=` incluido; mirar su `build.json`). Genera, junto al paquete nuevo, `actualizador-<últimos 8 caracteres del nombre del publicado>-a-<…del nuevo>.zip` (por ejemplo `…-20261201-a-20261202.zip`; `--out=` lo cambia) con solo los ficheros nuevos o distintos (en Torivac, 563 de 1575, 4,4 MB). **No incluye `.htaccess` ni `robots.txt` si son idénticos**; si cambiaron, entran y el script lo avisa (`--sin-htaccess` los excluye y avisa de que la versión queda incompleta). Se niega a llevar `api/config.php`, `.well-known/`, `wp-content/`, `api/storage/` o ficheros ocultos, **y a mezclar dos paquetes de webs distintas**: si el dominio, el modo (pruebas/producción) o el **aspecto** (`theme` de `api/generated/build.json`) no coinciden, no genera nada (`--permitir-cambio-de-build` lo autoriza cuando el cambio es a propósito), y **simula la actualización** (publicado + actualizador = paquete nuevo, byte a byte: 0 distintos) antes de dar el `.zip` por bueno; los **sobrantes** (ficheros del paquete publicado que el nuevo ya no lleva) no se borran y el script los avisa. Se sube y se extrae encima como el paquete completo. **El «deshacer» (regla 18):** el mismo comando con los paquetes al revés (`--from=<nuevo> --to=<publicado>`) da un zip del mismo tamaño que devuelve cada fichero a lo que había; se genera **a la vez** que el actualizador, se llama `DESHACER-…` y se entrega con él (con las mismas opciones, el simulador comprueba que publicado + deshacer = el anterior). Entregar también capturas «antes / después» de las páginas representativas (`entrega/` no se versiona) y decir **qué lleva** el zip (cuántas páginas, hojas de estilo, JavaScript, ficheros de datos) antes de que el cliente lo suba. Después de subir: `verify-production.mjs --zip=<paquete nuevo>`. `--to=<paquete> --only=<fichero>` crea un zip con solo ese fichero del paquete (por ejemplo `--only=.htaccess` para restaurarlo; `--only` exige `--to`). **Ojo:** el actualizador compara **un paquete con otro, no con lo que hay en el servidor**: si el `.htaccess` cambió entre los dos paquetes, entra y sobrescribe cualquier retoque hecho en el servidor; con `--sin-htaccess` no lo toca. Prueba: `scripts/test-package-updater.py`, un paso de `qa-all.sh`. Las huellas de versión van en `?v=` y no en el nombre, así que no quedan ficheros huérfanos por esa causa.
 
 ## 14. QA y definición de «terminado»
 
@@ -553,6 +567,7 @@ python3 -I scripts/package_updater.py --from=entrega/<publicado>.zip --to=entreg
 7. `perf`: LCP ≤ 2500 ms **y** revisar a mano el CLS (< 0,1) y los KB, que el script no controla.
 8. `qa-update` y `qa-apache` si hay `.htaccess`.
 9. `secret_scan` y `gen_code_index --check`.
+10. `test-outline` (adaptado a la marca): un H1 por página, sin saltos de nivel, sin restos del maquetador, y título y meta en el idioma de cada página.
 
 **Manuales** (ninguna prueba las cubre): foco visible con Tab, zoom del 200 % y reflujo a 320 px, lector de pantalla, objetivos táctiles en un móvil real, menú y cajón con teclado, revisión de las traducciones nuevas por una persona nativa y contraste de cualquier color nuevo.
 
@@ -578,6 +593,11 @@ python3 -I scripts/package_updater.py --from=entrega/<publicado>.zip --to=entreg
 - **Pruebas que leen el catálogo en bruto:** cuando las correcciones curadas cambian un nombre o una ruta, `qa-drawings.mjs` buscaba el nombre y la ruta antiguos. Cualquier prueba nueva que lea `data/catalog/*.json` debe aplicar las mismas reglas.
 - **Registro de páginas:** una página generada dos veces entraba dos veces en el sitemap (la política de cookies). Ahora cada ruta se anota una sola vez.
 - **Un zip reutilizando `ZipInfo` de otro:** `zipfile.writestr(zinfo, …)` **modifica** el `ZipInfo` que se le pasa (desplazamiento, tamaños); reutilizar el del paquete de origen corrompe las lecturas siguientes. `package_updater.py` crea uno nuevo por fichero.
+- **`:is()` y la especificidad:** `:is(h1, h2, .clase)` toma la especificidad del **más específico** de la lista. Añadir una clase dentro de un `:is(h1, …)` existente subió la especificidad y rompió la tipografía del H1 en otro aspecto; las clases nuevas van en `:where(…)` (especificidad 0).
+- **`aria-level` no corrige el esquema:** deja la etiqueta mal y los rastreadores y las auditorías SEO miran la etiqueta. Se cambia la etiqueta real y se conserva el aspecto con `data-vl` (7).
+- **Los «cambios que no deberían verse» se demuestran, no se miran:** la primera comparación de estilos tras tocar los encabezados dio **1.408** diferencias; con las reglas duplicadas para `[data-vl]` bajó a 420, luego a 8 (todas el texto del H1 del blog, que cambió a propósito). A ojo no se habría visto ninguna. `scripts/compare-styles.mjs`.
+- **Un cambio de nivel puede dejar un encabezado más pequeño que el texto:** al corregir H2 → H4 a H3, el CSS del H4 original (12 px) se había escrito para otro nivel. Se conservó el tamaño (el cliente pidió no cambiar el diseño) y se avisó; no es un error, es una decisión que hay que ofrecer.
+- **Las pruebas que miran etiquetas de listados** (`qa-blog-panel` buscaba `h3` en la tarjeta) y los *fixtures* de PHP también cambian cuando una tarjeta pasa de H3 a H2.
 - **El entorno que no tiene Apache** (`qa-apache`, `qa-blog-apache`, `qa-blog-panel`, `qa-security-panel`, `qa-captcha` y las partes 2 a 4 de `qa-google`) **se salta esos pasos y los da por buenos**: el resumen sale verde sin haberlos ejecutado. Mirar siempre el texto «se omite».
 
 ### 14.4 Verificación en producción
@@ -619,11 +639,12 @@ Reglas de `docs/CONVENCIONES.md`:
 - **Paneles:** el *shell* `admin-live.js`, `admin-security.js`, Mensajes, Ajustes, Propuestas y `admin.css`.
 - **Calidad y entrega:** `qa-ux`, `qa-a11y`, `perf`, `seo_check.py`, `secret_scan.py`, `qa-apache`, `qa-package`, `qa-update`, `gen_code_index.py`, `package_cpanel.py`, `scripts/lib/*`, `qa-all.sh`, `ci/*.yml`.
 - **Cosecha de una web WordPress con WPML y WooCommerce:** `harvest.mjs`, `prepare.py`, `map_translations.py`, `wpml_probe.py`.
-- **Correcciones curadas y entrega:** `site/lib/terminology.mjs` y `site/lib/product-images.mjs` (los motores; las reglas son de cada marca), `scripts/set_product_photo.py`, `scripts/package_updater.py`, `scripts/verify-production.mjs`, `scripts/restore_pdfs.py` (con el `manifest.json` de la cosecha).
+- **Esquema de encabezados:** `site/lib/outline.mjs` (`headingOrder`, `dropBuilderLabels`; la lista de etiquetas del maquetador es de cada web), el CSS con `[data-vl]` (cada aspecto lo duplica), `scripts/test-outline.mjs` (adaptar las comprobaciones de blog y categorías) y `scripts/compare-styles.mjs` tal cual.
+- **Correcciones curadas y entrega:** `site/lib/terminology.mjs` (con `set` para metadatos) y `site/lib/product-images.mjs` (los motores; las reglas son de cada marca), `scripts/set_product_photo.py`, `scripts/package_updater.py`, `scripts/verify-production.mjs`, `scripts/restore_pdfs.py` (con el `manifest.json` de la cosecha).
 
 ### 16.2 Específico de Torivac (se reescribe)
 
-El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catalog.py`, `link_pdfs`, `contrast_pdfs`, `web_vs_pdf`), el presupuesto y la tienda (`quote.js`, `pdf.js`, `shop.js`), los precios y categorías (`Prices`, `Pricing`, `Customers`, `PriceSheet`, `admin-prices/customers/quotes.js`), los temas y gráficos concretos, los textos legales y las propuestas (`PR-…`), las reglas de `terminology.curated.json` y los dibujos técnicos (`drawings*.json`, `extract_drawings.py`, `docs/propuesta-dibujos-nuevos/`).
+El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catalog.py`, `link_pdfs`, `contrast_pdfs`, `web_vs_pdf`), el presupuesto y la tienda (`quote.js`, `pdf.js`, `shop.js`), los precios y categorías (`Prices`, `Pricing`, `Customers`, `PriceSheet`, `admin-prices/customers/quotes.js`), los temas y gráficos concretos, los textos legales y las propuestas (`PR-…`), las reglas de `terminology.curated.json`, `wording.curated.json` y `semantica.curated.json` y los dibujos técnicos (`drawings*.json`, `extract_drawings.py`, `docs/propuesta-dibujos-nuevos/`).
 
 ### 16.3 Qué parametrizar para otra marca
 
@@ -671,6 +692,14 @@ El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catal
 27. **No construir lo que no se pidió.** Se empezó el soporte de LinkedIn Ads sin que quien encarga el trabajo lo hubiera pedido con claridad y hubo que revertirlo. Ante una petición ambigua, decir qué se entendió **antes** de construir.
 28. **El paquete nuevo se compila con las opciones del publicado.** Torivac publica el aspecto «original» y compilar sin `--theme=original` habría cambiado el diseño de la web en vivo y quitado unas 210 redirecciones; solo se vio al comparar los dos paquetes. El actualizador ahora se niega si el aspecto, el dominio o el modo difieren, y `package_cpanel.py` debería usarse siempre con el mismo comando guardado.
 
+29. **Auditar el esquema de encabezados antes del lanzamiento, no después.** La web original (WordPress con constructor visual) traía «Columna izquierda» y «Columna derecha» como texto visible, el título de la entrada repetido como H2, H2 → H4 sin nivel intermedio, y el cajón del presupuesto y el menú flotante contados como encabezados en todas las páginas. Se arregla cambiando la etiqueta real y conservando el aspecto (`data-vl`), y se vigila con una prueba (`test-outline`).
+30. **Lo que hace de título sin serlo se anota, no se arregla por sorpresa.** 24 fichas tenían párrafos en negrita que funcionan como H2/H3. Convertirlos cambia el aspecto y el contenido; el cliente eligió solo ordenar los niveles. La decisión queda escrita (`docs/ESQUEMA-DE-ENCABEZADOS.md`, «Se dejó como estaba»).
+31. **Cada cambio en producción se entrega con su «deshacer» y con pruebas visibles.** Actualizador, su inverso hecho a la vez, capturas «antes / después», la lista de lo que lleva el zip, y `verify-production.mjs` al subirlo. Quien sube el archivo debe poder saber **por sí mismo** si algo se rompió: la verificación automática lo dice, y si falla, el «deshacer» ya está hecho.
+32. **El idioma que falta cae al castellano sin avisar.** En Torivac 26 páginas de categoría en inglés, francés y alemán tenían la meta descripción en castellano, y una alemana estaba en neerlandés (herencia de la web original). Un test lo vigila (`test-outline`).
+33. **Dos páginas que se llaman igual compiten.** La ficha «Estabilizadores de tensión» y su categoría; tres URL de «Reóstatos y potenciómetros bobinados». Dar a una de ellas una segunda palabra clave (o dividirlas) antes de publicar.
+34. **Una instrucción por voz llega cortada y con cifras:** antes de tocar, resumir las decisiones y preguntar solo lo que cambia el resultado (en esta ronda fueron cuatro preguntas: el H1 del blog, qué hacer con los estabilizadores, qué hacer con «Columna izquierda» y hasta dónde llegar con las negritas).
+35. **Comprobar lo que no se pidió ver.** La pregunta «¿de dónde sacaste esa foto?» (una foto de la ficha de estabilizadores, importada de la web original con el nombre «Sin título (6)») mostró que el texto alternativo de esa imagen es solo el nombre del archivo («Sin título (6)») y que nadie sabía quién la hizo ni de qué producto era: revisar el `alt` y el origen de **todas** las fotos del catálogo antes de dar por buenos la accesibilidad y el SEO de imágenes (no medido para el resto; queda como tarea).
+
 ## 18. Cuestionario de arranque (fase 0)
 
 Preguntar y dejar por escrito **antes** de escribir código:
@@ -693,6 +722,10 @@ Preguntar y dejar por escrito **antes** de escribir código:
 16. **Archivos pesados y `uploads`:** ¿qué PDF pesan más de 14 MB? ¿Se mantiene `wp-content/uploads`? ¿Dónde se guarda la copia del WordPress?
 17. **La tienda:** ¿tenía WooCommerce con pagos? La web nueva no cobra: ¿se descarta o va a un subdominio?
 18. **Quién tiene acceso a qué el día del lanzamiento:** DNS, hosting, Search Console, Analytics, Ads, correo, y una persona localizable para decidir si algo sale mal.
+19. **Esquema de la web actual:** ¿qué constructor visual usa (Elementor, WPBakery…)? ¿Deja etiquetas sueltas, títulos de widgets o párrafos en negrita que hacen de título? ¿Qué se conserva literal y qué se ordena? (Regla 19.)
+20. **Palabras clave por página:** una por página; ¿hay páginas que se llaman igual o que se dividirán más adelante? ¿Hay un idioma donde la web original ya tenía metadatos en otro idioma?
+21. **Preguntas frecuentes:** ¿se quieren? ¿Quién redacta las respuestas con datos de la empresa (plazos, envíos, certificaciones, garantía)? ¿Un máximo por ficha? (7, «Preguntas frecuentes».)
+22. **Cambios después del lanzamiento:** cómo se pide un cambio, quién sube el actualizador, quién lo verifica y cómo se vuelve atrás (regla 18). Qué se acuerda **mano a mano** con el cliente y qué pasa por un subdominio de pruebas.
 
 ## 19. Límites conocidos y deuda
 
@@ -704,7 +737,13 @@ Preguntar y dejar por escrito **antes** de escribir código:
 - Dos backends con funciones desiguales (sección 12.1).
 - El Worker de Cloudflare y Plesk reales no se han probado de principio a fin. cPanel real sí (sección 13.6).
 - **El catálogo en alemán** (`catalogue-torivac-DE.pdf`, 33 MB) no entra en el paquete (límite de 14 MB): depende de que `wp-content/uploads` exista en el hosting.
-- **Francés y alemán conservan los errores de terminología** (también en las URL) hasta que los valide una persona nativa (`docs/TERMINOLOGIA.md`).
+- **Francés y alemán conservan los errores de terminología** (también en las URL) hasta que los valide una persona nativa (`docs/TERMINOLOGIA.md`). Los nombres de las categorías de variadores en inglés, francés y alemán dicen «inverter», «onduleur», «Wechselrichter» o «drives»: significa otra cosa.
+- **Preguntas frecuentes:** propuesta escrita (sección 7), sin construir ni aprobada por el cliente.
+- **Reóstatos y potenciómetros bobinados:** tres URL (`reostatos-y-potenciometros-bobinados`, `-2` y `-6`) comparten H1 y título a propósito hasta que se dividan; mientras tanto compiten entre sí.
+- **Negritas que hacen de título** (24 fichas) y el **H2 repetido de la llamada a la acción** (103 páginas): se dejaron como estaban por decisión del cliente.
+- **28 encabezados de fichas** (escritos como H4 bajo un H2) siguen más pequeños que el texto (≈ 12 px): se conservó el aspecto; se pueden igualar.
+- **El `alt` de las fotos de producto** no se ha revisado en todo el catálogo; al menos una dice «Sin título (6)».
+- **`qa-blog-panel` no corre sin Apache:** tras pasar las tarjetas del blog a H2 se corrigió su selector (`h3` → `h2`), pero no se ejecutó en el entorno de esta ronda; ejecutarlo en local con Apache antes del siguiente paquete.
 - **Dos o tres IDs de Analytics** conviven en la historia de la web (`G-5BG07HV4XF`, `G-QXLKHV4Y7X`, y `G-CNRZ2QZ0R4` conectado a la etiqueta): el que alimenta a Ads se deduce de los datos, pero conviene limpiar la propiedad.
 - **`Product` sin `offers`** deja a las fichas como «no válidas» en el informe de fragmentos de productos de Search Console (no penaliza; no se pueden publicar precios ni reseñas).
 - **`qa-drawings` es frágil entre versiones de poppler** (compara byte a byte): en otro entorno falla la comprobación 1 sin que el dibujo esté mal.
@@ -743,10 +782,13 @@ Manual completo: docs/ARCHIVO-MAESTRO.md. Si un documento y el código se contra
 15. Lo que no está en git (data/raw/pdf, entrega/) se recupera con script y huella; el empaquetado se niega si falta.
 16. Las correcciones de texto, de redacción, de URL y de fotos de producto viven en data/catalog/terminology.curated.json, wording.curated.json, semantica.curated.json y product-images.curated.json (esta la escribe scripts/set_product_photo.py), con prueba; nunca a mano en los JSON. Las URL renombradas llevan 301.
 17. Ante una petición ambigua, decir qué se entendió antes de construir.
+18. Todo cambio en producción lleva su «deshacer»: junto al actualizador se genera el inverso (package_updater.py --from=<nuevo> --to=<publicado>) y se entrega con él, más capturas antes/después si el cambio se ve.
+19. El esquema de encabezados es parte del contrato SEO: un H1 por página, niveles sin saltos, ningún resto del maquetador ni título de interfaz hecho encabezado. Se corrige la etiqueta real y se conserva el aspecto con data-vl; nunca con aria-level (site/lib/outline.mjs, scripts/test-outline.mjs).
+20. Cada título y cada meta descripción van en el idioma de su página: un idioma sin texto propio se completa (semantica.curated.json, «set») o no se muestra; nunca cae en silencio al castellano.
 
 ## Requisitos de calidad
 - Seguridad: cabeceras y CSP en .htaccess, sesiones firmadas, contraseñas ≥ 12, bloqueo por fuerza bruta, registro de actividad, copias, paquete con lista blanca. Ver sección 8 del manual.
-- Accesibilidad: WCAG 2.1 AA, un H1, foco visible, enlace de salto, formularios con aria-invalid, movimiento reducido. axe sin reglas serious ni critical con cada aspecto.
+- Accesibilidad: WCAG 2.1 AA, un H1 y niveles de encabezado sin saltos, foco visible, enlace de salto, formularios con aria-invalid, movimiento reducido. axe sin reglas serious ni critical con cada aspecto.
 - Traducciones: sin huecos por clave y por idioma; detección una sola vez y nunca dentro del panel (?embed=1).
 - Adaptabilidad: sin desborde horizontal de 390 a 1440 px en todos los aspectos; tablas largas como tarjetas en móvil.
 - SEO/GEO: seo_check.py sin errores; JSON-LD sin precios inventados; sitemap, llms.txt y robots; noindex en pruebas.
@@ -766,7 +808,10 @@ python3 -I scripts/restore_pdfs.py --from=<carpeta con los PDF>   # si falta dat
 python3 -I scripts/set_product_photo.py --producto=<id|slug|sku> --foto=<archivo> [--modo=principal|galeria|anadir|primera] [--deshacer]   # cambiar la foto de un producto (docs/FOTOS-DE-PRODUCTOS.md)
 python3 -I scripts/set_product_photo.py --producto=<id|slug|sku> --video=<archivo.mp4> [--video-alt=…] [--sin-audio] [--quitar-video]   # colgar un vídeo en la galería de la ficha (hace falta ffmpeg)
 python3 -I scripts/package_updater.py --from=<publicado>.zip --to=<nuevo>.zip   # actualizador: solo lo que cambia
+python3 -I scripts/package_updater.py --from=<nuevo>.zip --to=<publicado>.zip --out=entrega/DESHACER-….zip   # el «deshacer», al mismo tiempo
 node scripts/verify-production.mjs --base=https://… [--zip=<paquete>.zip]   # después de cada subida
+node scripts/test-outline.mjs                        # esquema de encabezados y metadatos por idioma (compila la web de producción)
+node scripts/compare-styles.mjs <antes> <despues> <urls.txt> [--extra="sel1;sel2"]   # el aspecto no cambió: estilo calculado de cada encabezado
 
 ## Proceso
 Fase 0: resolver el cuestionario de arranque (marca, hosting, roles, precios, idiomas, imagen, correo, Google, datos personales, cortafuegos, autogestión). Después: análisis → catálogo → función principal → estética → QA → backend → paneles → legales → control de UX → idioma → accesibilidad → entrega → documentación → revisión final → despliegue.
@@ -790,5 +835,6 @@ Manda el código. Las discrepancias conocidas al escribir este archivo:
 - La primera versión de este archivo decía «3 roles, 12 vistas» en la tabla de cifras y «cuatro roles» en la sección 11: son 4 roles (13, 7, 3 y 3 vistas).
 - `DESPLIEGUE-CPANEL.md` decía que las entradas del blog escritas en pruebas «están en *su* carpeta de datos»; con `storage_dir` vacío la carpeta es **la misma** que la de producción (corregido en esa guía y en 13.6).
 - Con la prueba del esquema de encabezados (`test-outline`), `qa-all.sh` pasó de 53 a **54 pasos (45 con `--rapido`)**.
+- Esta actualización (18 de diciembre de 2026): las cifras del código son **260 archivos y 2.561 funciones**, y `qa-all.sh` tiene **54 pasos (45 con `--rapido`)**; `semantica.curated.json` tiene 50 reglas: 3 erratas, 4 nombres de la ficha 895 (uno por idioma) y 43 metas por idioma de 14 categorías.
 - La revisión del 2 de diciembre (commit `a371ff6`) anunció «48 pasos (39 con `--rapido`)» en `qa-all.sh`; eran 50 (41) y, con la prueba de recuperación de PDF, la de cambio de fotos de producto y la del vídeo de la galería, hoy son **53 (44)**. También decía «334 textos» a validar (son 358) y «570 imágenes `.webp`» (son 612).
 - Una segunda revisión, hecha por una persona sin contexto previo que contrastó este archivo con el código, encontró estas y otras 20 imprecisiones (CSP, vistas por rol, qué servidor responde 501, nombre del actualizador, cobertura de la CI y de `verify-production`); están corregidas en esta versión.

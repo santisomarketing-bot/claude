@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2558/2558 funciones descritas (100 %) · 259/259 archivos con cabecera.
+**Cobertura**: 2561/2561 funciones descritas (100 %) · 260/260 archivos con cabecera.
 
 
 ## `site/`
@@ -1511,6 +1511,16 @@ Secciones: `[CAPTURAS]`
 - `mk` (l. 29) — Abre un contexto de navegador de w×h con el idioma fijado a mano (sin autodetección) y devuelve { ctx, page }.
 - `shot` (l. 36) — Guarda una captura PNG numerada (NN-nombre.png) en la carpeta de salida y la muestra por consola; opts va a page.screenshot.
 - `settle` (l. 38) — Espera a que la página termine de cargar y deja ms milisegundos más para que se asienten los scripts.
+
+### `compare-styles.mjs`
+
+[COMPARE-STYLES] Compara, entre dos compilaciones (antes y después), el estilo calculado de cada encabezado de <main> en un navegador real, a 1280 y a 390 px. Sirve para demostrar que un cambio estructural global (etiquetas de encabezado, clases, CSS) **no cambió el aspecto**: lo que se ve igual da 0 diferencias. node scripts/compare-styles.mjs <carpeta-antes> <carpeta-despues> <urls.txt> [--extra="selector1;selector2"]
+
+Secciones: `[COMPARE-STYLES]`
+
+- `extra` (l. 18) — Selectores de --extra (separados por «;»): otros elementos que también deben verse igual.
+- `grab` (l. 26) — Lee en la página los encabezados de <main> y los elementos de --extra con sus estilos calculados.
+- `st` (l. 28) — Estilos calculados de un elemento (solo las propiedades de PROPS).
 
 ### `gen_plain_text_php.mjs`
 
