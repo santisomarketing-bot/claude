@@ -42,7 +42,7 @@ Cifras de la web de Torivac, para dar escala:
 | Paneles | 4 roles (`manager`, `client` = Propietario, `customer` = Cliente, `reviewer` = Comercial · Revisor) con 13, 7, 3 y 3 vistas |
 | Pruebas de punta a punta | `scripts/qa-all.sh`: 54 pasos (45 con `--rapido`) |
 | Medición | Analytics 4 y Google Ads con Consent Mode v2 desde el panel, verificación de Search Console en la compilación |
-| Código documentado | 264 de 264 archivos con cabecera; 2.603 de 2.603 funciones descritas |
+| Código documentado | 264 de 264 archivos con cabecera; 2.604 de 2.604 funciones descritas |
 
 ## 2. Reglas inquebrantables
 
@@ -669,7 +669,7 @@ El catálogo (`data/catalog/*`) y sus scripts (`build_catalog.py`, `enrich_catal
 
 **Qué hace**
 1. Copia lo versionado menos lo de Torivac (`EXCLUIR_DATOS`, `EXCLUIR_DOCS`, `EXCLUIR_SCRIPTS`): datos en bruto y analizados, catálogo, fotos, dibujos, extractores de WordPress, documentos de historia y las pruebas atadas a esos datos.
-2. Cambia la marca en el texto de lo que se queda (`REEMPLAZOS`: `Torivac → MarcaEjemplo`, dominios → `ejemplo-marca.test`, correo personal, IDs de Google y de Tag Manager) y los textos del sector metidos en el código (`DESCRIPCIONES`: la frase de `llms.txt`, las instrucciones de la IA de precios y dos textos de interfaz). Si un texto a cambiar ya no existe, **se detiene**: el código cambió y hay que revisar la lista.
+2. Cambia la marca en el texto de lo que se queda (`REEMPLAZOS`: `Torivac → MarcaEjemplo`, dominios → `ejemplo-marca.test`, correo personal, IDs de Google y de Tag Manager) (el Maestro no se reescribe: solo se cambian sus IDs de Google reales por otros de ejemplo) y los textos del sector metidos en el código (`DESCRIPCIONES`: la frase de `llms.txt`, las instrucciones de la IA de precios y dos textos de interfaz). Si un texto a cambiar ya no existe, **se detiene**: el código cambió y hay que revisar la lista.
 3. Escribe un catálogo de ejemplo (`base/generar_muestra.py`: 3 categorías, 6 productos, 2 entradas de blog, páginas legales y de cookies, 2 propuestas, en los 4 idiomas) y las imágenes de relleno con Pillow (el logo no se genera para una marca real: es un cuadrado de relleno).
 4. Pone `CLAUDE.md` (esta sección 20 adaptada), `LEEME-BASE.md`, `qa-all.sh` y `ci.yml` sin los pasos de las pruebas quitadas, y tres herramientas en `base/`: `generar_muestra.py`, `renombrar_marca.py` (`--marca` y `--dominio`; cambia la marca de ejemplo por la real en todo el proyecto) y `buscar_restos.py` (marca de origen = error; IDs de Google y palabras del sector = lista por revisar).
 5. Compila, regenera los índices y rastrea restos: ninguna línea fuera del Maestro y de `LEEME-BASE.md` puede nombrar la marca de origen ni llevar sus datos reales.
@@ -861,6 +861,6 @@ Manda el código. Las discrepancias conocidas al escribir este archivo:
 - La primera versión de este archivo decía «3 roles, 12 vistas» en la tabla de cifras y «cuatro roles» en la sección 11: son 4 roles (13, 7, 3 y 3 vistas).
 - `DESPLIEGUE-CPANEL.md` decía que las entradas del blog escritas en pruebas «están en *su* carpeta de datos»; con `storage_dir` vacío la carpeta es **la misma** que la de producción (corregido en esa guía y en 13.6).
 - Con la prueba del esquema de encabezados (`test-outline`), `qa-all.sh` pasó de 53 a **54 pasos (45 con `--rapido`)**.
-- Esta actualización (18 de diciembre de 2026): las cifras del código son **264 archivos y 2.603 funciones** (con las herramientas de `base/`), y `qa-all.sh` tiene **54 pasos (45 con `--rapido`)**; `semantica.curated.json` tiene 50 reglas: 3 erratas, 4 nombres de la ficha 895 (uno por idioma) y 43 metas por idioma de 14 categorías.
+- Esta actualización (18 de diciembre de 2026): las cifras del código son **264 archivos y 2.604 funciones** (con las herramientas de `base/`), y `qa-all.sh` tiene **54 pasos (45 con `--rapido`)**; `semantica.curated.json` tiene 50 reglas: 3 erratas, 4 nombres de la ficha 895 (uno por idioma) y 43 metas por idioma de 14 categorías.
 - La revisión del 2 de diciembre (commit `a371ff6`) anunció «48 pasos (39 con `--rapido`)» en `qa-all.sh`; eran 50 (41) y, con la prueba de recuperación de PDF, la de cambio de fotos de producto y la del vídeo de la galería, hoy son **53 (44)**. También decía «334 textos» a validar (son 358) y «570 imágenes `.webp`» (son 612).
 - Una segunda revisión, hecha por una persona sin contexto previo que contrastó este archivo con el código, encontró estas y otras 20 imprecisiones (CSP, vistas por rol, qué servidor responde 501, nombre del actualizador, cobertura de la CI y de `verify-production`); están corregidas en esta versión.

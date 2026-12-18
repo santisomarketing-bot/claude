@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2603/2603 funciones descritas (100 %) · 264/264 archivos con cabecera.
+**Cobertura**: 2604/2604 funciones descritas (100 %) · 264/264 archivos con cabecera.
 
 
 ## `site/`
@@ -1217,25 +1217,26 @@ Secciones: `[TOKENS]` · `[LOAD]`
 
 [BASE-LIMPIA] Genera la BASE LIMPIA: una copia del proyecto sin la marca, los datos ni los activos de Torivac, lista para empezar otra web.    python3 -I scripts/make_base.py --out=/ruta/base-web [--zip=entrega/base-web-multilingue-AAAAMMDD.zip]
 
-- `archivos_del_repo` (l. 103) — Lista de rutas (relativas a la raíz del proyecto) que el repositorio versiona.
-- `excluido` (l. 109) — True si la ruta es de Torivac y no viaja (coincide con un archivo exacto o cae dentro de una carpeta excluida).
-- `es_texto` (l. 114) — True si el archivo se puede leer como UTF-8 (los binarios por extensión o por contenido se copian sin tocar).
-- `_dominio` (l. 125) — Sustituye un dominio de la empresa por `ejemplo-marca.test` conservando mayúsculas y la barra de las expresiones regulares.
-- `neutralizar` (l. 131) — Aplica REEMPLAZOS (marca y dominios de Torivac → los de ejemplo) a un texto.
-- `copiar_proyecto` (l. 139) — Copia lo versionado que no es de Torivac a `out`, neutralizando la marca en el texto. Devuelve (copiados, excluidos).
-- `aplicar_descripciones` (l. 157) — Cambia en `out` los textos del sector de origen (DESCRIPCIONES) por texto genérico; si uno ya no existe, detiene la generación.
-- `imagenes_de_relleno` (l. 167) — Crea el logo, el favicon y las fotos del aspecto «Original» con Pillow (placeholders; los reales los pone quien arme la web).
-- `fuente` (l. 173) — Fuente por defecto de Pillow al tamaño pedido (cae a la mínima si la versión no admite `size`).
-- `cita_excluido` (l. 196) — True si el texto nombra algún script excluido (por su ruta `scripts/x` o `workers/api/test/x`).
-- `filtrar_pasos` (l. 201) — Quita de `qa-all.sh` y de `ci.yml` lo que ejecuta scripts excluidos: la línea entera si es un `paso`, o solo el tramo si es una cadena `a && b && c`.
-- `poner_plantillas` (l. 218) — Copia a la base lo propio de ella: `CLAUDE.md`, `LEEME-BASE.md`, `qa-all.sh`, `ci.yml`, la muestra, el renombrador y el buscador de restos.
-- `vaciar_google` (l. 236) — Deja `site/google.config.json` sin identificadores (ni el archivo de verificación de Search Console de la marca original).
-- `ejecutar` (l. 245) — Ejecuta un comando dentro de `out`, imprime sus últimas líneas y devuelve el código de salida.
-- `datos_reales` (l. 253) — Cadenas de contacto REALES de la empresa (dirección, teléfono, correos, razón social) leídas del `meta.json` original, para rastrearlas en la base.
-- `recoge` (l. 259) — Añade a `cadenas` todos los textos (de 6 o más caracteres) de un valor JSON anidado.
-- `buscar_restos` (l. 276) — Rastrea en `out` restos de la marca, de los identificadores de Google y de los datos de contacto reales de Torivac; devuelve {archivo: nº de líneas}.
-- `empaquetar` (l. 293) — Comprime `out` (sin dist ni node_modules) en un .zip con la carpeta raíz `base-web/`.
-- `main` (l. 304) — Punto de entrada: copia, neutraliza, genera la muestra, compila, regenera índices, rastrea restos y (opcional) empaqueta.
+- `archivos_del_repo` (l. 105) — Lista de rutas (relativas a la raíz del proyecto) que el repositorio versiona.
+- `excluido` (l. 111) — True si la ruta es de Torivac y no viaja (coincide con un archivo exacto o cae dentro de una carpeta excluida).
+- `es_texto` (l. 116) — True si el archivo se puede leer como UTF-8 (los binarios por extensión o por contenido se copian sin tocar).
+- `_dominio` (l. 127) — Sustituye un dominio de la empresa por `ejemplo-marca.test` conservando mayúsculas y la barra de las expresiones regulares.
+- `neutralizar` (l. 133) — Aplica REEMPLAZOS (marca y dominios de Torivac → los de ejemplo) a un texto.
+- `solo_ids` (l. 141) — Cambia en un documento que se copia sin tocar solo los identificadores de Google reales (IDS_GOOGLE) por otros de ejemplo.
+- `copiar_proyecto` (l. 148) — Copia lo versionado que no es de Torivac a `out`, neutralizando la marca en el texto. Devuelve (copiados, excluidos).
+- `aplicar_descripciones` (l. 168) — Cambia en `out` los textos del sector de origen (DESCRIPCIONES) por texto genérico; si uno ya no existe, detiene la generación.
+- `imagenes_de_relleno` (l. 178) — Crea el logo, el favicon y las fotos del aspecto «Original» con Pillow (placeholders; los reales los pone quien arme la web).
+- `fuente` (l. 184) — Fuente por defecto de Pillow al tamaño pedido (cae a la mínima si la versión no admite `size`).
+- `cita_excluido` (l. 207) — True si el texto nombra algún script excluido (por su ruta `scripts/x` o `workers/api/test/x`).
+- `filtrar_pasos` (l. 212) — Quita de `qa-all.sh` y de `ci.yml` lo que ejecuta scripts excluidos: la línea entera si es un `paso`, o solo el tramo si es una cadena `a && b && c`.
+- `poner_plantillas` (l. 229) — Copia a la base lo propio de ella: `CLAUDE.md`, `LEEME-BASE.md`, `qa-all.sh`, `ci.yml`, la muestra, el renombrador y el buscador de restos.
+- `vaciar_google` (l. 247) — Deja `site/google.config.json` sin identificadores (ni el archivo de verificación de Search Console de la marca original).
+- `ejecutar` (l. 256) — Ejecuta un comando dentro de `out`, imprime sus últimas líneas y devuelve el código de salida.
+- `datos_reales` (l. 264) — Cadenas de contacto REALES de la empresa (dirección, teléfono, correos, razón social) leídas del `meta.json` original, para rastrearlas en la base.
+- `recoge` (l. 270) — Añade a `cadenas` todos los textos (de 6 o más caracteres) de un valor JSON anidado.
+- `buscar_restos` (l. 287) — Rastrea en `out` restos de la marca, de los identificadores de Google y de los datos de contacto reales de Torivac; devuelve {archivo: nº de líneas}.
+- `empaquetar` (l. 304) — Comprime `out` (sin dist ni node_modules) en un .zip con la carpeta raíz `base-web/`.
+- `main` (l. 315) — Punto de entrada: copia, neutraliza, genera la muestra, compila, regenera índices, rastrea restos y (opcional) empaqueta.
 
 ### `make_ficha_fonts.py`
 

@@ -7,12 +7,12 @@ Qué hace (solo con lo que el repositorio ya versiona; nunca toca el original):
   1. Copia los archivos versionados (`git ls-files`) menos los que son de Torivac (EXCLUIR_*): datos en bruto y analizados, catálogo real, fotos,
      dibujos, herramientas de extracción de WordPress, documentos de historia y pruebas ligadas a esos datos.
   2. Neutraliza la marca en el texto de lo que se queda (REEMPLAZOS): Torivac → MarcaEjemplo, grupotorivac.com → ejemplo-marca.test, etc.
-     `docs/ARCHIVO-MAESTRO.md` NO se toca: es el manual y cuenta el caso de Torivac como referencia.
+     `docs/ARCHIVO-MAESTRO.md` no se reescribe: es el manual y cuenta el caso de Torivac como referencia (solo se cambian sus IDs de Google reales por otros de ejemplo).
   2b. Cambia por texto genérico las descripciones del sector que están dentro del código (DESCRIPCIONES: cabecera de llms.txt e instrucciones de la IA de precios).
   3. Crea el catálogo de ejemplo (`base/generar_muestra.py`) y las imágenes de relleno (logo, favicon, aspecto «Original»).
   4. Pone `CLAUDE.md` y `LEEME-BASE.md` (`base/plantillas/`), la herramienta `base/renombrar_marca.py` y versiones de `scripts/qa-all.sh` y `ci/ci.yml` sin los pasos de las pruebas excluidas.
   5. Compila (para regenerar lo que sale del catálogo), regenera los índices y rastrea restos de marca (informe al final).
-Funciones: archivos_del_repo · excluido · es_texto · _dominio · neutralizar · copiar_proyecto · aplicar_descripciones · imagenes_de_relleno · cita_excluido · filtrar_pasos · poner_plantillas · vaciar_google · ejecutar · datos_reales · buscar_restos · empaquetar · main
+Funciones: archivos_del_repo · excluido · es_texto · _dominio · neutralizar · solo_ids · copiar_proyecto · aplicar_descripciones · imagenes_de_relleno · cita_excluido · filtrar_pasos · poner_plantillas · vaciar_google · ejecutar · datos_reales · buscar_restos · empaquetar · main
 """
 import argparse
 import re
@@ -52,7 +52,7 @@ EXCLUIR_SCRIPTS = [
     "scripts/qa-quote.mjs", "scripts/qa-art.mjs", "scripts/qa-theme.mjs", "scripts/qa-shop.mjs", "scripts/smoke-admin.mjs", "scripts/qa-tarifa.mjs", "scripts/qa-newcontent-panel.mjs", "scripts/qa-admin-live.mjs",
 ]
 EXCLUIR = EXCLUIR_DATOS + EXCLUIR_DOCS + EXCLUIR_SCRIPTS
-SIN_TOCAR = ["docs/ARCHIVO-MAESTRO.md"]   # se copian tal cual (el manual cuenta el caso de Torivac)
+SIN_TOCAR = ["docs/ARCHIVO-MAESTRO.md"]   # se copian tal cual, salvo los IDs de Google reales (el manual cuenta el caso de Torivac)
 
 # Sustituciones de marca, EN ESTE ORDEN (primero lo largo). Se aplican a todo el texto de lo que viaja salvo SIN_TOCAR.
 REEMPLAZOS = [
@@ -68,6 +68,8 @@ REEMPLAZOS = [
     ("torivac", "marcaejemplo"),
 ]
 # Dominios de la empresa en cualquier forma: grupotorivac.com, torivac.com, TORIVAC.COM y dentro de expresiones regulares (torivac\\.com)
+# Identificadores de Google reales de Torivac: en los documentos que se copian sin tocar (SIN_TOCAR) solo se cambian estos, por otros de ejemplo.
+IDS_GOOGLE = [("G-5BG07HV4XF", "G-AAAAAAAAAA"), ("G-QXLKHV4Y7X", "G-BBBBBBBBBB"), ("G-CNRZ2QZ0R4", "G-CCCCCCCCCC"), ("AW-17077908357", "AW-123456789"), ("GTM-K93FKL89", "GTM-XXXXXXX")]
 DOMINIO = re.compile(r"(?:grupo)?torivac(\\?\.)com", re.I)
 # Textos del SECTOR de origen metidos a mano en el código (descripción de la empresa y ejemplos de la IA de precios).
 # Se sustituyen por texto genérico DESPUÉS de neutralizar la marca (por eso los originales ya llevan las formas neutras: GTM-XXXXXXX, MarcaEjemplo). Cada entrada: (archivo, original, nuevo). Si el original ya no existe,
@@ -136,6 +138,13 @@ def neutralizar(texto):
     return texto
 
 
+def solo_ids(texto):
+    """Cambia en un documento que se copia sin tocar solo los identificadores de Google reales (IDS_GOOGLE) por otros de ejemplo."""
+    for a, b in IDS_GOOGLE:
+        texto = texto.replace(a, b)
+    return texto
+
+
 def copiar_proyecto(out):
     """Copia lo versionado que no es de Torivac a `out`, neutralizando la marca en el texto. Devuelve (copiados, excluidos)."""
     n_ok = n_ex = 0
@@ -145,7 +154,9 @@ def copiar_proyecto(out):
             continue
         src, dst = ROOT / rel, out / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if rel not in SIN_TOCAR and es_texto(src):
+        if rel in SIN_TOCAR and es_texto(src):
+            dst.write_text(solo_ids(src.read_text(encoding="utf-8")), encoding="utf-8")
+        elif es_texto(src):
             dst.write_text(neutralizar(src.read_text(encoding="utf-8")), encoding="utf-8")
             dst.chmod(src.stat().st_mode)
         else:
