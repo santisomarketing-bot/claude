@@ -17,6 +17,7 @@ import { THEMES, themeBootJs } from './lib/themes.mjs';
 import { plainTextScript, blogMarkdownScript } from './lib/shared-client.mjs';
 import { applyApproved } from './lib/proposals-apply.mjs';
 import { applyTerminology, applyPathFixes } from './lib/terminology.mjs';
+import { applyStructure } from './lib/structure.mjs';
 import { applyProductImages } from './lib/product-images.mjs';
 import { dropBuilderLabels } from './lib/outline.mjs';
 import { loadNewContent, applyNewContent } from './lib/newcontent.mjs';
@@ -134,6 +135,13 @@ for (const o of jl('content-overrides.json', { overrides: [] }).overrides) {
   console.log(`[SEMÁNTICA] ${rep.applied.length} regla(s), ${rep.applied.reduce((n, a) => n + a.hits, 0)} cambio(s)`);
   for (const m of rep.missing) console.warn(`[SEMÁNTICA] sin efecto: ${m.rule} · «${m.from}»`);
 }
+// [ESTRUCTURA-TEXTOS] nombres y textos que cambian al separar o mover categorías (data/catalog/estructura.curated.json › texts): mismo motor y formato que la terminología. La estructura en sí (movimientos y desasignados) se aplica más abajo, antes de construir el árbol.
+const estructura = jl('estructura.curated.json', {});
+{
+  const rep = applyTerminology({ rules: estructura.texts || [], products, categories: [...byId.values()], pages });
+  console.log(`[ESTRUCTURA] textos: ${rep.applied.length} regla(s), ${rep.applied.reduce((n, a) => n + a.hits, 0)} sustitución(es)`);
+  for (const m of rep.missing) console.warn(`[ESTRUCTURA] sin efecto: ${m.rule} · «${m.from}»`);
+}
 // [LIMPIEZA] restos del maquetador de la web original («Columna izquierda», «Columna derecha»): no son contenido y salían tal cual en 3 fichas × 4 idiomas. Ver site/lib/outline.mjs
 {
   const n = dropBuilderLabels({ products, categories: [...byId.values()], pages });
@@ -154,10 +162,18 @@ for (const o of jl('content-overrides.json', { overrides: [] }).overrides) {
 //   Va DESPUÉS de las propuestas aprobadas (que localizan categorías por su ruta original) y ANTES de construir el árbol, de modo que menú, sitemap, hreflang y llms.txt ya usan la ruta nueva.
 const pathRedirects = [];
 {
-  const rep = applyPathFixes({ rules: jl('terminology.curated.json', { paths: [] }).paths || [], products, categories: [...byId.values()], pages });
+  const rep = applyPathFixes({ rules: [...(jl('terminology.curated.json', { paths: [] }).paths || []), ...(estructura.paths || [])], products, categories: [...byId.values()], pages });
   pathRedirects.push(...rep.redirects);
   console.log(`[URL] ${rep.redirects.length} URL(s) renombrada(s) con 301 · ${rep.links} enlace(s) interno(s) actualizado(s)`);
   for (const m of rep.missing) console.warn(`[URL] sin efecto: ${m.rule} · «${m.from}»`);
+}
+// [ESTRUCTURA] mover categorías de padre y quitar fichas de categorías (data/catalog/estructura.curated.json › moves, unassign). Va DESPUÉS de las URL (que ya tienen su ruta nueva y su 301) y ANTES del árbol:
+//   el menú, las rutas de navegación, los listados, el sitemap y los datos estructurados salen ya con la estructura nueva. Una referencia que no existe, un ciclo o una ficha sin categoría paran la compilación.
+{
+  const rep = applyStructure({ moves: estructura.moves || [], unassign: estructura.unassign || [], categories: [...byId.values()], products });
+  console.log(`[ESTRUCTURA] ${rep.applied.length} cambio(s) de estructura`);
+  for (const m of rep.missing) console.warn(`[ESTRUCTURA] sin efecto: ${m.rule} · ${m.from}`);
+  if (rep.problems.length) { console.error('✗ data/catalog/estructura.curated.json:\n  - ' + rep.problems.join('\n  - ')); process.exit(2); }
 }
 const nodes = new Map();
 for (const c of byId.values()) {
@@ -443,6 +459,8 @@ for (const lang of LANGS) {
   const g = TPL.cookiePage(ctx, title);
   emit(cp, TPL.layout(ctx, { title: `${title} · Torivac`, description: g.description, template: 'page', hero: g.hero, body: g.body, alts: Object.fromEntries(LANGS.filter((l) => site.cookies[l]).map((l) => [l, site.cookies[l]])), crumbs: [crumbHome(lang), { name: title, path: cp }] }));
 }
+// Cadenas de redirección: si el destino de una redirección es a su vez otra redirección (p. ej. una categoría renombrada cuyo único producto es su destino), la antigua va directa al final: un solo salto.
+for (const [from, to] of aliases) { let fin = to; for (let n = 0; aliases.has(fin) && aliases.get(fin) !== fin && n < 10; n++) fin = aliases.get(fin); if (fin !== from) aliases.set(from, fin); }
 // redirecciones de rutas fusionadas / sustituidas
 for (const [from, to] of aliases) {
   if (!from.endsWith('/')) continue;

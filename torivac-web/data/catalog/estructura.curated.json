@@ -1,0 +1,259 @@
+{
+ "_doc": "Cambios de ESTRUCTURA del catálogo (21 dic 2026): se aplican en memoria al compilar (site/lib/structure.mjs) y se revierten borrando la regla; los JSON de data/catalog no se tocan. `moves` cambia el padre de una categoría (0 = principal), `unassign` quita una categoría de una ficha, `texts` usa el mismo motor y formato que terminology/wording (nombres y textos) y `paths` el de las URL renombradas (site/lib/terminology.mjs › applyPathFixes: la ruta nueva sale en menú, sitemap, hreflang y enlaces, y la antigua queda como redirección 301). Caso actual: «Resistencias | Bancos de carga» se separa en «Resistencias» y «Bancos de carga». Prueba: scripts/test-estructura.mjs. Ojo: en la compilación «Original» (la de producción) una categoría hoja con UN solo producto redirige a ese producto, como la web actual.",
+ "moves": [
+  {
+   "category": 93,
+   "parent": 0,
+   "why": "«Resistencias | Bancos de carga» juntaba dos tipos de producto. Bancos de carga pasa a categoría principal (reunión con el cliente, 21 dic 2026)."
+  }
+ ],
+ "unassign": [
+  {
+   "product": 964,
+   "categories": [
+    88
+   ],
+   "why": "La ficha «Resistencias – Banco de carga» solo debe colgar de Bancos de carga; con las dos, su ruta de navegación seguiría diciendo Resistencias."
+  }
+ ],
+ "texts": [
+  {
+   "scope": "category",
+   "id": 88,
+   "lang": "es",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Resistencias | Bancos de carga",
+     "Resistencias"
+    ]
+   ],
+   "why": "La madre ya no incluye los bancos de carga: se llama solo «Resistencias»."
+  },
+  {
+   "scope": "page",
+   "path": "/productos/",
+   "lang": "es",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "Resistencias | Bancos de carga (7)",
+     "Resistencias (6)"
+    ]
+   ],
+   "why": "Tarjeta de la página de productos: sin los bancos de carga quedan 6 productos."
+  },
+  {
+   "scope": "category",
+   "id": 88,
+   "lang": "en",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Resistors : Load banks",
+     "Resistors"
+    ]
+   ],
+   "why": "La madre ya no incluye los bancos de carga: se llama solo «Resistors»."
+  },
+  {
+   "scope": "page",
+   "path": "/en/torivac-products/",
+   "lang": "en",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "Resistors : Load banks (7)",
+     "Resistors (6)"
+    ]
+   ],
+   "why": "Tarjeta de la página de productos: sin los bancos de carga quedan 6 productos."
+  },
+  {
+   "scope": "category",
+   "id": 88,
+   "lang": "fr",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Résistances : bancs de charge",
+     "Résistances"
+    ]
+   ],
+   "why": "La madre ya no incluye los bancos de carga: se llama solo «Résistances»."
+  },
+  {
+   "scope": "page",
+   "path": "/fr/produits-torivac/",
+   "lang": "fr",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "Résistances : bancs de charge (7)",
+     "Résistances (6)"
+    ]
+   ],
+   "why": "Tarjeta de la página de productos: sin los bancos de carga quedan 6 productos."
+  },
+  {
+   "scope": "category",
+   "id": 88,
+   "lang": "de",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Widerstände : Lastbänke",
+     "Widerstände"
+    ]
+   ],
+   "why": "La madre ya no incluye los bancos de carga: se llama solo «Widerstände»."
+  },
+  {
+   "scope": "page",
+   "path": "/de/torivac-produkte/",
+   "lang": "de",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "Widerstände : Lastbänke (7)",
+     "Widerstände (6)"
+    ]
+   ],
+   "why": "Tarjeta de la página de productos: sin los bancos de carga quedan 6 productos."
+  }
+ ],
+ "paths": [
+  {
+   "scope": "category",
+   "ids": [
+    93
+   ],
+   "lang": "es",
+   "pairs": [
+    [
+     "/resistencias/bancos-de-carga/",
+     "/bancos-de-carga/"
+    ]
+   ],
+   "why": "Bancos de carga deja de colgar de /resistencias/."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    93
+   ],
+   "lang": "en",
+   "pairs": [
+    [
+     "resistors-load-banks/load-banks",
+     "load-banks"
+    ]
+   ],
+   "why": "Bancos de carga deja de colgar de la categoría madre."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    88,
+    90,
+    92,
+    94,
+    95,
+    120,
+    444
+   ],
+   "lang": "en",
+   "pairs": [
+    [
+     "resistors-load-banks",
+     "resistors"
+    ]
+   ],
+   "why": "La URL de Resistencias (y la de sus 6 subcategorías) ya no lleva «bancos de carga»."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    93
+   ],
+   "lang": "fr",
+   "pairs": [
+    [
+     "resistances-bancs-de-charge/bancs-de-charge",
+     "bancs-de-charge"
+    ]
+   ],
+   "why": "Bancos de carga deja de colgar de la categoría madre."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    88,
+    90,
+    92,
+    94,
+    95,
+    120,
+    444
+   ],
+   "lang": "fr",
+   "pairs": [
+    [
+     "resistances-bancs-de-charge",
+     "resistances"
+    ]
+   ],
+   "why": "La URL de Resistencias (y la de sus 6 subcategorías) ya no lleva «bancos de carga»."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    93
+   ],
+   "lang": "de",
+   "pairs": [
+    [
+     "widerstande-lastbanke/ladebanke",
+     "ladebanke"
+    ]
+   ],
+   "why": "Bancos de carga deja de colgar de la categoría madre."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    88,
+    90,
+    92,
+    94,
+    95,
+    120,
+    444
+   ],
+   "lang": "de",
+   "pairs": [
+    [
+     "widerstande-lastbanke",
+     "widerstande"
+    ]
+   ],
+   "why": "La URL de Resistencias (y la de sus 6 subcategorías) ya no lleva «bancos de carga»."
+  }
+ ]
+}

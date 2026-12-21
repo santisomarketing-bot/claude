@@ -36,6 +36,7 @@ jobs:
           node scripts/test-proposals.mjs
           node scripts/test-terminology.mjs
           node scripts/test-wording.mjs
+          node scripts/test-estructura.mjs
           node scripts/test-outline.mjs
           node scripts/test-product-images.mjs
           node scripts/audit_i18n.mjs --check

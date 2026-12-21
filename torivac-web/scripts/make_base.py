@@ -45,7 +45,7 @@ EXCLUIR_SCRIPTS = [
     "scripts/link_pdfs.py", "scripts/contrast_pdfs.py", "scripts/web_vs_pdf.py", "scripts/extract_drawings.py", "scripts/pdf_jobs.py", "scripts/restore_pdfs.py",
     "scripts/legal_proposals.py", "scripts/plan2027_proposals.py", "scripts/lib/voltage.py",
     # pruebas atadas a los datos, la redacción o los PDF de Torivac
-    "scripts/test-terminology.mjs", "scripts/test-wording.mjs", "scripts/test-outline.mjs", "scripts/test-proposals.mjs", "scripts/test-restore-pdfs.py",
+    "scripts/test-terminology.mjs", "scripts/test-wording.mjs", "scripts/test-outline.mjs", "scripts/test-estructura.mjs", "scripts/test-proposals.mjs", "scripts/test-restore-pdfs.py",
     "workers/api/test/security-sheets.test.js",   # necesita 40 referencias del catálogo real (la muestra tiene 5): se rehace con el catálogo de la marca nueva
     "scripts/qa-drawings.mjs", "scripts/capturas.mjs", "scripts/screenshots.mjs",
     # pruebas de navegador que miran productos, categorías, páginas o códigos concretos del catálogo real (la base las pierde; se rehacen con el catálogo nuevo)
