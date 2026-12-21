@@ -8,6 +8,12 @@
 //   unassign: [{ product, categories:[…], why }] quita esas categorías de la ficha (la ficha debe quedarse al menos con una)
 //   problems: referencias que no existen, ciclos o una ficha sin categoría: la compilación se detiene (saldría una web rota).
 //   missing:  reglas que ya no tienen efecto (la categoría ya está en ese padre, el producto ya no está en esa categoría): se avisan para que la regla no se pudra en silencio.
+//
+//   applyLayout({ rules, layout }) → { applied, missing, problems }   (solo aspecto «Original»)
+//     «Original» enseña las categorías en el ORDEN de la web actual (data/catalog/original-layout.json: `shop` = tarjetas de la página de Productos, `panel` = menú flotante, `sub[padre]` = subcategorías
+//     de cada categoría) y SOLO enseña las que están en esa lista. Una categoría nueva no está: existe pero no se ve. Estas reglas la colocan sin tocar el archivo:
+//       {list:'shop'|'panel', insert:<id>, after:<id>}    la mete justo después de otra de la misma lista
+//       {list:'sub', parent:<id>, remove:<id>}            la saca de las subcategorías de su antiguo padre
 
 /** ¿Está `id` entre los antepasados de `start` (o es el propio `start`)? Sirve para no crear ciclos al mover una categoría bajo su descendiente. */
 function isAncestorOrSelf(id, start, byId) {
@@ -38,6 +44,31 @@ export function applyStructure({ moves = [], unassign = [], categories = [], pro
     if (!resto.length) { problems.push(`desasignar: «${p.name?.es}» (${p.id}) se quedaría sin ninguna categoría`); continue; }
     p.category_ids = resto;
     applied.push({ rule: `product:${p.id}`, from: quitar, to: resto });
+  }
+  return { applied, missing, problems };
+}
+
+/** Coloca una categoría en las listas de orden de «Original» (`layout` = data/catalog/original-layout.json ya leído, que se modifica en memoria): insertar tras otra en `shop` o `panel`, y sacar de `sub[padre]`. */
+export function applyLayout({ rules = [], layout = {} }) {
+  const applied = [], missing = [], problems = [];
+  for (const r of rules) {
+    const tag = `layout:${r.list}:${r.insert ?? r.remove}`;
+    if (r.list === 'shop' || r.list === 'panel') {
+      const a = layout[r.list];
+      if (!Array.isArray(a)) { problems.push(`layout: «${r.list}» no es una lista del orden de «Original»`); continue; }
+      if (a.includes(r.insert)) { missing.push({ rule: tag, from: 'ya está en la lista' }); continue; }
+      const i = a.indexOf(r.after);
+      if (i < 0) { problems.push(`layout: ${r.list}: la categoría ${r.after} (la que va antes de la ${r.insert}) no está en la lista`); continue; }
+      a.splice(i + 1, 0, r.insert);
+      applied.push({ rule: tag, from: null, to: i + 1 });
+    } else if (r.list === 'sub') {
+      const a = (layout.sub || {})[String(r.parent)];
+      if (!Array.isArray(a)) { problems.push(`layout: sub: la categoría ${r.parent} no tiene lista de subcategorías`); continue; }
+      const i = a.indexOf(r.remove);
+      if (i < 0) { missing.push({ rule: tag, from: `no estaba en las subcategorías de ${r.parent}` }); continue; }
+      a.splice(i, 1);
+      applied.push({ rule: tag, from: i, to: null });
+    } else problems.push(`layout: lista «${r.list}» desconocida (shop, panel o sub)`);
   }
   return { applied, missing, problems };
 }

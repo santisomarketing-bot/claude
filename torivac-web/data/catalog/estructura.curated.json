@@ -1,5 +1,5 @@
 {
- "_doc": "Cambios de ESTRUCTURA del catálogo (21 dic 2026): se aplican en memoria al compilar (site/lib/structure.mjs) y se revierten borrando la regla; los JSON de data/catalog no se tocan. `moves` cambia el padre de una categoría (0 = principal), `unassign` quita una categoría de una ficha, `texts` usa el mismo motor y formato que terminology/wording (nombres y textos) y `paths` el de las URL renombradas (site/lib/terminology.mjs › applyPathFixes: la ruta nueva sale en menú, sitemap, hreflang y enlaces, y la antigua queda como redirección 301). Caso actual: «Resistencias | Bancos de carga» se separa en «Resistencias» y «Bancos de carga». Prueba: scripts/test-estructura.mjs. Ojo: en la compilación «Original» (la de producción) una categoría hoja con UN solo producto redirige a ese producto, como la web actual.",
+ "_doc": "Cambios de ESTRUCTURA del catálogo (21 dic 2026): se aplican en memoria al compilar (site/lib/structure.mjs) y se revierten borrando la regla; los JSON de data/catalog no se tocan. `moves` cambia el padre de una categoría (0 = principal), `unassign` quita una categoría de una ficha, `layout` coloca la categoría en el orden de «Original» (tarjetas de Productos, menú flotante y subcategorías; sin esto la categoría nueva existe pero no se ve), `texts` usa el mismo motor y formato que terminology/wording (nombres y textos) y `paths` el de las URL renombradas (site/lib/terminology.mjs › applyPathFixes: la ruta nueva sale en menú, sitemap, hreflang y enlaces, y la antigua queda como redirección 301). Caso actual: «Resistencias | Bancos de carga» se separa en «Resistencias» y «Bancos de carga». Prueba: scripts/test-estructura.mjs. Ojo: en la compilación «Original» (la de producción) una categoría hoja con UN solo producto redirige a ese producto, como la web actual.",
  "moves": [
   {
    "category": 93,
@@ -14,6 +14,26 @@
     88
    ],
    "why": "La ficha «Resistencias – Banco de carga» solo debe colgar de Bancos de carga; con las dos, su ruta de navegación seguiría diciendo Resistencias."
+  }
+ ],
+ "layout": [
+  {
+   "list": "shop",
+   "insert": 93,
+   "after": 88,
+   "why": "Bancos de carga pasa a ser categoría principal: sale junto a Resistencias. (tarjetas de la página de Productos)"
+  },
+  {
+   "list": "panel",
+   "insert": 93,
+   "after": 88,
+   "why": "Bancos de carga pasa a ser categoría principal: sale junto a Resistencias. (menú flotante)"
+  },
+  {
+   "list": "sub",
+   "parent": 88,
+   "remove": 93,
+   "why": "Ya no es subcategoría de Resistencias."
   }
  ],
  "texts": [

@@ -2,13 +2,14 @@
 // [TEST-ESTRUCTURA] Pruebas de los cambios de estructura del catálogo (site/lib/structure.mjs y data/catalog/estructura.curated.json): con datos sintéticos, mover una categoría de padre, quitar una
 // ficha de una categoría, y avisar de lo que ya no tiene efecto o rompería la web (padre inexistente, ciclo, ficha sin categoría); con el catálogo real y en el MISMO orden que la compilación (textos →
 // URL → estructura), «Resistencias | Bancos de carga» queda separada en «Resistencias» y «Bancos de carga»: nombres en los 4 idiomas, URL nuevas con una redirección 301 cada una (original → final), enlaces
-// internos al día, ninguna ruta repetida, cada ficha en su sitio y la ficha de los bancos de carga ya sin «Resistencias» en su ruta de navegación.
+// internos al día, ninguna ruta repetida, cada ficha en su sitio, la ficha de los bancos de carga ya sin «Resistencias» en su ruta de navegación y la categoría nueva colocada en el orden de
+// «Original» (tarjetas de Productos, menú flotante): sin eso existe pero no se ve.
 //   node scripts/test-estructura.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyTerminology, applyPathFixes } from '../site/lib/terminology.mjs';
-import { applyStructure } from '../site/lib/structure.mjs';
+import { applyStructure, applyLayout } from '../site/lib/structure.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CAT = path.join(ROOT, 'data', 'catalog');
@@ -41,10 +42,25 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error('  �
   ok(JSON.stringify(c.map((x) => x.parent)) === '[0,1,2,0]' && JSON.stringify(p[1].category_ids) === '[3]', 'y no cambia ningún dato');
 }
 
+// ── orden de «Original», con datos sintéticos
+{
+  /** Orden de «Original» de ejemplo: tarjetas (shop), menú (panel) y subcategorías de la 2. */
+  const lay = () => ({ shop: [1, 2, 3], panel: [3, 2, 1], sub: { 2: [7, 8] } });
+  let l = lay();
+  let r = applyLayout({ rules: [{ list: 'shop', insert: 9, after: 2 }, { list: 'panel', insert: 9, after: 3 }, { list: 'sub', parent: 2, remove: 7 }], layout: l });
+  ok(JSON.stringify(l.shop) === '[1,2,9,3]' && JSON.stringify(l.panel) === '[3,9,2,1]' && JSON.stringify(l.sub[2]) === '[8]', 'layout: inserta justo después de la indicada en cada lista y saca de las subcategorías');
+  ok(r.applied.length === 3 && r.missing.length === 0 && r.problems.length === 0, 'layout: cuenta lo aplicado y no avisa de nada');
+  r = applyLayout({ rules: [{ list: 'shop', insert: 9, after: 2 }, { list: 'sub', parent: 2, remove: 7 }], layout: l });
+  ok(r.applied.length === 0 && r.missing.length === 2 && r.problems.length === 0, 'layout: una regla ya aplicada se avisa como «sin efecto»');
+  l = lay();
+  r = applyLayout({ rules: [{ list: 'shop', insert: 9, after: 99 }, { list: 'otra', insert: 9, after: 1 }, { list: 'sub', parent: 5, remove: 1 }], layout: l });
+  ok(r.problems.length === 3 && JSON.stringify(l) === JSON.stringify(lay()), 'layout: rechaza la categoría de referencia que falta, la lista desconocida y el padre sin lista, sin tocar nada');
+}
+
 // ── con el catálogo real, en el orden de la compilación
 {
   const est = load('estructura.curated.json');
-  ok(est.moves?.length === 1 && est.unassign?.length === 1 && est.texts?.length === 8 && est.paths?.length === 7, 'el archivo trae 1 movimiento, 1 desasignado, 8 textos y 7 reglas de URL');
+  ok(est.moves?.length === 1 && est.unassign?.length === 1 && est.layout?.length === 3 && est.texts?.length === 8 && est.paths?.length === 7, 'el archivo trae 1 movimiento, 1 desasignado, 3 reglas de orden, 8 textos y 7 reglas de URL');
   const products = load('products.json'), categories = load('categories.json'), pages = load('pages.json');
   const before = clone({ products, categories, pages });
   const terms = load('terminology.curated.json');
@@ -86,6 +102,14 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error('  �
   ok(JSON.stringify(byId(products, 964).category_ids) === '[93]', 'la ficha 964 solo cuelga de Bancos de carga (su ruta de navegación ya no dice Resistencias)');
   const otros = products.filter((p) => p.id !== 964).every((p) => JSON.stringify(p.category_ids) === JSON.stringify(byId(before.products, p.id).category_ids));
   ok(otros, 'ninguna otra ficha cambia de categorías');
+  // 4) orden de «Original»: la categoría nueva sale junto a Resistencias
+  const lay = load('original-layout.json'), layBefore = clone(lay);
+  const L = applyLayout({ rules: est.layout, layout: lay });
+  ok(L.problems.length === 0 && L.missing.length === 0 && L.applied.length === 3, 'orden de «Original»: 3 cambios aplicados, sin avisos' + (L.problems.length ? ': ' + JSON.stringify(L.problems) : ''));
+  for (const k of ['shop', 'panel']) ok(lay[k][lay[k].indexOf(88) + 1] === 93 && lay[k].length === layBefore[k].length + 1 && lay[k].filter((x) => x === 93).length === 1, `orden de «Original»: ${k}: Bancos de carga va justo después de Resistencias, una sola vez`);
+  ok(!lay.sub['88'].includes(93) && lay.sub['88'].length === layBefore.sub['88'].length - 1, 'orden de «Original»: ya no es una subcategoría de Resistencias');
+  ok(JSON.stringify(Object.entries(lay.sub).filter(([k]) => k !== '88')) === JSON.stringify(Object.entries(layBefore.sub).filter(([k]) => k !== '88')), 'orden de «Original»: las subcategorías de las demás categorías no cambian');
+  ok(lay.shop.concat(lay.panel).every((id) => byId(categories, id)), 'orden de «Original»: todas las categorías de las listas existen');
   // lo demás del catálogo no se mueve
   const iguales = categories.filter((c) => ![88, 93].includes(c.id)).every((c) => c.parent === byId(before.categories, c.id).parent);
   ok(iguales, 'ninguna otra categoría cambia de padre');

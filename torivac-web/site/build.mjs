@@ -17,7 +17,7 @@ import { THEMES, themeBootJs } from './lib/themes.mjs';
 import { plainTextScript, blogMarkdownScript } from './lib/shared-client.mjs';
 import { applyApproved } from './lib/proposals-apply.mjs';
 import { applyTerminology, applyPathFixes } from './lib/terminology.mjs';
-import { applyStructure } from './lib/structure.mjs';
+import { applyStructure, applyLayout } from './lib/structure.mjs';
 import { applyProductImages } from './lib/product-images.mjs';
 import { dropBuilderLabels } from './lib/outline.mjs';
 import { loadNewContent, applyNewContent } from './lib/newcontent.mjs';
@@ -281,6 +281,11 @@ for (const c of flatVisible) c.firstProduct = prodIdsOf(c)[0];
 site.orderShop = []; site.orderPanel = []; site.orderSub = new Map(); site.leafProduct = new Map(); site.contactBlocks = {}; site.heroOf = new Map(); site.oSections = new Map();
 if (site.O) {
   const oLayout = jl('original-layout.json', { shop: [], panel: [], sub: {} });
+  // El orden de «Original» es el de la web actual; una categoría movida o nueva se coloca con data/catalog/estructura.curated.json › layout (si no, existe pero no se ve).
+  { const rep = applyLayout({ rules: estructura.layout || [], layout: oLayout });
+    console.log(`[ESTRUCTURA] ${rep.applied.length} cambio(s) en el orden de «Original»`);
+    for (const m of rep.missing) console.warn(`[ESTRUCTURA] sin efecto: ${m.rule} · ${m.from}`);
+    if (rep.problems.length) { console.error('✗ data/catalog/estructura.curated.json (layout):\n  - ' + rep.problems.join('\n  - ')); process.exit(2); } }
   // Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
   const pickCats = (ids) => ids.map(canon).filter((id, i, a) => a.indexOf(id) === i).map((id) => catById.get(id)).filter(Boolean);
   site.orderShop = pickCats(oLayout.shop); site.orderPanel = pickCats(oLayout.panel);
