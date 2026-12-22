@@ -51,6 +51,11 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error('  �
   let r = applyLayout({ rules: [{ list: 'shop', insert: 9, after: 2 }, { list: 'panel', insert: 9, after: 3 }, { list: 'sub', parent: 2, remove: 7 }], layout: l });
   ok(JSON.stringify(l.shop) === '[1,2,9,3]' && JSON.stringify(l.panel) === '[3,9,2,1]' && JSON.stringify(l.sub[2]) === '[8]', 'layout: inserta justo después de la indicada en cada lista y saca de las subcategorías');
   ok(r.applied.length === 3 && r.missing.length === 0 && r.problems.length === 0, 'layout: cuenta lo aplicado y no avisa de nada');
+  r = applyLayout({ rules: [{ list: 'shop', insert: 1, after: 3, move: true }], layout: l });
+  ok(JSON.stringify(l.shop) === '[2,9,3,1]' && r.applied.length === 1 && r.problems.length === 0, 'layout: con move una categoría que ya estaba se cambia de sitio (una sola vez en la lista)');
+  r = applyLayout({ rules: [{ list: 'shop', insert: 1, after: 3, move: true }, { list: 'shop', insert: 2, after: 3 }], layout: l });
+  ok(r.applied.length === 0 && r.missing.length === 2 && JSON.stringify(l.shop) === '[2,9,3,1]', 'layout: un move ya hecho, o una categoría que ya está sin move, se avisan como «sin efecto»');
+  l = lay(); applyLayout({ rules: [{ list: 'shop', insert: 9, after: 2 }, { list: 'panel', insert: 9, after: 3 }, { list: 'sub', parent: 2, remove: 7 }], layout: l });
   r = applyLayout({ rules: [{ list: 'shop', insert: 9, after: 2 }, { list: 'sub', parent: 2, remove: 7 }], layout: l });
   ok(r.applied.length === 0 && r.missing.length === 2 && r.problems.length === 0, 'layout: una regla ya aplicada se avisa como «sin efecto»');
   l = lay();
@@ -84,7 +89,7 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error('  �
 // ── con el catálogo real, en el orden de la compilación
 {
   const est = load('estructura.curated.json');
-  ok(est.moves?.length === 2 && est.unassign?.length === 2 && est.images?.length === 2 && est.heroes?.length === 1 && est.layout?.length === 6 && est.texts?.length === 20 && est.paths?.length === 11, 'el archivo trae 2 movimientos, 2 desasignados, 2 fotos de tarjeta, 1 foto grande, 6 reglas de orden, 20 textos y 11 reglas de URL');
+  ok(est.moves?.length === 2 && est.unassign?.length === 2 && est.images?.length === 2 && est.heroes?.length === 1 && est.layout?.length === 7 && est.texts?.length === 20 && est.paths?.length === 11, 'el archivo trae 2 movimientos, 2 desasignados, 2 fotos de tarjeta, 1 foto grande, 7 reglas de orden, 20 textos y 11 reglas de URL');
   const products = load('products.json'), categories = load('categories.json'), pages = load('pages.json');
   const before = clone({ products, categories, pages });
   const terms = load('terminology.curated.json');
@@ -138,9 +143,9 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error('  �
   // 4) orden de «Original»: la categoría nueva sale junto a Resistencias
   const lay = load('original-layout.json'), layBefore = clone(lay);
   const L = applyLayout({ rules: est.layout, layout: lay });
-  ok(L.problems.length === 0 && L.missing.length === 0 && L.applied.length === 6, 'orden de «Original»: 6 cambios aplicados, sin avisos' + (L.problems.length ? ': ' + JSON.stringify(L.problems) : ''));
-  for (const k of ['shop', 'panel']) ok(lay[k][lay[k].indexOf(88) + 1] === 93 && lay[k].length === layBefore[k].length + 2 && lay[k].filter((x) => x === 93).length === 1, `orden de «Original»: ${k}: Bancos de carga va justo después de Resistencias, una sola vez`);
-  ok(lay.shop[lay.shop.indexOf(88) - 1] === 95 && lay.panel[lay.panel.indexOf(88) - 1] === 95 && lay.shop.filter((x) => x === 95).length === 1 && lay.panel.filter((x) => x === 95).length === 1, 'orden de «Original»: Resistencias de puesta a tierra va justo antes de Resistencias, una sola vez');
+  ok(L.problems.length === 0 && L.missing.length === 0 && L.applied.length === 7, 'orden de «Original»: 7 cambios aplicados, sin avisos' + (L.problems.length ? ': ' + JSON.stringify(L.problems) : ''));
+  ok(JSON.stringify(lay.shop.slice(lay.shop.indexOf(122), lay.shop.indexOf(122) + 5)) === '[122,95,93,88,22]' && lay.shop.length === layBefore.shop.length + 2 && [95, 93, 88].every((id) => lay.shop.filter((x) => x === id).length === 1), 'orden de «Original»: en Productos, tras «Reostatos y potenciómetros bobinados» van Resistencias de puesta a tierra, Bancos de carga y Resistencias, cada una una sola vez');
+  ok(lay.panel[lay.panel.indexOf(88) + 1] === 93 && lay.panel[lay.panel.indexOf(88) - 1] === 95 && lay.panel.length === layBefore.panel.length + 2 && [95, 93, 88].every((id) => lay.panel.filter((x) => x === id).length === 1), 'orden de «Original»: en el menú flotante, puesta a tierra, Resistencias y Bancos de carga siguen juntas');
   ok(!lay.sub['88'].includes(93) && !lay.sub['88'].includes(95) && lay.sub['88'].length === layBefore.sub['88'].length - 2, 'orden de «Original»: ya no son subcategorías de Resistencias');
   ok(JSON.stringify(Object.entries(lay.sub).filter(([k]) => k !== '88')) === JSON.stringify(Object.entries(layBefore.sub).filter(([k]) => k !== '88')), 'orden de «Original»: las subcategorías de las demás categorías no cambian');
   ok(lay.shop.concat(lay.panel).every((id) => byId(categories, id)), 'orden de «Original»: todas las categorías de las listas existen');

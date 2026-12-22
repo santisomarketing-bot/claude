@@ -230,6 +230,38 @@ function test_qt_put_change_line_reference()
     T::same(401, qt_call('PUT', "/orders/$n", ['rev' => 3, 'lines' => [['ref' => 'TT0020210', 'qty' => 12]]])->status, 'sin sesión: 401');
 }
 
+/** 2b · Referencia manual (`label`): se guarda sin tocar el artículo ni el precio, se conserva si no se manda, se quita con null/vacía/igual a ref, y lo que no vale se rechaza sin cambiar el registro. */
+function test_qt_put_manual_label()
+{
+    $s = qt_setup();
+    $n = $s['n'][0];
+    $h = bearer($s['mgr']);
+    $before = qt_rec($n);
+    $l0 = ['ref' => $before['lines'][0]['ref'], 'qty' => $before['lines'][0]['qty']];
+    $l1 = ['ref' => $before['lines'][1]['ref'], 'qty' => $before['lines'][1]['qty']];
+    $r = qt_call('PUT', "/orders/$n", ['rev' => 0, 'lines' => [$l0 + ['label' => '  P866-1000VA-ESP  '], $l1]], $h);
+    T::same(200, $r->status, 'una referencia manual es una edición normal');
+    $o = $r->body['order'];
+    T::same([$l0['ref'], 'P866-1000VA-ESP', $before['lines'][0]['unit']], [$o['lines'][0]['ref'], $o['lines'][0]['label'], $o['lines'][0]['unit']], 'se guarda recortada; el artículo y el precio no cambian');
+    T::same(false, isset($o['lines'][1]['label']), 'la otra línea no lleva referencia manual');
+    $o = qt_call('PUT', "/orders/$n", ['rev' => 1, 'quoteNote' => 'x', 'lines' => [$l0, $l1]], $h)->body['order'];
+    T::same('P866-1000VA-ESP', $o['lines'][0]['label'] ?? null, 'sin label en el cuerpo se conserva la que tenía');
+    $rev = 2;
+    foreach ([null, '   ', $l0['ref']] as $v) {
+        $o = qt_call('PUT', "/orders/$n", ['rev' => $rev++, 'lines' => [$l0 + ['label' => 'Otra'], $l1]], $h)->body['order'];
+        T::same('Otra', $o['lines'][0]['label'] ?? null, 'se pone otra');
+        $o = qt_call('PUT', "/orders/$n", ['rev' => $rev++, 'lines' => [$l0 + ['label' => $v], $l1]], $h)->body['order'];
+        T::same(false, isset($o['lines'][0]['label']), 'la quita: ' . json_encode($v));
+    }
+    $disk = qt_rec($n);
+    foreach ([['<b>x</b>', 'plain_text'], [str_repeat('x', 61), 'too_long'], [5, null], [['a'], null]] as [$label, $code]) {
+        $x = qt_call('PUT', "/orders/$n", ['rev' => $rev, 'lines' => [$l0 + ['label' => $label], $l1]], $h);
+        T::same(400, $x->status, 'rechaza ' . json_encode($label));
+        if ($code !== null) T::same($code, $x->body['code'] ?? null, 'código ' . $code);
+    }
+    T::same($disk, qt_rec($n), 'y no cambia nada del registro');
+}
+
 /** 3 · original se guarda una sola vez; rev sube de uno en uno; history crece y se corta en 50 (se descartan las más antiguas). */
 function test_qt_put_original_once_and_history_capped_at_50()
 {
@@ -495,6 +527,15 @@ function test_qt_quote_mail_escapes_everything()
     foreach (['&lt;script&gt;alert(1)&lt;/script&gt;<br>', '&lt;img src=x onerror=1&gt;', '&lt;i&gt;nombre&lt;/i&gt;', 'línea &quot;2&quot;', '—'] as $good) T::true(strpos($m['html'], $good) !== false, "el HTML lleva «{$good}»");
     T::same('Torivac · presupuesto TV-20261028-0001', $m['subject'], 'asunto fijo');
     T::true(strpos($m['text'], '1 línea(s) «A consultar» no incluidas en el total') !== false, 'aviso de líneas a consultar');
+}
+
+/** 4b · Mail::quoteMail enseña la referencia manual (`label`) en lugar de `ref`, escapada, y el artículo sigue siendo el del catálogo. */
+function test_qt_quote_mail_uses_manual_label()
+{
+    fresh();
+    $m = Mail::quoteMail(['number' => 'TV-20261028-0001', 'lang' => 'es', 'lines' => [['ref' => 'R1', 'label' => '<b>P866-ESP</b>', 'qty' => 2, 'unit' => 10.0, 'total' => 20.0], ['ref' => 'R2', 'qty' => 1, 'unit' => 5.0, 'total' => 5.0]], 'total' => 25.0, 'unpriced' => 0], ['R1' => ['n' => 'Artículo uno'], 'R2' => ['n' => 'Artículo dos']]);
+    T::true(strpos($m['html'], '&lt;b&gt;P866-ESP&lt;/b&gt;') !== false && strpos($m['html'], '<b>P866-ESP') === false, 'sale la manual, escapada en el HTML');
+    T::true(strpos($m['text'], "<b>P866-ESP</b>\tArtículo uno") !== false && strpos($m['text'], "R1\t") === false && strpos($m['text'], "R2\tArtículo dos") !== false, 'en texto: manual con el artículo del catálogo; la otra línea con su ref');
 }
 
 /** 4 · Topes: 20 por hora y persona (la 21.ª es 429 sin enviar), por persona y no global, la ventana se renueva, 150 al día en total (configurable, 0 = ninguno). */

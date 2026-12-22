@@ -507,10 +507,11 @@ final class Mail
         if ($message !== '') { $lines[] = $q['message'] . ':'; $lines[] = $message; $lines[] = ''; }
         foreach ((array) ($d['lines'] ?? []) as $l) {
             $ref = (string) ($l['ref'] ?? '');
+            $shown = isset($l['label']) && is_string($l['label']) && $l['label'] !== '' ? $l['label'] : $ref;          // referencia escrita a mano si la hay
             $name = (string) ($items[$ref]['n'] ?? '');
             $qty = (int) ($l['qty'] ?? 0);
-            $rows .= '<tr><td style="font-family:monospace">' . $e($ref) . '</td><td>' . $e($name) . '</td><td style="text-align:right">' . $qty . '</td><td style="text-align:right">' . $e(self::money($l['unit'] ?? null, $lang)) . '</td><td style="text-align:right"><b>' . $e(self::money($l['total'] ?? null, $lang)) . '</b></td></tr>';
-            $lines[] = $ref . "\t" . $name . "\tx" . $qty . "\t" . self::money($l['total'] ?? null, $lang);
+            $rows .= '<tr><td style="font-family:monospace">' . $e($shown) . '</td><td>' . $e($name) . '</td><td style="text-align:right">' . $qty . '</td><td style="text-align:right">' . $e(self::money($l['unit'] ?? null, $lang)) . '</td><td style="text-align:right"><b>' . $e(self::money($l['total'] ?? null, $lang)) . '</b></td></tr>';
+            $lines[] = $shown . "\t" . $name . "\tx" . $qty . "\t" . self::money($l['total'] ?? null, $lang);
         }
         $unpriced = !empty($d['unpriced']) ? str_replace('{n}', (string) (int) $d['unpriced'], $c['unpriced']) : '';
         $lines[] = '';

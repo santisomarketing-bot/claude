@@ -15,7 +15,7 @@
 //   applyHeroes({ rules, heroOf, categories, exists }) → { applied, missing, problems }
 //     rules: [{ category, hero: { file, w, h }, why }]   la foto grande que «Original» enseña junto al texto de la página de una categoría (site.heroOf)
 //
-//   applyLayout({ rules, layout }) → { applied, missing, problems }   (solo aspecto «Original»)
+//   applyLayout({ rules, layout }) → { applied, missing, problems }   (solo aspecto «Original»; con `move: true` una categoría que ya estaba en la lista se cambia de sitio en vez de avisar «ya está»)
 //     «Original» enseña las categorías en el ORDEN de la web actual (data/catalog/original-layout.json: `shop` = tarjetas de la página de Productos, `panel` = menú flotante, `sub[padre]` = subcategorías
 //     de cada categoría) y SOLO enseña las que están en esa lista. Una categoría nueva no está: existe pero no se ve. Estas reglas la colocan sin tocar el archivo:
 //       {list:'shop'|'panel', insert:<id>, after:<id>}    la mete justo después de otra de la misma lista
@@ -62,11 +62,14 @@ export function applyLayout({ rules = [], layout = {} }) {
     if (r.list === 'shop' || r.list === 'panel') {
       const a = layout[r.list];
       if (!Array.isArray(a)) { problems.push(`layout: «${r.list}» no es una lista del orden de «Original»`); continue; }
-      if (a.includes(r.insert)) { missing.push({ rule: tag, from: 'ya está en la lista' }); continue; }
+      const from = a.indexOf(r.insert);
+      if (from >= 0 && !r.move) { missing.push({ rule: tag, from: 'ya está en la lista' }); continue; }
+      if (from >= 0 && a.indexOf(r.after) >= 0 && a[a.indexOf(r.after) + 1] === r.insert) { missing.push({ rule: tag, from: 'ya está justo después de la indicada' }); continue; }
+      if (a.indexOf(r.after) < 0) { problems.push(`layout: ${r.list}: la categoría ${r.after} (la que va antes de la ${r.insert}) no está en la lista`); continue; }
+      if (from >= 0) a.splice(from, 1);                                                                     // «move»: se saca de donde estaba y se pone después de la indicada
       const i = a.indexOf(r.after);
-      if (i < 0) { problems.push(`layout: ${r.list}: la categoría ${r.after} (la que va antes de la ${r.insert}) no está en la lista`); continue; }
       a.splice(i + 1, 0, r.insert);
-      applied.push({ rule: tag, from: null, to: i + 1 });
+      applied.push({ rule: tag, from: from >= 0 ? from : null, to: i + 1 });
     } else if (r.list === 'sub') {
       const a = (layout.sub || {})[String(r.parent)];
       if (!Array.isArray(a)) { problems.push(`layout: sub: la categoría ${r.parent} no tiene lista de subcategorías`); continue; }

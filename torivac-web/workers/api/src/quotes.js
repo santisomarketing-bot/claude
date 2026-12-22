@@ -68,15 +68,16 @@ async function handleGet(env, who, number, { cors }) {
 function priceLines(edit, rec, prices, pct = null, base = { pct: 0, consult: false }) {
   const before = new Map(rec.lines.filter((l) => l && typeof l.ref === 'string').map((l) => [l.ref, l]));
   let total = 0, unpriced = 0, revalued = false;
-  const lines = edit.lines.map(({ ref, qty, price }) => {
+  const lines = edit.lines.map(({ ref, qty, price, label }) => {
     const prev = before.get(ref), keep = pct === null && price === undefined && prev && prev.qty === qty;
+    const shown = label === undefined ? (prev && typeof prev.label === 'string' ? prev.label : null) : label;                // referencia manual: ausente = la que tenía; null = quitarla
     let unit, t, manual = false;
     if (typeof price === 'number') { unit = price; manual = true; }
     else if (keep) { unit = prev.unit ?? null; manual = prev.manual === true; }
     else { unit = pct === null && base.consult ? null : unitPrice(prices, ref, qty, pct ?? base.pct); revalued = true; }
     t = keep ? (prev.total ?? null) : unit == null ? null : round2(unit * qty);
     if (t == null) unpriced++; else total += t;
-    return { ref, qty, unit, total: t, ...(manual ? { manual: true } : {}) };
+    return { ref, qty, unit, total: t, ...(manual ? { manual: true } : {}), ...(shown ? { label: shown } : {}) };
   });
   return { lines, total: round2(total), unpriced, revalued };
 }

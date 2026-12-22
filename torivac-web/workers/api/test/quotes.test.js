@@ -127,6 +127,32 @@ test('Presupuestos · PUT: cambiar la referencia de una línea la sustituye (no 
   const own = await q(env, duena, n, { method: 'PUT', body: edit(3, { lines: [{ ref: REF, qty: 2 }, { ref: REF2, qty: 3 }] }) }); assert.equal(own.status, 200); assert.equal((await own.json()).order.lines[0].ref, REF);
   assert.equal((await q(env, null, n, { method: 'PUT', body: edit(4) })).status, 401);
 });
+test('Presupuestos · PUT: la referencia manual (label) se guarda sin tocar el artículo ni el precio, se conserva si no se manda, se quita con null o vacía, y con etiquetas, demasiado larga o de otro tipo se rechaza', async () => {
+  const { env, jefa } = await setup(), n = await place(env), before = stored(env, n);
+  await setPrices(env, 70, 20);
+  const unit0 = before.lines[0].unit;
+  // texto libre: el artículo (ref) y el precio se quedan; el texto va en `label`
+  let r = await q(env, jefa, n, { method: 'PUT', body: edit(0, { lines: [{ ref: REF, qty: before.lines[0].qty, label: '  P866-1000VA-ESP  ' }, { ref: REF2, qty: before.lines[1].qty }] }) }); assert.equal(r.status, 200);
+  let o = (await r.json()).order;
+  assert.deepEqual([o.lines[0].ref, o.lines[0].label, o.lines[0].unit], [REF, 'P866-1000VA-ESP', unit0], 'la referencia manual se guarda recortada; el artículo y el precio no cambian');
+  assert.ok(!('label' in o.lines[1]), 'la otra línea no lleva referencia manual');
+  // sin `label` en el cuerpo se conserva (aunque cambie otra cosa de la edición)
+  o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(1, { quoteNote: 'x', lines: [{ ref: REF, qty: before.lines[0].qty }, { ref: REF2, qty: before.lines[1].qty }] }) })).json()).order;
+  assert.equal(o.lines[0].label, 'P866-1000VA-ESP', 'sin label en el cuerpo, se conserva la que tenía');
+  // null, vacía o igual a ref la quitan
+  for (const [i, v] of [[2, null], [4, '   '], [6, REF]]) {
+    o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(i, { lines: [{ ref: REF, qty: before.lines[0].qty, label: 'Otra' }, { ref: REF2, qty: before.lines[1].qty }] }) })).json()).order;
+    assert.equal(o.lines[0].label, 'Otra');
+    o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(i + 1, { lines: [{ ref: REF, qty: before.lines[0].qty, label: v }, { ref: REF2, qty: before.lines[1].qty }] }) })).json()).order;
+    assert.ok(!('label' in o.lines[0]), `label ${JSON.stringify(v)} la quita`);
+  }
+  // lo que no vale se rechaza y el registro no cambia
+  const rev = stored(env, n).rev, disk = stored(env, n);
+  for (const [label, code] of [['<b>x</b>', 'plain_text'], ['x'.repeat(61), 'too_long'], [5, undefined], [['a'], undefined]]) {
+    const x = await q(env, jefa, n, { method: 'PUT', body: edit(rev, { lines: [{ ref: REF, qty: before.lines[0].qty, label }, { ref: REF2, qty: before.lines[1].qty }] }) }); assert.equal(x.status, 400, JSON.stringify(label)); if (code) assert.equal((await x.json()).code, code);
+  }
+  assert.deepEqual(stored(env, n), disk, 'y el registro no cambia');
+});
 test('Presupuestos · PUT: customer y quoteNote son opcionales (si faltan se conservan); quoteNote "" la quita; el token maestro firma como «maestro»', async () => {
   const { env, jefa } = await setup(), n = await place(env), before = stored(env, n);
   let o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(0, { quoteNote: 'Entrega en 10 días' }) })).json()).order;
@@ -322,6 +348,12 @@ test('Presupuestos · quoteMail: texto fijo en es/en/fr/de, escapa mensaje y not
     assert.ok(!m.html.includes('<img') && !m.html.includes('<b>nota') && m.html.includes('&lt;img src=x onerror=alert(1)&gt;<br>linea 2') && m.html.includes('&lt;b&gt;nota&lt;/b&gt;'), lang);
   }
   const sinTodo = quoteMail({ ...base, lang: 'es', quoteNote: undefined, message: '' }, items); assert.ok(!sinTodo.html.includes('Nota del presupuesto')); assert.ok(quoteMail({ ...base, lang: 'es', demo: true }, items).html.includes('PRECIOS DE DEMOSTRACIÓN'));
+});
+test('Presupuestos · quoteMail: la referencia manual (label) sustituye a ref en el correo (escapada) y el artículo sigue siendo el del catálogo', () => {
+  const m = quoteMail({ number: 'TV-1', lang: 'es', lines: [{ ref: REF, label: '<b>P866-ESP</b>', qty: 2, unit: 10, total: 20 }, { ref: REF3, qty: 1, unit: 5, total: 5 }], total: 25, unpriced: 0 }, items);
+  assert.ok(m.html.includes('&lt;b&gt;P866-ESP&lt;/b&gt;') && !m.html.includes('<b>P866-ESP') && m.text.includes('<b>P866-ESP</b>\t'), 'sale la manual (escapada en HTML)');
+  assert.ok(!m.text.includes(REF + '\t') && m.text.includes(REF3 + '\t'), 'la línea sin manual sigue con su ref');
+  assert.ok(m.html.includes(items[REF].n.replace(/&/g, '&amp;')) || m.text.includes(items[REF].n), 'el artículo sigue siendo el del catálogo');
 });
 test('Presupuestos · parseEdit y parseSend: normalizan (minúsculas, sin repetidos, -0 → 0) y no aceptan nada que no sea del contrato', () => {
   const cat = { [REF]: { n: 'A' }, [REF2]: { n: 'B' } };

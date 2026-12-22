@@ -26,6 +26,8 @@ final class Quotes
     const MAX_LINES = 200;
     /** Longitud máxima de la nota del presupuesto (caracteres). */
     const NOTE_MAX = 1000;
+    /** Máximo de caracteres de la referencia escrita a mano en una línea (igual que en el Worker). */
+    const LABEL_MAX = 60;
     /** Longitud máxima del mensaje que acompaña a un reenvío (caracteres). */
     const MESSAGE_MAX = 1500;
     /** Anotaciones que conserva `history` (las más antiguas se descartan). */
@@ -167,6 +169,13 @@ final class Quotes
                 elseif ((is_int($p) || is_float($p)) && $p >= 0 && $p <= 10000000 && round($p, 4) == $p) { $line['mode'] = 'manual'; $line['price'] = (float) $p; }
                 else return ['error' => 'Precio no válido para ' . $ref];
             }
+            if (array_key_exists('label', $l)) {                                                                  // referencia escrita a mano: texto de una línea (≤ 60); null o vacía o igual a `ref` = quitarla
+                if ($l['label'] !== null && !is_string($l['label'])) return ['error' => 'Petición no válida'];
+                $r = $l['label'] === null ? ['ok' => true, 'text' => ''] : PlainText::check($l['label'], self::LABEL_MAX, false);
+                if (!$r['ok']) return $r['code'] === 'too_long' ? ['error' => 'La referencia es demasiado larga (máximo ' . self::LABEL_MAX . ' caracteres).', 'code' => 'too_long', 'field' => 'label'] : ['error' => 'La referencia manual de ' . $ref . ': escribe solo texto, sin etiquetas ni código.', 'code' => 'plain_text', 'field' => 'label'];
+                $t = trim((string) $r['text']);
+                $line['label'] = $t !== '' && $t !== $ref ? $t : null;
+            }
             $lines[] = $line;
         }
         $out['lines'] = $lines;
@@ -204,6 +213,7 @@ final class Quotes
             $ref = $l['ref'];
             $qty = $l['qty'];
             $before = $old[$ref] ?? null;
+            $label = array_key_exists('label', $l) ? $l['label'] : (is_array($before) && isset($before['label']) && is_string($before['label']) ? $before['label'] : null);   // referencia manual: ausente = la que tenía; null = quitarla
             if ($l['mode'] === 'manual') {
                 $unit = $l['price'];
                 $t = Util::round2($unit * $qty);
@@ -219,7 +229,7 @@ final class Quotes
                 $revalued = true;
             }
             if ($t === null) $unpriced++; else $total += $t;
-            $out[] = ['ref' => $ref, 'qty' => $qty, 'unit' => $unit, 'total' => $t] + ($manual ? ['manual' => true] : []);
+            $out[] = ['ref' => $ref, 'qty' => $qty, 'unit' => $unit, 'total' => $t] + ($manual ? ['manual' => true] : []) + ($label !== null && $label !== '' ? ['label' => $label] : []);
         }
         return [$out, Util::round2($total), $unpriced, $revalued];
     }

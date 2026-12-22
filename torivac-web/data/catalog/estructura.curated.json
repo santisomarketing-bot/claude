@@ -65,20 +65,27 @@
   {
    "list": "shop",
    "insert": 95,
-   "after": 30,
-   "why": "Resistencias de puesta a tierra: categoría principal, antes de Resistencias (orden en que lo dijo el cliente)."
+   "after": 122,
+   "why": "Petición del cliente (22 dic 2026): en la página de Productos, Resistencias de puesta a tierra va justo después de «Reostatos y potenciómetros bobinados»."
+  },
+  {
+   "list": "shop",
+   "insert": 93,
+   "after": 95,
+   "why": "Petición del cliente (22 dic 2026): Bancos de carga va después de Resistencias de puesta a tierra."
+  },
+  {
+   "list": "shop",
+   "insert": 88,
+   "after": 93,
+   "move": true,
+   "why": "Petición del cliente (22 dic 2026): Resistencias va después de Bancos de carga (sube desde el final de la lista)."
   },
   {
    "list": "panel",
    "insert": 95,
    "after": 83,
    "why": "Resistencias de puesta a tierra: categoría principal, antes de Resistencias (menú flotante)."
-  },
-  {
-   "list": "shop",
-   "insert": 93,
-   "after": 88,
-   "why": "Bancos de carga pasa a ser categoría principal: sale junto a Resistencias (tarjetas de la página de Productos)."
   },
   {
    "list": "panel",

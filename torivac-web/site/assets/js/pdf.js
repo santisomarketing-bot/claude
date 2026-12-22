@@ -39,7 +39,7 @@
 
     // tabla
     var body = d.lines.map(function (l) {
-      return ['', (l.generic ? '' : l.ref + '\n') + l.name + (l.spec ? '\n' + l.spec : ''), String(l.qty), l.unit == null ? Q.t('on_request') : fmt.unit(l.unit), l.total == null ? Q.t('on_request') : fmt.money(l.total)];
+      return ['', (l.generic ? '' : (l.shown || l.ref) + '\n') + l.name + (l.spec ? '\n' + l.spec : ''), String(l.qty), l.unit == null ? Q.t('on_request') : fmt.unit(l.unit), l.total == null ? Q.t('on_request') : fmt.money(l.total)];
     });
     var thumbs = d.lines.map(function (l) { var it = TV.items[l.ref] || {}; return it.th && TV.thumbs ? TV.thumbs[it.th] : null; });
     doc.autoTable({

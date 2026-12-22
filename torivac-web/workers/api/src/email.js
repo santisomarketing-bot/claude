@@ -179,12 +179,12 @@ const htmlText = (s) => esc(s).replace(/\n/g, '<br>');
  */
 export function quoteMail({ number, lang, lines, total, unpriced, quoteNote, message, demo }, items) {
   const t = { ...(COPY_TEXT[lang] || COPY_TEXT.es), ...(QUOTE_TEXT[lang] || QUOTE_TEXT.es) }, am = (n) => (n == null ? t.ask : money(n, lang));
-  const rows = lines.map((l) => `<tr><td style="font-family:monospace">${esc(l.ref)}</td><td>${esc(items[l.ref]?.n || '')}</td><td style="text-align:right">${esc(l.qty)}</td><td style="text-align:right">${am(l.unit)}</td><td style="text-align:right"><b>${am(l.total)}</b></td></tr>`).join('');
+  const rows = lines.map((l) => `<tr><td style="font-family:monospace">${esc(l.label || l.ref)}</td><td>${esc(items[l.ref]?.n || '')}</td><td style="text-align:right">${esc(l.qty)}</td><td style="text-align:right">${am(l.unit)}</td><td style="text-align:right"><b>${am(l.total)}</b></td></tr>`).join('');
   const html = `<div style="font-family:Arial,sans-serif;max-width:720px"><h2 style="margin:0;color:#9c520f">${esc(t.title)} ${esc(number)}${demo ? ` ${esc(t.demo)}` : ''}</h2><p>${esc(t.intro)}</p>
 ${message ? `<p>${htmlText(message)}</p>` : ''}<table cellpadding="6" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#ddd;width:100%"><tr style="background:#100404;color:#fff"><th>${esc(t.ref)}</th><th>${esc(t.item)}</th><th>${esc(t.qty)}</th><th>${esc(t.unit)}</th><th>${esc(t.amount)}</th></tr>${rows}</table>
 <p style="text-align:right;font-size:18px">${esc(t.total)}: <b>${money(total, lang)}</b>${unpriced ? `<br><small>${esc(t.unpriced(unpriced))}</small>` : ''}</p>
 ${quoteNote ? `<p><b>${esc(t.note)}:</b><br>${htmlText(quoteNote)}</p>` : ''}<p style="color:#777;font-size:12px">${esc(t.outro)}</p></div>`;
-  const text = [`${t.title} ${number}${demo ? ` ${t.demo}` : ''}`, '', t.intro, '', message ? `${message}\n` : '', ...lines.map((l) => `${l.ref}\t${items[l.ref]?.n || ''}\tx${l.qty}\t${am(l.total)}`), '', `${t.total}: ${money(total, lang)}`, unpriced ? t.unpriced(unpriced) : '', quoteNote ? `\n${t.note}:\n${quoteNote}` : '', '', t.outro].join('\n');
+  const text = [`${t.title} ${number}${demo ? ` ${t.demo}` : ''}`, '', t.intro, '', message ? `${message}\n` : '', ...lines.map((l) => `${l.label || l.ref}\t${items[l.ref]?.n || ''}\tx${l.qty}\t${am(l.total)}`), '', `${t.total}: ${money(total, lang)}`, unpriced ? t.unpriced(unpriced) : '', quoteNote ? `\n${t.note}:\n${quoteNote}` : '', '', t.outro].join('\n');
   return { subject: t.subject(number), html, text };
 }
 

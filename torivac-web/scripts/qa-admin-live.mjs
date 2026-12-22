@@ -416,9 +416,11 @@ console.log('\n11) Presupuestos recibidos: detalle, edición (con historial y co
   ok((await page.locator('[data-qr-lineref="0"]').inputValue()) === R_RES && (await page.locator('[data-qr-lineref="1"]').inputValue()) === R_RES2, 'la referencia de cada línea sale en un campo editable');
   const nombre0 = await page.locator('.qr-edit tbody tr').first().locator('td').nth(1).innerText();
   await page.fill('[data-qr-lineref="0"]', 'NO-EXISTE-123'); await page.locator('[data-qr-lineref="0"]').blur();
-  ok(/no está en el catálogo/.test(await say()) && (await page.locator('[data-qr-lineref="0"]').inputValue()) === R_RES, 'una referencia que no existe se avisa y se deja la anterior');
+  ok((await say()) === '' && (await page.locator('[data-qr-lineref="0"]').inputValue()) === 'NO-EXISTE-123', 'un texto que no es del catálogo se acepta como referencia manual (sin aviso)');
+  const f0m = await page.locator('.qr-edit tbody tr').first().innerText();
+  ok(f0m.includes('catálogo: ' + R_RES) && f0m.includes('antes: ' + R_RES) && f0m.includes(nombre0.split('\n')[0]), 'la fila sigue con el artículo del catálogo y lo dice («catálogo: …»)');
   await page.fill('[data-qr-lineref="0"]', R_RES2.toLowerCase()); await page.locator('[data-qr-lineref="0"]').blur();
-  ok(/ya está en otra línea/.test(await say()) && (await page.locator('[data-qr-lineref="0"]').inputValue()) === R_RES, 'una referencia que ya está en otra línea se avisa y se deja la anterior');
+  ok(/ya está en otra línea/.test(await say()) && (await page.locator('[data-qr-lineref="0"]').inputValue()) === 'NO-EXISTE-123', 'una referencia del catálogo que ya está en otra línea se avisa y se deja la anterior');
   await page.fill('[data-qr-lineref="0"]', '  ' + R_BO.toLowerCase() + ' '); await page.locator('[data-qr-lineref="0"]').blur();
   ok((await page.locator('[data-qr-lineref="0"]').inputValue()) === R_BO && (await say()) === '', 'una referencia del catálogo se acepta (sin importar mayúsculas ni espacios) y quita el aviso');
   const fila0 = await page.locator('.qr-edit tbody tr').first().innerText();
@@ -427,10 +429,25 @@ console.log('\n11) Presupuestos recibidos: detalle, edición (con historial y co
   const orp = await getO(RP.number);
   ok(orp.rev === 1 && orp.lines[0].ref === R_BO && orp.lines[0].qty === 5 && orp.lines[0].unit === 49.128 && orp.lines[0].total === 245.64 && orp.lines[1].ref === R_RES2 && orp.lines.length === 2 && orp.original.lines[0].ref === R_RES, 'guardado en el servidor: la referencia nueva sustituye a la antigua y se valora con la tarifa; lo que llegó de la web conserva la antigua');
   ok((await page.locator('main table').first().innerText()).includes(R_BO) && !(await page.locator('main table').first().innerText()).includes(R_RES + '\n'), 'el detalle enseña la referencia nueva');
-  // y el servidor decide: aunque alguien salte el panel, una referencia que no existe o repetida no se guarda
-  const mal = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: 1, lines: [{ ref: 'NO-EXISTE-123', qty: 1 }] }) }).then((r) => r.json());
-  const rep = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: 1, lines: [{ ref: R_BO, qty: 1 }, { ref: R_BO, qty: 2 }] }) }).then((r) => r.json());
-  ok(mal.ok === false && /desconocida/i.test(mal.error) && rep.ok === false && /repetida/i.test(rep.error) && (await getO(RP.number)).rev === 1, 'el servidor rechaza una referencia desconocida o repetida aunque no pase por el panel');
+  // referencia manual de texto libre: se guarda en `label`, el artículo y el precio no cambian, y se ve en el detalle
+  await go('#recibidos/' + RP.number + '/editar', '[data-qr-edit]');
+  await page.fill('[data-qr-lineref="0"]', 'P866-1000VA-ESP'); await page.locator('[data-qr-lineref="0"]').blur();
+  await page.click('[data-qr-save]'); await page.waitForSelector('[data-qr-root] h1 .tag', { timeout: 8000 });
+  const orl = await getO(RP.number), detRef = await page.locator('main table').first().innerText();
+  ok(orl.rev === 2 && orl.lines[0].ref === R_BO && orl.lines[0].label === 'P866-1000VA-ESP' && orl.lines[0].unit === 49.128 && orl.lines[0].total === 245.64 && !('label' in orl.lines[1]), 'guardado en el servidor: la referencia manual va en label y el artículo y el precio no cambian');
+  ok(detRef.includes('P866-1000VA-ESP') && detRef.includes('catálogo: ' + R_BO), 'el detalle enseña la referencia manual y, debajo, la del catálogo');
+  await go('#recibidos/' + RP.number + '/editar', '[data-qr-edit]');
+  ok((await page.locator('[data-qr-lineref="0"]').inputValue()) === 'P866-1000VA-ESP', 'al volver a editar, el campo trae la referencia manual');
+  await page.fill('[data-qr-lineref="0"]', ''); await page.locator('[data-qr-lineref="0"]').blur();
+  ok((await page.locator('[data-qr-lineref="0"]').inputValue()) === R_BO, 'dejarla vacía vuelve a la del catálogo');
+  await page.click('[data-qr-save]'); await page.waitForSelector('[data-qr-root] h1 .tag', { timeout: 8000 });
+  ok(!('label' in (await getO(RP.number)).lines[0]), 'guardado: la referencia manual se quita');
+  // y el servidor decide: aunque alguien salte el panel, una referencia del catálogo que no existe o repetida no se guarda, ni una manual con código
+  const rv = (await getO(RP.number)).rev;
+  const mal = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: rv, lines: [{ ref: 'NO-EXISTE-123', qty: 1 }] }) }).then((r) => r.json());
+  const rep = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: rv, lines: [{ ref: R_BO, qty: 1 }, { ref: R_BO, qty: 2 }] }) }).then((r) => r.json());
+  const cod = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: rv, lines: [{ ref: R_BO, qty: 1, label: '<script>x</script>' }] }) }).then((r) => r.json());
+  ok(mal.ok === false && /desconocida/i.test(mal.error) && rep.ok === false && /repetida/i.test(rep.error) && cod.ok === false && cod.field === 'label' && (await getO(RP.number)).rev === rv, 'el servidor rechaza una referencia del catálogo desconocida o repetida y una manual con código, aunque no pase por el panel');
   ok(!errs.length, 'sin errores de JS' + (errs.length ? ': ' + errs[0] : ''));
   await ctx.close();
   // g) el propietario puede lo mismo (ver, editar, reenviar) pero la API le oculta lo interno
