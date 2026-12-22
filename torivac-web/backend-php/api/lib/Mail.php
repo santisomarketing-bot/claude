@@ -508,7 +508,7 @@ final class Mail
         foreach ((array) ($d['lines'] ?? []) as $l) {
             $ref = (string) ($l['ref'] ?? '');
             $shown = isset($l['label']) && is_string($l['label']) && $l['label'] !== '' ? $l['label'] : $ref;          // referencia escrita a mano si la hay
-            $name = (string) ($items[$ref]['n'] ?? '');
+            $name = isset($l['name']) && is_string($l['name']) && $l['name'] !== '' ? $l['name'] : (string) ($items[$ref]['n'] ?? '');     // nombre escrito a mano si lo hay
             $qty = (int) ($l['qty'] ?? 0);
             $rows .= '<tr><td style="font-family:monospace">' . $e($shown) . '</td><td>' . $e($name) . '</td><td style="text-align:right">' . $qty . '</td><td style="text-align:right">' . $e(self::money($l['unit'] ?? null, $lang)) . '</td><td style="text-align:right"><b>' . $e(self::money($l['total'] ?? null, $lang)) . '</b></td></tr>';
             $lines[] = $shown . "\t" . $name . "\tx" . $qty . "\t" . self::money($l['total'] ?? null, $lang);

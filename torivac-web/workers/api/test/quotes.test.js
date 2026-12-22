@@ -153,6 +153,25 @@ test('Presupuestos · PUT: la referencia manual (label) se guarda sin tocar el a
   }
   assert.deepEqual(stored(env, n), disk, 'y el registro no cambia');
 });
+test('Presupuestos · PUT: el nombre manual del artículo (name) se guarda sin tocar ref ni precio, se conserva si no se manda, se quita con null o vacío, y con etiquetas, demasiado largo o de otro tipo se rechaza', async () => {
+  const { env, jefa } = await setup(), n = await place(env), before = stored(env, n), unit0 = before.lines[0].unit;
+  await setPrices(env, 70, 20);
+  /** Las dos líneas del pedido de partida; `extra` se suma a la primera (name, label…). */
+  const L = (extra = {}) => [{ ref: REF, qty: before.lines[0].qty, ...extra }, { ref: REF2, qty: before.lines[1].qty }];
+  let o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(0, { lines: L({ name: '  Variador a medida 3 kVA  ' }) }) })).json()).order;
+  assert.deepEqual([o.lines[0].ref, o.lines[0].name, o.lines[0].unit], [REF, 'Variador a medida 3 kVA', unit0], 'se guarda recortado; la ref y el precio no cambian'); assert.ok(!('name' in o.lines[1]));
+  o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(1, { quoteNote: 'x', lines: L() }) })).json()).order; assert.equal(o.lines[0].name, 'Variador a medida 3 kVA', 'sin name en el cuerpo se conserva');
+  o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(2, { lines: L({ name: 'Otro', label: 'ABC' }) }) })).json()).order; assert.deepEqual([o.lines[0].name, o.lines[0].label], ['Otro', 'ABC'], 'nombre y referencia manual conviven');
+  for (const [i, v] of [[3, null], [5, '   ']]) {
+    o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(i, { lines: L({ name: v }) }) })).json()).order; assert.ok(!('name' in o.lines[0]), `name ${JSON.stringify(v)} lo quita`); assert.equal(o.lines[0].label, 'ABC', 'y la referencia manual no se toca');
+    o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(i + 1, { lines: L({ name: 'Otro' }) }) })).json()).order;
+  }
+  const rev = stored(env, n).rev, disk = stored(env, n);
+  for (const [name, code] of [['<b>x</b>', 'plain_text'], ['x'.repeat(201), 'too_long'], [5, undefined], [['a'], undefined]]) {
+    const x = await q(env, jefa, n, { method: 'PUT', body: edit(rev, { lines: L({ name }) }) }); assert.equal(x.status, 400, JSON.stringify(name)); if (code) assert.equal((await x.json()).code, code);
+  }
+  assert.deepEqual(stored(env, n), disk, 'y el registro no cambia');
+});
 test('Presupuestos · PUT: customer y quoteNote son opcionales (si faltan se conservan); quoteNote "" la quita; el token maestro firma como «maestro»', async () => {
   const { env, jefa } = await setup(), n = await place(env), before = stored(env, n);
   let o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(0, { quoteNote: 'Entrega en 10 días' }) })).json()).order;
@@ -354,6 +373,11 @@ test('Presupuestos · quoteMail: la referencia manual (label) sustituye a ref en
   assert.ok(m.html.includes('&lt;b&gt;P866-ESP&lt;/b&gt;') && !m.html.includes('<b>P866-ESP') && m.text.includes('<b>P866-ESP</b>\t'), 'sale la manual (escapada en HTML)');
   assert.ok(!m.text.includes(REF + '\t') && m.text.includes(REF3 + '\t'), 'la línea sin manual sigue con su ref');
   assert.ok(m.html.includes(items[REF].n.replace(/&/g, '&amp;')) || m.text.includes(items[REF].n), 'el artículo sigue siendo el del catálogo');
+});
+test('Presupuestos · quoteMail: el nombre manual (name) sustituye al del catálogo en el correo, escapado', () => {
+  const m = quoteMail({ number: 'TV-1', lang: 'es', lines: [{ ref: REF, name: '<i>Nombre a medida</i>', qty: 2, unit: 10, total: 20 }, { ref: REF3, qty: 1, unit: 5, total: 5 }], total: 25, unpriced: 0 }, items);
+  assert.ok(m.html.includes('&lt;i&gt;Nombre a medida&lt;/i&gt;') && !m.html.includes('<i>Nombre') && m.text.includes(REF + '\t<i>Nombre a medida</i>\tx2'), 'sale el manual (escapado en HTML)');
+  assert.ok(!m.text.includes((items[REF]?.n || '@@') + '\tx2'), 'y no el del catálogo en esa línea');
 });
 test('Presupuestos · parseEdit y parseSend: normalizan (minúsculas, sin repetidos, -0 → 0) y no aceptan nada que no sea del contrato', () => {
   const cat = { [REF]: { n: 'A' }, [REF2]: { n: 'B' } };

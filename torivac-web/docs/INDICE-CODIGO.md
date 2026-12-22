@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2624/2624 funciones descritas (100 %) · 266/266 archivos con cabecera.
+**Cobertura**: 2629/2629 funciones descritas (100 %) · 266/266 archivos con cabecera.
 
 
 ## `site/`
@@ -648,36 +648,38 @@ Secciones: `[ADMIN-QUOTES]` · `[UTIL]` · `[DATOS]` · `[PDF]` · `[LISTA]` · 
 - `whyFail` (l. 53) — Texto de error del servidor para una respuesta fallida (con el aviso de conflicto y de correo apagado ya redactados).
 - `clone` (l. 58) — Copia profunda de un dato JSON.
 - `shownRef` (l. 60) — Referencia que se ve de una línea: la escrita a mano (`label`) si la hay; si no, la del catálogo.
-- `num` (l. 62) — Número escrito por una persona («12,5» o «12.5») → número, o NaN si no vale.
-- `loadList` (l. 66) — Carga la lista de pedidos del servidor → Promise<{ok, error?}> (deja el resultado en el estado).
-- `loadOne` (l. 70) — Carga un presupuesto del servidor → Promise<respuesta> (en `order` viene el registro).
-- `keep` (l. 74) — Sustituye en la lista y en el estado el presupuesto `o` (tras guardar o reenviar).
-- `detailOf` (l. 78) — Líneas del presupuesto `o` con la forma que espera el generador del PDF (precios guardados, nombres en el idioma del pedido).
-- `makePdf` (l. 83) — Fabrica el PDF del presupuesto `o` en el idioma del pedido (con su nota si la tiene) → { doc, filename, blob() }.
-- `downloadPdf` (l. 88) — Descarga el PDF de `o`; si el generador falla lo dice (no se queda mudo).
-- `tags` (l. 95) — Etiquetas de estado de un presupuesto (editado, reenviado, reenvío fallido y, para managers, sin aviso al equipo).
-- `when` (l. 104) — Fecha y hora legibles (la función del panel).
-- `matches` (l. 106) — ¿Cumple el presupuesto `o` el filtro actual (texto y estado)?
-- `rowsHtml` (l. 117) — Filas de la tabla de la lista según el filtro.
-- `listView` (l. 126) — Vista de la lista: barra de búsqueda y filtro y tabla de presupuestos recibidos.
-- `linesTable` (l. 142) — Tabla de líneas de un presupuesto (referencia, nombre, cantidad, precio y total) con la etiqueta «precio manual» donde la persona fijó el precio.
-- `historyHtml` (l. 149) — Historial de un presupuesto: ediciones y reenvíos, del más reciente al más antiguo.
-- `detailView` (l. 157) — Vista de detalle de un presupuesto.
-- `startDraft` (l. 174) — Prepara el borrador de edición a partir del registro `o` (precio vacío = tarifa; el precio manual se enseña escrito).
-- `field` (l. 180) — Campo de texto del formulario de edición (`k` = clave de `customer` o «quoteNote»).
-- `editLines` (l. 185) — Tabla editable de líneas del borrador (referencia, cantidad y precio por línea, quitar).
-- `paintLines` (l. 195) — Pinta (o repinta) la zona de líneas del formulario de edición.
-- `editView` (l. 197) — Vista de edición de un presupuesto.
-- `draftProblem` (l. 212) — Comprueba el borrador antes de mandarlo → texto del primer problema o ''.
-- `draftBody` (l. 228) — Cuerpo del PUT con el borrador: el precio solo viaja si la persona lo escribió (o si había uno manual que ha vaciado: null = volver a la tarifa).
-- `saveEdit` (l. 234) — Guarda la edición (PUT) y vuelve al detalle; si hay conflicto de revisión o un error de texto, lo dice sin perder lo escrito.
-- `sendView` (l. 246) — Vista de reenvío: destinatarios (el del solicitante ya puesto), mensaje y copia para quien envía.
-- `doSend` (l. 259) — Lee, comprueba y manda el reenvío: fabrica el PDF del presupuesto cargado y lo envía con POST; cuenta lo que pasó (salió, no salió, correo apagado, límite).
-- `A.view` (l. 278) — Vista según la ruta: «» lista · «<nº>» detalle · «<nº>/editar» · «<nº>/enviar».
-- `A.bind` (l. 287) — Engancha los eventos de la sección una sola vez (el contenedor del panel no se repinta, sus vistas sí).
-- `repaintRows` (l. 316) — Repinta solo las filas de la lista con el filtro actual (así no se pierde el foco del buscador).
-- `renameLine` (l. 322) — Cambia a mano la referencia de la línea `i` por `value`. Tres casos: (1) una referencia del catálogo (sin distinguir mayúsculas ni espacios) → la línea pasa a ser ese artículo (cambian el nombre y la tarifa; el
-- `addLine` (l. 335) — Añade al borrador la referencia escrita (si ya está, suma 1 a su cantidad; si no existe en el catálogo, avisa).
+- `shownName` (l. 62) — Nombre que se ve de una línea: el escrito a mano (`name`) si lo hay; si no, el del catálogo en el idioma `lang`.
+- `num` (l. 64) — Número escrito por una persona («12,5» o «12.5») → número, o NaN si no vale.
+- `loadList` (l. 68) — Carga la lista de pedidos del servidor → Promise<{ok, error?}> (deja el resultado en el estado).
+- `loadOne` (l. 72) — Carga un presupuesto del servidor → Promise<respuesta> (en `order` viene el registro).
+- `keep` (l. 76) — Sustituye en la lista y en el estado el presupuesto `o` (tras guardar o reenviar).
+- `detailOf` (l. 80) — Líneas del presupuesto `o` con la forma que espera el generador del PDF (precios guardados, nombres en el idioma del pedido).
+- `makePdf` (l. 85) — Fabrica el PDF del presupuesto `o` en el idioma del pedido (con su nota si la tiene) → { doc, filename, blob() }.
+- `downloadPdf` (l. 90) — Descarga el PDF de `o`; si el generador falla lo dice (no se queda mudo).
+- `tags` (l. 97) — Etiquetas de estado de un presupuesto (editado, reenviado, reenvío fallido y, para managers, sin aviso al equipo).
+- `when` (l. 106) — Fecha y hora legibles (la función del panel).
+- `matches` (l. 108) — ¿Cumple el presupuesto `o` el filtro actual (texto y estado)?
+- `rowsHtml` (l. 119) — Filas de la tabla de la lista según el filtro.
+- `listView` (l. 128) — Vista de la lista: barra de búsqueda y filtro y tabla de presupuestos recibidos.
+- `linesTable` (l. 144) — Tabla de líneas de un presupuesto (referencia, nombre, cantidad, precio y total) con la etiqueta «precio manual» donde la persona fijó el precio.
+- `historyHtml` (l. 151) — Historial de un presupuesto: ediciones y reenvíos, del más reciente al más antiguo.
+- `detailView` (l. 159) — Vista de detalle de un presupuesto.
+- `startDraft` (l. 176) — Prepara el borrador de edición a partir del registro `o` (precio vacío = tarifa; el precio manual se enseña escrito).
+- `field` (l. 182) — Campo de texto del formulario de edición (`k` = clave de `customer` o «quoteNote»).
+- `editLines` (l. 187) — Tabla editable de líneas del borrador (referencia, cantidad y precio por línea, quitar).
+- `paintLines` (l. 197) — Pinta (o repinta) la zona de líneas del formulario de edición.
+- `editView` (l. 199) — Vista de edición de un presupuesto.
+- `draftProblem` (l. 214) — Comprueba el borrador antes de mandarlo → texto del primer problema o ''.
+- `draftBody` (l. 231) — Cuerpo del PUT con el borrador: el precio solo viaja si la persona lo escribió (o si había uno manual que ha vaciado: null = volver a la tarifa).
+- `saveEdit` (l. 237) — Guarda la edición (PUT) y vuelve al detalle; si hay conflicto de revisión o un error de texto, lo dice sin perder lo escrito.
+- `sendView` (l. 249) — Vista de reenvío: destinatarios (el del solicitante ya puesto), mensaje y copia para quien envía.
+- `doSend` (l. 262) — Lee, comprueba y manda el reenvío: fabrica el PDF del presupuesto cargado y lo envía con POST; cuenta lo que pasó (salió, no salió, correo apagado, límite).
+- `A.view` (l. 281) — Vista según la ruta: «» lista · «<nº>» detalle · «<nº>/editar» · «<nº>/enviar».
+- `A.bind` (l. 290) — Engancha los eventos de la sección una sola vez (el contenedor del panel no se repinta, sus vistas sí).
+- `repaintRows` (l. 320) — Repinta solo las filas de la lista con el filtro actual (así no se pierde el foco del buscador).
+- `renameLine` (l. 326) — Cambia a mano la referencia de la línea `i` por `value`. Tres casos: (1) una referencia del catálogo (sin distinguir mayúsculas ni espacios) → la línea pasa a ser ese artículo (cambian el nombre y la tarifa; el
+- `renameArticle` (l. 342) — Cambia a mano el nombre del artículo de la línea `i` por `value`: texto libre (≤ 200) que se ve en el panel, el PDF y el correo; vacío, o igual al del catálogo, quita el nombre manual y vuelve el del catálogo.
+- `addLine` (l. 351) — Añade al borrador la referencia escrita (si ya está, suma 1 a su cantidad; si no existe en el catálogo, avisa).
 
 ### `admin-report.js`
 
@@ -2553,10 +2555,10 @@ Secciones: `[QUOTES]`
 - `saveRecord` (l. 53) — Guarda el pedido con el plazo de siempre (400 días desde ahora).
 - `handleGet` (l. 56) — GET /api/orders/:número → 200 { ok, order } (según el rol) o 404; un customer solo ve los pedidos cuyo `owner` es su correo (los demás son 404, como si no existieran).
 - `priceLines` (l. 68) — Líneas nuevas del presupuesto editado → { lines, total, unpriced, revalued }. Sin `price`, una línea que ya existía con la misma referencia y la misma cantidad conserva su unit/total/manual tal cual;
-- `handleEdit` (l. 86) — PUT /api/orders/:número → 200 { ok, order } con la edición guardada; 400 si el cuerpo no es válido; 404; 409 { code:'conflict', order } si `rev` no es la guardada.
-- `sendAllowed` (l. 112) — Topes del reenvío, que se reservan ANTES de enviar y no se devuelven si el envío falla → true si se puede enviar. 20 por hora y persona (qsend) y ORDER_SEND_DAILY_MAX al día en total
-- `handleSend` (l. 122) — POST /api/orders/:número/send → 200 { ok, sent, reason:'sent'|'failed'|'skipped', order, error? } (error solo para managers); 400 si el cuerpo no es válido; 404; 409 { code:'mail_off' } sin correo configurado
-- `quoteRoute` (l. 146) — Atiende GET /api/orders/:número · PUT /api/orders/:número · POST /api/orders/:número/send para `who` (ya autenticado: manager, propietario, o customer y reviewer, que solo pueden leer) → Response, o null si la ruta no es de este módulo.
+- `handleEdit` (l. 87) — PUT /api/orders/:número → 200 { ok, order } con la edición guardada; 400 si el cuerpo no es válido; 404; 409 { code:'conflict', order } si `rev` no es la guardada.
+- `sendAllowed` (l. 113) — Topes del reenvío, que se reservan ANTES de enviar y no se devuelven si el envío falla → true si se puede enviar. 20 por hora y persona (qsend) y ORDER_SEND_DAILY_MAX al día en total
+- `handleSend` (l. 123) — POST /api/orders/:número/send → 200 { ok, sent, reason:'sent'|'failed'|'skipped', order, error? } (error solo para managers); 400 si el cuerpo no es válido; 404; 409 { code:'mail_off' } sin correo configurado
+- `quoteRoute` (l. 147) — Atiende GET /api/orders/:número · PUT /api/orders/:número · POST /api/orders/:número/send para `who` (ya autenticado: manager, propietario, o customer y reviewer, que solo pueden leer) → Response, o null si la ruta no es de este módulo.
 
 ### `ratelimit.js`
 
@@ -2676,10 +2678,10 @@ Secciones: `[VALIDATE]`
 - `parseOrder` (l. 81) — Valida y normaliza el pedido del navegador (cliente, líneas pedibles de items, idioma, PDF) → { order } o { error, code?, field? }. `minFillMs` = tiempo mínimo de relleno (0 = no se exige; quien llama pasa minFillMs(env)).
 - `parseEditCustomer` (l. 110) — Cliente de un presupuesto EDITADO: las 5 claves deben ser cadenas; texto plano con los límites de `order`, nombre ≥ 2 y correo válido en minúsculas (sin privacidad: ya hay sesión) → { customer } o { error, code?, field? }.
 - `validPrice` (l. 119) — True si `x` es un precio unitario manual válido: número finito entre 0 y 10 000 000 con hasta 4 decimales.
-- `parseEditLines` (l. 123) — Líneas de un presupuesto EDITADO (1..200, referencias del catálogo `items` y SIN repetir, cantidad entera 1..1 000 000) → { lines:[{ref, qty, price?, label?}] } o { error }. `label` = referencia manual (texto ≤ 60; null = quitarla; ausente = se conserva la que tenía). `price` solo está si la línea lo traía (número = precio manual; null = volver a la tarifa).
-- `parseEdit` (l. 155) — Valida la EDICIÓN de un presupuesto (cuerpo del PUT /api/orders/:número) → { edit:{ rev, customer?, lines, quoteNote?, tier? } } o { error, code?, field? }. `rev` (entero ≥ 0) es obligatorio; `customer` y `quoteNote`
-- `parseSend` (l. 174) — Valida el REENVÍO de un presupuesto (cuerpo del POST /api/orders/:número/send) → { send:{ to, message, pdf, copyToMe } } o { error, code?, field? }. `to`: 1 a 3 correos válidos, en minúsculas y sin repetir (se puede
-- `parseContact` (l. 192) — Valida y normaliza el formulario de contacto (honeypot, tiempo de relleno, nombre, correo, mensaje, privacidad) → { contact } o { error, code?, field? }.
+- `parseEditLines` (l. 125) — Líneas de un presupuesto EDITADO (1..200, referencias del catálogo `items` y SIN repetir, cantidad entera 1..1 000 000) → { lines:[{ref, qty, price?, label?, name?}] } o { error }. `label` = referencia manual (texto ≤ 60; null = quitarla; ausente = se conserva la que tenía); `name` = nombre del artículo a mano (texto ≤ 200; igual). `price` solo está si la línea lo traía (número = precio manual; null = volver a la tarifa).
+- `parseEdit` (l. 163) — Valida la EDICIÓN de un presupuesto (cuerpo del PUT /api/orders/:número) → { edit:{ rev, customer?, lines, quoteNote?, tier? } } o { error, code?, field? }. `rev` (entero ≥ 0) es obligatorio; `customer` y `quoteNote`
+- `parseSend` (l. 182) — Valida el REENVÍO de un presupuesto (cuerpo del POST /api/orders/:número/send) → { send:{ to, message, pdf, copyToMe } } o { error, code?, field? }. `to`: 1 a 3 correos válidos, en minúsculas y sin repetir (se puede
+- `parseContact` (l. 200) — Valida y normaliza el formulario de contacto (honeypot, tiempo de relleno, nombre, correo, mensaje, privacidad) → { contact } o { error, code?, field? }.
 
 ## `workers/api/test/`
 
@@ -2844,10 +2846,11 @@ Secciones: `[PRUEBAS-PRESUPUESTOS]`
 - `edit` (l. 29) — Cuerpo mínimo válido del PUT con las líneas de ejemplo (REF×2 y REF2×3) y la revisión indicada.
 - `send` (l. 31) — Cuerpo válido del POST send.
 - `setPrices` (l. 33) — Cambia la tarifa vigente (precios de REF y REF2) para comprobar qué líneas se revaloran.
-- `cust` (l. 189) — Solicitante válido de ejemplo con los campos que se indiquen cambiados.
-- `go` (l. 237) — POST send como `who` con ese cuerpo; comprueba el 200 y devuelve el cuerpo del último correo enviado.
-- `go` (l. 291) — POST send como `who`, `ms` milisegundos después del instante base de la prueba → Response.
-- `go` (l. 302) — POST send como `who`, `ms` milisegundos después del instante base de la prueba → Response.
+- `L` (l. 160) — Las dos líneas del pedido de partida; `extra` se suma a la primera (name, label…).
+- `cust` (l. 208) — Solicitante válido de ejemplo con los campos que se indiquen cambiados.
+- `go` (l. 256) — POST send como `who` con ese cuerpo; comprueba el 200 y devuelve el cuerpo del último correo enviado.
+- `go` (l. 310) — POST send como `who`, `ms` milisegundos después del instante base de la prueba → Response.
+- `go` (l. 321) — POST send como `who`, `ms` milisegundos después del instante base de la prueba → Response.
 
 ### `security-auth.test.js`
 
@@ -3565,25 +3568,25 @@ Secciones: `[PROPOSALS]`
 
 Secciones: `[QUOTES]` · `[RECORD]` · `[SEGURIDAD]` · `[VER]` · `[EDITAR]` · `[REENVIAR]`
 
-- `sendDailyMax` (l. 43) — Tope de reenvíos en total por cada 24 h (config order_send_daily_max / env ORDER_SEND_DAILY_MAX; 150 si falta o no es un número; 0 = sin tope).
-- `handle` (l. 53) — Atiende cualquier ruta que empiece por /orders/ de una persona ya autenticada: valida la forma del número (404 si no vale) y despacha a ver, editar o reenviar. Un cliente (`customer`) solo puede ver (y solo
-- `missing` (l. 68) — El 404 de un presupuesto que no existe.
-- `isManager` (l. 71) — ¿Es manager (o el token maestro)? Un propietario (client) no ve la IP ni el motivo técnico del fallo del correo.
-- `isCustomer` (l. 74) — ¿Es un cliente con usuario (rol customer)? Solo lee sus propios presupuestos.
-- `isReviewer` (l. 77) — ¿Es el comercial (rol reviewer)? Ve todos los presupuestos igual que la propietaria (sin IP ni error técnico) pero solo en lectura: ni edita ni reenvía.
-- `view` (l. 80) — El registro tal como lo ve quien llama: completo para un manager; sin `ip` ni `emailed.error` para un propietario; reducido (Router::forCustomer) para un cliente.
-- `by` (l. 87) — Quién firma una edición o un reenvío: el correo de la persona, o «maestro» si entra con el token maestro.
-- `at` (l. 90) — Instante ISO (UTC) de la operación; `$nowMs` solo lo fijan las pruebas.
-- `mask` (l. 93) — Parte local enmascarada de un correo para el registro de Actividad: «a***@dominio.com».
-- `body` (l. 103) — Lee el cuerpo JSON (objeto) con su tope: [objeto, null] o [null, respuesta de error]. Pasado el tope → 413; vacío, mal formado o una lista → 400.
-- `whole` (l. 112) — Entero ≥ 0 de un valor JSON (un entero, o un decimal sin parte fraccionaria); null si no lo es.
-- `show` (l. 120) — GET /orders/:número → 200 { ok, order } (sin ip ni emailed.error para un propietario; reducido para un cliente) o 404. Un cliente que pide un presupuesto que no es suyo recibe el mismo 404 que si no existiera.
-- `parseEdit` (l. 135) — Valida el cuerpo de una edición contra el catálogo `$items`, sin tocar el almacén. Devuelve ['rev' => int, 'customer'? => limpio, 'lines' => [{ref, qty, mode: keep|tariff|manual, price?}], 'note'? => texto, 'tier'? => categoría]
-- `priceLines` (l. 203) — Valora las líneas de una edición. `keep` (sin `price`): si la línea ya estaba con la misma referencia Y la misma cantidad se conserva tal cual (unit, total, manual); si no, tarifa vigente.
-- `edit` (l. 241) — PUT /orders/:número: edita el presupuesto (ver la cabecera y docs/PRESUPUESTOS-RECIBIDOS.md §3). Orden de los errores: 404 → 413/400 (cuerpo y texto) → 409 (rev distinta de la guardada, con el registro actual).
-- `pushHistory` (l. 282) — `history` del registro con una anotación más, quedándose con las HISTORY_MAX últimas.
-- `parseSend` (l. 295) — Valida el cuerpo de un reenvío: `to` (lista de 1..3 correos válidos; se pasan a minúsculas y se quitan los repetidos), `message` (texto plano ≤ 1500, opcional), `pdf` (obligatorio, Orders::normalizePdf)
-- `send` (l. 322) — POST /orders/:número/send: reenvía el presupuesto por correo con el PDF adjunto. Orden: 404 → 413/400 → 409 mail_off (no gasta cupo ni anota nada) → 429 (topes: 20/hora por persona y el diario; cuentan
+- `sendDailyMax` (l. 45) — Tope de reenvíos en total por cada 24 h (config order_send_daily_max / env ORDER_SEND_DAILY_MAX; 150 si falta o no es un número; 0 = sin tope).
+- `handle` (l. 55) — Atiende cualquier ruta que empiece por /orders/ de una persona ya autenticada: valida la forma del número (404 si no vale) y despacha a ver, editar o reenviar. Un cliente (`customer`) solo puede ver (y solo
+- `missing` (l. 70) — El 404 de un presupuesto que no existe.
+- `isManager` (l. 73) — ¿Es manager (o el token maestro)? Un propietario (client) no ve la IP ni el motivo técnico del fallo del correo.
+- `isCustomer` (l. 76) — ¿Es un cliente con usuario (rol customer)? Solo lee sus propios presupuestos.
+- `isReviewer` (l. 79) — ¿Es el comercial (rol reviewer)? Ve todos los presupuestos igual que la propietaria (sin IP ni error técnico) pero solo en lectura: ni edita ni reenvía.
+- `view` (l. 82) — El registro tal como lo ve quien llama: completo para un manager; sin `ip` ni `emailed.error` para un propietario; reducido (Router::forCustomer) para un cliente.
+- `by` (l. 89) — Quién firma una edición o un reenvío: el correo de la persona, o «maestro» si entra con el token maestro.
+- `at` (l. 92) — Instante ISO (UTC) de la operación; `$nowMs` solo lo fijan las pruebas.
+- `mask` (l. 95) — Parte local enmascarada de un correo para el registro de Actividad: «a***@dominio.com».
+- `body` (l. 105) — Lee el cuerpo JSON (objeto) con su tope: [objeto, null] o [null, respuesta de error]. Pasado el tope → 413; vacío, mal formado o una lista → 400.
+- `whole` (l. 114) — Entero ≥ 0 de un valor JSON (un entero, o un decimal sin parte fraccionaria); null si no lo es.
+- `show` (l. 122) — GET /orders/:número → 200 { ok, order } (sin ip ni emailed.error para un propietario; reducido para un cliente) o 404. Un cliente que pide un presupuesto que no es suyo recibe el mismo 404 que si no existiera.
+- `parseEdit` (l. 137) — Valida el cuerpo de una edición contra el catálogo `$items`, sin tocar el almacén. Devuelve ['rev' => int, 'customer'? => limpio, 'lines' => [{ref, qty, mode: keep|tariff|manual, price?}], 'note'? => texto, 'tier'? => categoría]
+- `priceLines` (l. 212) — Valora las líneas de una edición. `keep` (sin `price`): si la línea ya estaba con la misma referencia Y la misma cantidad se conserva tal cual (unit, total, manual); si no, tarifa vigente.
+- `edit` (l. 251) — PUT /orders/:número: edita el presupuesto (ver la cabecera y docs/PRESUPUESTOS-RECIBIDOS.md §3). Orden de los errores: 404 → 413/400 (cuerpo y texto) → 409 (rev distinta de la guardada, con el registro actual).
+- `pushHistory` (l. 292) — `history` del registro con una anotación más, quedándose con las HISTORY_MAX últimas.
+- `parseSend` (l. 305) — Valida el cuerpo de un reenvío: `to` (lista de 1..3 correos válidos; se pasan a minúsculas y se quitan los repetidos), `message` (texto plano ≤ 1500, opcional), `pdf` (obligatorio, Orders::normalizePdf)
+- `send` (l. 332) — POST /orders/:número/send: reenvía el presupuesto por correo con el PDF adjunto. Orden: 404 → 413/400 → 409 mail_off (no gasta cupo ni anota nada) → 429 (topes: 20/hora por persona y el diario; cuentan
 
 ### `Request.php`
 
@@ -4112,19 +4115,21 @@ Pruebas de «Presupuestos recibidos» (Quotes.php, docs/PRESUPUESTOS-RECIBIDOS.m
 - `test_qt_put_pricing_rules` (l. 166) — 3 · Precios: sin price se conserva si ref y qty son los mismos; price número = manual; price:null = tarifa; a consultar; 0 vale; decimales y topes.
 - `test_qt_put_change_line_reference` (l. 201) — 3 bis · Cambiar la referencia de una línea (el panel la deja editar a mano): la nueva SUSTITUYE a la antigua (no se suman), se valora con la tarifa de hoy si no trae precio, un precio escrito es manual, la antigua sigue en «original», y una referencia desconocida o repetida se rechaza sin tocar el registro.
 - `test_qt_put_manual_label` (l. 234) — 2b · Referencia manual (`label`): se guarda sin tocar el artículo ni el precio, se conserva si no se manda, se quita con null/vacía/igual a ref, y lo que no vale se rechaza sin cambiar el registro.
-- `test_qt_put_original_once_and_history_capped_at_50` (l. 266) — 3 · original se guarda una sola vez; rev sube de uno en uno; history crece y se corta en 50 (se descartan las más antiguas).
-- `test_qt_put_conflict_on_stale_rev` (l. 287) — 3 · rev viejo → 409 con el registro actual; rev ausente o raro → 400; el 409 no cambia nada.
-- `test_qt_put_validation` (l. 308) — 3 · Validación del PUT: referencia desconocida o repetida, cantidades, texto con HTML, correo, nombre, cuerpo grande o roto; nada de eso modifica el registro.
-- `test_qt_put_roles_and_master` (l. 373) — 3 · Roles: el propietario (client) edita y no ve la ip; el token maestro firma como «maestro»; el registro conserva la ip.
-- `test_qt_send_basic_recipients_cc_and_history` (l. 389) — 4 · Reenviar a 1 y a 3 destinatarios con adjunto: lista normalizada (minúsculas, sin repetir), Reply-To del equipo, cc solo con copyToMe, asunto fijo, historial y lastSent.
-- `test_qt_send_validation_does_not_send_or_spend_quota` (l. 427) — 4 · Validación del envío: 4 destinatarios, correo malo, sin pdf o pdf falso, mensaje con HTML, 404, 413; nada sale, nada se anota y no gastan cupo.
-- `test_qt_send_language_escaping_and_stored_prices` (l. 474) — 4 · Asunto y texto fijo según el idioma del pedido (es, en, fr, de; otro = es); mensaje escapado con <br>; tabla con los precios GUARDADOS (no los de la tarifa); nota del presupuesto.
-- `test_qt_quote_mail_escapes_everything` (l. 521) — 4 · Mail::quoteMail escapa SIEMPRE lo que escribe una persona, aunque no pasara por PlainText (defensa en profundidad).
-- `test_qt_quote_mail_uses_manual_label` (l. 533) — 4b · Mail::quoteMail enseña la referencia manual (`label`) en lugar de `ref`, escapada, y el artículo sigue siendo el del catálogo.
-- `test_qt_send_rate_limits` (l. 542) — 4 · Topes: 20 por hora y persona (la 21.ª es 429 sin enviar), por persona y no global, la ventana se renueva, 150 al día en total (configurable, 0 = ninguno).
-- `test_qt_send_mail_off` (l. 573) — 4 · Sin correo configurado: 409 mail_off, sin gastar cupo y sin anotar historial; al configurarlo, el mismo envío funciona.
-- `test_qt_send_provider_failure` (l. 588) — 4 · Fallo del proveedor: 200 con sent:false, historial ok:false y lastSent; error solo para manager y sin secretos; el cupo no se devuelve; el texto del error no se guarda.
-- `test_qt_edit_and_send_are_audited` (l. 612) — Auditoría: cada edición y cada reenvío queda en Actividad; el correo del destinatario va con la parte local enmascarada.
+- `test_qt_put_manual_name` (l. 266) — 2c · Nombre manual del artículo (`name`): se guarda sin tocar ref ni precio, se conserva si no se manda, se quita con null/vacío, convive con `label` y lo que no vale se rechaza sin cambiar el registro.
+- `test_qt_quote_mail_uses_manual_name` (l. 297) — 4c · Mail::quoteMail enseña el nombre manual (`name`) en lugar del del catálogo, escapado.
+- `test_qt_put_original_once_and_history_capped_at_50` (l. 306) — 3 · original se guarda una sola vez; rev sube de uno en uno; history crece y se corta en 50 (se descartan las más antiguas).
+- `test_qt_put_conflict_on_stale_rev` (l. 327) — 3 · rev viejo → 409 con el registro actual; rev ausente o raro → 400; el 409 no cambia nada.
+- `test_qt_put_validation` (l. 348) — 3 · Validación del PUT: referencia desconocida o repetida, cantidades, texto con HTML, correo, nombre, cuerpo grande o roto; nada de eso modifica el registro.
+- `test_qt_put_roles_and_master` (l. 413) — 3 · Roles: el propietario (client) edita y no ve la ip; el token maestro firma como «maestro»; el registro conserva la ip.
+- `test_qt_send_basic_recipients_cc_and_history` (l. 429) — 4 · Reenviar a 1 y a 3 destinatarios con adjunto: lista normalizada (minúsculas, sin repetir), Reply-To del equipo, cc solo con copyToMe, asunto fijo, historial y lastSent.
+- `test_qt_send_validation_does_not_send_or_spend_quota` (l. 467) — 4 · Validación del envío: 4 destinatarios, correo malo, sin pdf o pdf falso, mensaje con HTML, 404, 413; nada sale, nada se anota y no gastan cupo.
+- `test_qt_send_language_escaping_and_stored_prices` (l. 514) — 4 · Asunto y texto fijo según el idioma del pedido (es, en, fr, de; otro = es); mensaje escapado con <br>; tabla con los precios GUARDADOS (no los de la tarifa); nota del presupuesto.
+- `test_qt_quote_mail_escapes_everything` (l. 561) — 4 · Mail::quoteMail escapa SIEMPRE lo que escribe una persona, aunque no pasara por PlainText (defensa en profundidad).
+- `test_qt_quote_mail_uses_manual_label` (l. 573) — 4b · Mail::quoteMail enseña la referencia manual (`label`) en lugar de `ref`, escapada, y el artículo sigue siendo el del catálogo.
+- `test_qt_send_rate_limits` (l. 582) — 4 · Topes: 20 por hora y persona (la 21.ª es 429 sin enviar), por persona y no global, la ventana se renueva, 150 al día en total (configurable, 0 = ninguno).
+- `test_qt_send_mail_off` (l. 613) — 4 · Sin correo configurado: 409 mail_off, sin gastar cupo y sin anotar historial; al configurarlo, el mismo envío funciona.
+- `test_qt_send_provider_failure` (l. 628) — 4 · Fallo del proveedor: 200 con sent:false, historial ok:false y lastSent; error solo para manager y sin secretos; el cupo no se devuelve; el texto del error no se guarda.
+- `test_qt_edit_and_send_are_audited` (l. 652) — Auditoría: cada edición y cada reenvío queda en Actividad; el correo del destinatario va con la parte local enmascarada.
 
 ### `SecurityAuthTest.php`
 

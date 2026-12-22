@@ -28,6 +28,8 @@ final class Quotes
     const NOTE_MAX = 1000;
     /** Máximo de caracteres de la referencia escrita a mano en una línea (igual que en el Worker). */
     const LABEL_MAX = 60;
+    /** Máximo de caracteres del nombre del artículo escrito a mano en una línea (igual que en el Worker). */
+    const NAME_MAX = 200;
     /** Longitud máxima del mensaje que acompaña a un reenvío (caracteres). */
     const MESSAGE_MAX = 1500;
     /** Anotaciones que conserva `history` (las más antiguas se descartan). */
@@ -176,6 +178,13 @@ final class Quotes
                 $t = trim((string) $r['text']);
                 $line['label'] = $t !== '' && $t !== $ref ? $t : null;
             }
+            if (array_key_exists('name', $l)) {                                                                   // nombre del artículo escrito a mano: texto de una línea (≤ 200); null o vacío = quitarlo (vuelve el del catálogo)
+                if ($l['name'] !== null && !is_string($l['name'])) return ['error' => 'Petición no válida'];
+                $r = $l['name'] === null ? ['ok' => true, 'text' => ''] : PlainText::check($l['name'], self::NAME_MAX, false);
+                if (!$r['ok']) return $r['code'] === 'too_long' ? ['error' => 'El nombre es demasiado largo (máximo ' . self::NAME_MAX . ' caracteres).', 'code' => 'too_long', 'field' => 'name'] : ['error' => 'El nombre manual de ' . $ref . ': escribe solo texto, sin etiquetas ni código.', 'code' => 'plain_text', 'field' => 'name'];
+                $t = trim((string) $r['text']);
+                $line['name'] = $t !== '' ? $t : null;
+            }
             $lines[] = $line;
         }
         $out['lines'] = $lines;
@@ -214,6 +223,7 @@ final class Quotes
             $qty = $l['qty'];
             $before = $old[$ref] ?? null;
             $label = array_key_exists('label', $l) ? $l['label'] : (is_array($before) && isset($before['label']) && is_string($before['label']) ? $before['label'] : null);   // referencia manual: ausente = la que tenía; null = quitarla
+            $title = array_key_exists('name', $l) ? $l['name'] : (is_array($before) && isset($before['name']) && is_string($before['name']) ? $before['name'] : null);         // nombre manual del artículo: igual
             if ($l['mode'] === 'manual') {
                 $unit = $l['price'];
                 $t = Util::round2($unit * $qty);
@@ -229,7 +239,7 @@ final class Quotes
                 $revalued = true;
             }
             if ($t === null) $unpriced++; else $total += $t;
-            $out[] = ['ref' => $ref, 'qty' => $qty, 'unit' => $unit, 'total' => $t] + ($manual ? ['manual' => true] : []) + ($label !== null && $label !== '' ? ['label' => $label] : []);
+            $out[] = ['ref' => $ref, 'qty' => $qty, 'unit' => $unit, 'total' => $t] + ($manual ? ['manual' => true] : []) + ($label !== null && $label !== '' ? ['label' => $label] : []) + ($title !== null && $title !== '' ? ['name' => $title] : []);
         }
         return [$out, Util::round2($total), $unpriced, $revalued];
     }

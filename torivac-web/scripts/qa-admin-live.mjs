@@ -414,17 +414,17 @@ console.log('\n11) Presupuestos recibidos: detalle, edición (con historial y co
   ok(RP.ok && RP.number, `un presupuesto nuevo para probar el cambio de referencia (${RP.number})`);
   await go('#recibidos/' + RP.number + '/editar', '[data-qr-edit]');
   ok((await page.locator('[data-qr-lineref="0"]').inputValue()) === R_RES && (await page.locator('[data-qr-lineref="1"]').inputValue()) === R_RES2, 'la referencia de cada línea sale en un campo editable');
-  const nombre0 = await page.locator('.qr-edit tbody tr').first().locator('td').nth(1).innerText();
+  const nombre0 = await page.locator('[data-qr-linename="0"]').inputValue();
   await page.fill('[data-qr-lineref="0"]', 'NO-EXISTE-123'); await page.locator('[data-qr-lineref="0"]').blur();
   ok((await say()) === '' && (await page.locator('[data-qr-lineref="0"]').inputValue()) === 'NO-EXISTE-123', 'un texto que no es del catálogo se acepta como referencia manual (sin aviso)');
   const f0m = await page.locator('.qr-edit tbody tr').first().innerText();
-  ok(f0m.includes('catálogo: ' + R_RES) && f0m.includes('antes: ' + R_RES) && f0m.includes(nombre0.split('\n')[0]), 'la fila sigue con el artículo del catálogo y lo dice («catálogo: …»)');
+  ok(f0m.includes('catálogo: ' + R_RES) && f0m.includes('antes: ' + R_RES) && (await page.locator('[data-qr-linename="0"]').inputValue()) === nombre0, 'la fila sigue con el artículo del catálogo y lo dice («catálogo: …»)');
   await page.fill('[data-qr-lineref="0"]', R_RES2.toLowerCase()); await page.locator('[data-qr-lineref="0"]').blur();
   ok(/ya está en otra línea/.test(await say()) && (await page.locator('[data-qr-lineref="0"]').inputValue()) === 'NO-EXISTE-123', 'una referencia del catálogo que ya está en otra línea se avisa y se deja la anterior');
   await page.fill('[data-qr-lineref="0"]', '  ' + R_BO.toLowerCase() + ' '); await page.locator('[data-qr-lineref="0"]').blur();
   ok((await page.locator('[data-qr-lineref="0"]').inputValue()) === R_BO && (await say()) === '', 'una referencia del catálogo se acepta (sin importar mayúsculas ni espacios) y quita el aviso');
   const fila0 = await page.locator('.qr-edit tbody tr').first().innerText();
-  ok(fila0.includes('antes: ' + R_RES) && !fila0.includes(nombre0.split('\n')[0]), `la fila muestra la referencia anterior («antes: ${R_RES}») y el artículo nuevo`);
+  ok(fila0.includes('antes: ' + R_RES) && (await page.locator('[data-qr-linename="0"]').inputValue()) !== nombre0 && nombre0.length > 2, `la fila muestra la referencia anterior («antes: ${R_RES}») y el artículo nuevo`);
   await page.click('[data-qr-save]'); await page.waitForSelector('[data-qr-root] h1 .tag', { timeout: 8000 });
   const orp = await getO(RP.number);
   ok(orp.rev === 1 && orp.lines[0].ref === R_BO && orp.lines[0].qty === 5 && orp.lines[0].unit === 49.128 && orp.lines[0].total === 245.64 && orp.lines[1].ref === R_RES2 && orp.lines.length === 2 && orp.original.lines[0].ref === R_RES, 'guardado en el servidor: la referencia nueva sustituye a la antigua y se valora con la tarifa; lo que llegó de la web conserva la antigua');
@@ -442,12 +442,28 @@ console.log('\n11) Presupuestos recibidos: detalle, edición (con historial y co
   ok((await page.locator('[data-qr-lineref="0"]').inputValue()) === R_BO, 'dejarla vacía vuelve a la del catálogo');
   await page.click('[data-qr-save]'); await page.waitForSelector('[data-qr-root] h1 .tag', { timeout: 8000 });
   ok(!('label' in (await getO(RP.number)).lines[0]), 'guardado: la referencia manual se quita');
+  // nombre del artículo a mano: texto libre en la segunda columna; ref y precio no cambian; vacío vuelve al del catálogo
+  await go('#recibidos/' + RP.number + '/editar', '[data-qr-edit]');
+  const nomCat = await page.locator('[data-qr-linename="0"]').inputValue(), unitAntes = (await getO(RP.number)).lines[0].unit;
+  ok(nomCat.length > 2 && nomCat !== R_BO, 'el nombre del artículo sale en un campo editable (con el del catálogo)');
+  await page.fill('[data-qr-linename="0"]', '  Variador a medida 3 kVA  '); await page.locator('[data-qr-linename="0"]').blur();
+  ok((await page.locator('[data-qr-linename="0"]').inputValue()) === 'Variador a medida 3 kVA' && (await page.locator('.qr-edit tbody tr').first().innerText()).includes('catálogo: ' + nomCat), 'el nombre escrito se ve y debajo queda el del catálogo');
+  await page.click('[data-qr-save]'); await page.waitForSelector('[data-qr-root] h1 .tag', { timeout: 8000 });
+  const orn = await getO(RP.number), detNom = await page.locator('main table').first().innerText();
+  ok(orn.lines[0].name === 'Variador a medida 3 kVA' && orn.lines[0].ref === R_BO && orn.lines[0].unit === unitAntes && !('name' in orn.lines[1]), 'guardado en el servidor: el nombre va en name y la referencia y el precio no cambian');
+  ok(detNom.includes('Variador a medida 3 kVA') && detNom.includes('catálogo: ' + nomCat), 'el detalle enseña el nombre manual y, debajo, el del catálogo');
+  await go('#recibidos/' + RP.number + '/editar', '[data-qr-edit]');
+  await page.fill('[data-qr-linename="0"]', ''); await page.locator('[data-qr-linename="0"]').blur();
+  ok((await page.locator('[data-qr-linename="0"]').inputValue()) === nomCat, 'dejar el nombre vacío vuelve al del catálogo');
+  await page.click('[data-qr-save]'); await page.waitForSelector('[data-qr-root] h1 .tag', { timeout: 8000 });
+  ok(!('name' in (await getO(RP.number)).lines[0]), 'guardado: el nombre manual se quita');
   // y el servidor decide: aunque alguien salte el panel, una referencia del catálogo que no existe o repetida no se guarda, ni una manual con código
   const rv = (await getO(RP.number)).rev;
   const mal = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: rv, lines: [{ ref: 'NO-EXISTE-123', qty: 1 }] }) }).then((r) => r.json());
   const rep = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: rv, lines: [{ ref: R_BO, qty: 1 }, { ref: R_BO, qty: 2 }] }) }).then((r) => r.json());
   const cod = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: rv, lines: [{ ref: R_BO, qty: 1, label: '<script>x</script>' }] }) }).then((r) => r.json());
-  ok(mal.ok === false && /desconocida/i.test(mal.error) && rep.ok === false && /repetida/i.test(rep.error) && cod.ok === false && cod.field === 'label' && (await getO(RP.number)).rev === rv, 'el servidor rechaza una referencia del catálogo desconocida o repetida y una manual con código, aunque no pase por el panel');
+  const cod2 = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: rv, lines: [{ ref: R_BO, qty: 1, name: '<script>x</script>' }] }) }).then((r) => r.json());
+  ok(mal.ok === false && /desconocida/i.test(mal.error) && rep.ok === false && /repetida/i.test(rep.error) && cod.ok === false && cod.field === 'label' && cod2.ok === false && cod2.field === 'name' && (await getO(RP.number)).rev === rv, 'el servidor rechaza una referencia del catálogo desconocida o repetida y una referencia o un nombre manual con código, aunque no pase por el panel');
   ok(!errs.length, 'sin errores de JS' + (errs.length ? ': ' + errs[0] : ''));
   await ctx.close();
   // g) el propietario puede lo mismo (ver, editar, reenviar) pero la API le oculta lo interno

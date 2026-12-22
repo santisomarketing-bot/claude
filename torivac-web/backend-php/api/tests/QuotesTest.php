@@ -262,6 +262,46 @@ function test_qt_put_manual_label()
     T::same($disk, qt_rec($n), 'y no cambia nada del registro');
 }
 
+/** 2c · Nombre manual del artículo (`name`): se guarda sin tocar ref ni precio, se conserva si no se manda, se quita con null/vacío, convive con `label` y lo que no vale se rechaza sin cambiar el registro. */
+function test_qt_put_manual_name()
+{
+    $s = qt_setup();
+    $n = $s['n'][0];
+    $h = bearer($s['mgr']);
+    $before = qt_rec($n);
+    $l0 = ['ref' => $before['lines'][0]['ref'], 'qty' => $before['lines'][0]['qty']];
+    $l1 = ['ref' => $before['lines'][1]['ref'], 'qty' => $before['lines'][1]['qty']];
+    $o = qt_call('PUT', "/orders/$n", ['rev' => 0, 'lines' => [$l0 + ['name' => '  Variador a medida 3 kVA  '], $l1]], $h)->body['order'];
+    T::same([$l0['ref'], 'Variador a medida 3 kVA', $before['lines'][0]['unit']], [$o['lines'][0]['ref'], $o['lines'][0]['name'], $o['lines'][0]['unit']], 'se guarda recortado; la ref y el precio no cambian');
+    T::same(false, isset($o['lines'][1]['name']), 'la otra línea no lleva nombre manual');
+    $o = qt_call('PUT', "/orders/$n", ['rev' => 1, 'quoteNote' => 'x', 'lines' => [$l0, $l1]], $h)->body['order'];
+    T::same('Variador a medida 3 kVA', $o['lines'][0]['name'] ?? null, 'sin name en el cuerpo se conserva');
+    $o = qt_call('PUT', "/orders/$n", ['rev' => 2, 'lines' => [$l0 + ['name' => 'Otro', 'label' => 'ABC'], $l1]], $h)->body['order'];
+    T::same(['Otro', 'ABC'], [$o['lines'][0]['name'] ?? null, $o['lines'][0]['label'] ?? null], 'nombre y referencia manual conviven');
+    $rev = 3;
+    foreach ([null, '   '] as $v) {
+        $o = qt_call('PUT', "/orders/$n", ['rev' => $rev++, 'lines' => [$l0 + ['name' => $v], $l1]], $h)->body['order'];
+        T::same([false, 'ABC'], [isset($o['lines'][0]['name']), $o['lines'][0]['label'] ?? null], 'lo quita (' . json_encode($v) . ') y la referencia manual no se toca');
+        qt_call('PUT', "/orders/$n", ['rev' => $rev++, 'lines' => [$l0 + ['name' => 'Otro'], $l1]], $h);
+    }
+    $disk = qt_rec($n);
+    foreach ([['<b>x</b>', 'plain_text'], [str_repeat('x', 201), 'too_long'], [5, null], [['a'], null]] as [$name, $code]) {
+        $x = qt_call('PUT', "/orders/$n", ['rev' => $rev, 'lines' => [$l0 + ['name' => $name], $l1]], $h);
+        T::same(400, $x->status, 'rechaza ' . json_encode($name));
+        if ($code !== null) T::same($code, $x->body['code'] ?? null, 'código ' . $code);
+    }
+    T::same($disk, qt_rec($n), 'y no cambia nada del registro');
+}
+
+/** 4c · Mail::quoteMail enseña el nombre manual (`name`) en lugar del del catálogo, escapado. */
+function test_qt_quote_mail_uses_manual_name()
+{
+    fresh();
+    $m = Mail::quoteMail(['number' => 'TV-20261028-0001', 'lang' => 'es', 'lines' => [['ref' => 'R1', 'name' => '<i>Nombre a medida</i>', 'qty' => 2, 'unit' => 10.0, 'total' => 20.0], ['ref' => 'R2', 'qty' => 1, 'unit' => 5.0, 'total' => 5.0]], 'total' => 25.0, 'unpriced' => 0], ['R1' => ['n' => 'Artículo uno'], 'R2' => ['n' => 'Artículo dos']]);
+    T::true(strpos($m['html'], '&lt;i&gt;Nombre a medida&lt;/i&gt;') !== false && strpos($m['html'], '<i>Nombre') === false && strpos($m['html'], 'Artículo uno') === false, 'sale el manual, escapado, y no el del catálogo');
+    T::true(strpos($m['text'], "R1\t<i>Nombre a medida</i>") !== false && strpos($m['text'], "R2\tArtículo dos") !== false, 'en texto: manual en su línea; la otra con el del catálogo');
+}
+
 /** 3 · original se guarda una sola vez; rev sube de uno en uno; history crece y se corta en 50 (se descartan las más antiguas). */
 function test_qt_put_original_once_and_history_capped_at_50()
 {

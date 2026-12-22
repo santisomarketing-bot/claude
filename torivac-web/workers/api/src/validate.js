@@ -119,7 +119,9 @@ function parseEditCustomer(c) {
 const validPrice = (x) => typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= 10_000_000 && Math.abs(x * 1e4 - Math.round(x * 1e4)) < 1e-6;
 /** Referencia escrita a mano en una línea de un presupuesto editado: máximo de caracteres. */
 const LABEL_MAX = 60;
-/** Líneas de un presupuesto EDITADO (1..200, referencias del catálogo `items` y SIN repetir, cantidad entera 1..1 000 000) → { lines:[{ref, qty, price?, label?}] } o { error }. `label` = referencia manual (texto ≤ 60; null = quitarla; ausente = se conserva la que tenía). `price` solo está si la línea lo traía (número = precio manual; null = volver a la tarifa). */
+/** Nombre del artículo escrito a mano en una línea de un presupuesto editado: máximo de caracteres. */
+const NAME_MAX = 200;
+/** Líneas de un presupuesto EDITADO (1..200, referencias del catálogo `items` y SIN repetir, cantidad entera 1..1 000 000) → { lines:[{ref, qty, price?, label?, name?}] } o { error }. `label` = referencia manual (texto ≤ 60; null = quitarla; ausente = se conserva la que tenía); `name` = nombre del artículo a mano (texto ≤ 200; igual). `price` solo está si la línea lo traía (número = precio manual; null = volver a la tarifa). */
 function parseEditLines(raw, items) {
   if (!Array.isArray(raw) || !raw.length) return { error: 'El presupuesto está vacío' };
   if (raw.length > 200) return { error: 'Demasiadas líneas (máx. 200)' };
@@ -142,6 +144,12 @@ function parseEditLines(raw, items) {
       const r = l.label === null ? { ok: true, text: '' } : checkText(l.label, { max: LABEL_MAX, multiline: false });
       if (!r.ok) { const code = r.code === 'not_text' ? 'plain_text' : r.code; return { error: code === 'too_long' ? `La referencia es demasiado larga (máximo ${LABEL_MAX} caracteres).` : `La referencia manual de ${ref}: escribe solo texto, sin etiquetas ni código.`, code, field: 'label' }; }
       line.label = r.text.trim() && r.text.trim() !== ref ? r.text.trim() : null;
+    }
+    if (Object.hasOwn(l, 'name')) {                                                                               // nombre del artículo escrito a mano (solo texto, hasta 200): null o vacío = quitarlo (vuelve el del catálogo)
+      if (l.name !== null && typeof l.name !== 'string') return { error: 'Petición no válida' };
+      const r = l.name === null ? { ok: true, text: '' } : checkText(l.name, { max: NAME_MAX, multiline: false });
+      if (!r.ok) { const code = r.code === 'not_text' ? 'plain_text' : r.code; return { error: code === 'too_long' ? `El nombre es demasiado largo (máximo ${NAME_MAX} caracteres).` : `El nombre manual de ${ref}: escribe solo texto, sin etiquetas ni código.`, code, field: 'name' }; }
+      line.name = r.text.trim() || null;
     }
     lines.push(line);
   }

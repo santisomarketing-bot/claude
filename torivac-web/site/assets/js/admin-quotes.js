@@ -3,7 +3,7 @@
  * Lo usan el rol Propietario (en el API, `client`: las personas dueñas de la web, NO compradores) y el manager. Contrato de las rutas: docs/PRESUPUESTOS-RECIBIDOS.md.
  *   · Lista con búsqueda (número, nombre, empresa, correo, referencia) y filtros (editados, reenviados, sin avisar al equipo).
  *   · Detalle: datos de la persona que lo pidió, líneas, total, nota, historial y, si se editó, lo que llegó originalmente de la web.
- *   · Edición: datos de la persona, REFERENCIA, cantidad y precio por línea (vacío = tarifa), quitar y añadir líneas por referencia, nota del presupuesto. La referencia se cambia a mano: otra DEL CATÁLOGO cambia también el artículo y la tarifa (si ya está en otra línea, se avisa y se deja la anterior); cualquier otro texto es una referencia MANUAL (`label`: solo cambia lo que se ve; el artículo y el precio se quedan); vacía = la del catálogo. El servidor lo vuelve a comprobar. Guardar manda la revisión que se cargó:
+ *   · Edición: datos de la persona, REFERENCIA, cantidad y precio por línea (vacío = tarifa), quitar y añadir líneas por referencia, nota del presupuesto. La referencia se cambia a mano: otra DEL CATÁLOGO cambia también el artículo y la tarifa (si ya está en otra línea, se avisa y se deja la anterior); cualquier otro texto es una referencia MANUAL (`label`: solo cambia lo que se ve; el artículo y el precio se quedan); vacía = la del catálogo. El NOMBRE del artículo también se escribe a mano (`name`; vacío = el del catálogo). El servidor lo vuelve a comprobar. Guardar manda la revisión que se cargó:
  *     si otra persona lo cambió entretanto, el servidor lo rechaza (409) y aquí se avisa para recargar.
  *   · PDF: se fabrica en ESTE navegador con TV.makeQuotePdf, en el idioma del pedido (Q.withLang) y con los precios GUARDADOS del presupuesto (nunca los de la tarifa de hoy).
  *     Descargar = archivo; reenviar = el mismo PDF en base64 dentro de POST /api/orders/<nº>/send (el servidor lo valida y no lo guarda).
@@ -58,6 +58,8 @@
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
   /** Referencia que se ve de una línea: la escrita a mano (`label`) si la hay; si no, la del catálogo. */
   function shownRef(l) { return l && typeof l.label === 'string' && l.label ? l.label : l.ref; }
+  /** Nombre que se ve de una línea: el escrito a mano (`name`) si lo hay; si no, el del catálogo en el idioma `lang`. */
+  function shownName(l, lang) { return l && typeof l.name === 'string' && l.name ? l.name : nameOf(l.ref, lang); }
   /** Número escrito por una persona («12,5» o «12.5») → número, o NaN si no vale. */
   function num(s) { s = String(s).trim().replace(',', '.'); return /^\d+(\.\d{1,4})?$/.test(s) ? Number(s) : NaN; }
 
@@ -77,7 +79,7 @@
   /** Líneas del presupuesto `o` con la forma que espera el generador del PDF (precios guardados, nombres en el idioma del pedido). */
   function detailOf(o) {
     var lang = o.lang || 'es';
-    return { lines: o.lines.map(function (l) { var it = (TV.items && TV.items[l.ref]) || {}; return { ref: l.ref, shown: shownRef(l), qty: l.qty, item: it, name: nameOf(l.ref, lang), spec: it.v || '', generic: !!it.d, unit: l.unit, total: l.total }; }), total: o.total, unpriced: o.lines.filter(function (l) { return l.total == null; }).length };
+    return { lines: o.lines.map(function (l) { var it = (TV.items && TV.items[l.ref]) || {}; return { ref: l.ref, shown: shownRef(l), qty: l.qty, item: it, name: shownName(l, lang), spec: it.v || '', generic: !!it.d, unit: l.unit, total: l.total }; }), total: o.total, unpriced: o.lines.filter(function (l) { return l.total == null; }).length };
   }
   /** Fabrica el PDF del presupuesto `o` en el idioma del pedido (con su nota si la tiene) → { doc, filename, blob() }. */
   function makePdf(o) {
@@ -111,7 +113,7 @@
     if (f.f === 'nomail' && !(o.emailed && !o.emailed.team)) return false;
     if (!q) return true;
     var c = o.customer || {};
-    return [o.number, c.name, c.company, c.email, c.phone, o.quoteNote].concat(o.lines.map(function (l) { return shownRef(l) + ' ' + l.ref + ' ' + nameOf(l.ref, o.lang); })).join(' ').toLowerCase().indexOf(q) >= 0;
+    return [o.number, c.name, c.company, c.email, c.phone, o.quoteNote].concat(o.lines.map(function (l) { return shownRef(l) + ' ' + l.ref + ' ' + shownName(l, o.lang) + ' ' + nameOf(l.ref, o.lang); })).join(' ').toLowerCase().indexOf(q) >= 0;
   }
   /** Filas de la tabla de la lista según el filtro. */
   function rowsHtml() {
@@ -142,7 +144,7 @@
   function linesTable(lines, lang, total) {
     var un = lines.filter(function (l) { return l.total == null; }).length;
     return '<div class="tbl-wrap"><table class="spec"><thead><tr><th>Ref.</th><th>Artículo</th><th>Cant.</th><th>Precio ud.</th><th>Importe</th></tr></thead><tbody>' +
-      lines.map(function (l) { return '<tr><td class="mono">' + esc(shownRef(l)) + (l.label ? '<br><span class="muted small" title="Referencia del catálogo">catálogo: ' + esc(l.ref) + '</span>' : '') + '</td><td>' + esc(nameOf(l.ref, lang)) + '</td><td class="num">' + Number(l.qty) + '</td><td class="num">' + esc(unit(l.unit)) + (l.manual ? ' <span class="tag dim">manual</span>' : '') + '</td><td class="num">' + (l.total == null ? 'A consultar' : esc(money(l.total))) + '</td></tr>'; }).join('') +
+      lines.map(function (l) { return '<tr><td class="mono">' + esc(shownRef(l)) + (l.label ? '<br><span class="muted small" title="Referencia del catálogo">catálogo: ' + esc(l.ref) + '</span>' : '') + '</td><td>' + esc(shownName(l, lang)) + (l.name ? '<br><span class="muted small" title="Nombre del catálogo">catálogo: ' + esc(nameOf(l.ref, lang)) + '</span>' : '') + '</td><td class="num">' + Number(l.qty) + '</td><td class="num">' + esc(unit(l.unit)) + (l.manual ? ' <span class="tag dim">manual</span>' : '') + '</td><td class="num">' + (l.total == null ? 'A consultar' : esc(money(l.total))) + '</td></tr>'; }).join('') +
       '</tbody><tfoot><tr><th colspan="4" class="num">Total (sin IVA)</th><th class="num">' + esc(money(total)) + '</th></tr></tfoot></table></div>' + (un ? '<p class="muted small">' + un + ' línea(s) «A consultar» no suman en el total.</p>' : '');
   }
   /** Historial de un presupuesto: ediciones y reenvíos, del más reciente al más antiguo. */
@@ -174,7 +176,7 @@
   function startDraft(o) {
     S.dirty = false;
     S.draft = { number: o.number, rev: o.rev || 0, lang: o.lang, customer: { name: o.customer.name || '', company: o.customer.company || '', email: o.customer.email || '', phone: o.customer.phone || '', notes: o.customer.notes || '' }, quoteNote: o.quoteNote || '',
-      lines: o.lines.map(function (l) { return { ref: l.ref, label: l.label || '', orig: shownRef(l), origRef: l.ref, origUnit: l.unit, qty: l.qty, manual: !!l.manual, price: l.manual && l.unit != null ? String(l.unit).replace('.', ',') : '', unit: l.unit }; }) };
+      lines: o.lines.map(function (l) { return { ref: l.ref, label: l.label || '', name: l.name || '', orig: shownRef(l), origName: shownName(l, o.lang), origRef: l.ref, origUnit: l.unit, qty: l.qty, manual: !!l.manual, price: l.manual && l.unit != null ? String(l.unit).replace('.', ',') : '', unit: l.unit }; }) };
   }
   /** Campo de texto del formulario de edición (`k` = clave de `customer` o «quoteNote»). */
   function field(label, k, value, o) {
@@ -185,11 +187,11 @@
   function editLines() {
     var d = S.draft;
     return '<div class="tbl-wrap"><table class="spec qr-edit"><thead><tr><th>Ref.</th><th>Artículo</th><th>Cant.</th><th>Precio ud. (vacío = tarifa)</th><th><span class="vh">Quitar</span></th></tr></thead><tbody>' +
-      d.lines.map(function (l, i) { return '<tr><td class="mono"><input class="qr-r mono" type="text" value="' + esc(shownRef(l)) + '" data-qr-lineref="' + i + '" list="qr-refs" maxlength="60" autocomplete="off" spellcheck="false" aria-label="Referencia de la línea ' + (i + 1) + '">' + (l.orig && shownRef(l) !== l.orig ? '<br><span class="muted small">antes: ' + esc(l.orig) + '</span>' : '') + (l.label ? '<br><span class="muted small" title="El artículo y el precio salen de esta referencia del catálogo">catálogo: ' + esc(l.ref) + '</span>' : '') + '</td><td>' + esc(nameOf(l.ref, d.lang)) + (l.unit != null && !l.manual ? '<br><span class="muted small">tarifa guardada: ' + esc(Q.unitMoney(l.unit)) + '</span>' : '') + '</td>' +
+      d.lines.map(function (l, i) { return '<tr><td class="mono"><input class="qr-r mono" type="text" value="' + esc(shownRef(l)) + '" data-qr-lineref="' + i + '" list="qr-refs" maxlength="60" autocomplete="off" spellcheck="false" aria-label="Referencia de la línea ' + (i + 1) + '">' + (l.orig && shownRef(l) !== l.orig ? '<br><span class="muted small">antes: ' + esc(l.orig) + '</span>' : '') + (l.label ? '<br><span class="muted small" title="El artículo y el precio salen de esta referencia del catálogo">catálogo: ' + esc(l.ref) + '</span>' : '') + '</td><td><input class="qr-a" type="text" value="' + esc(shownName(l, d.lang)) + '" data-qr-linename="' + i + '" maxlength="200" autocomplete="off" aria-label="Nombre del artículo de la línea ' + (i + 1) + '">' + (l.name ? '<br><span class="muted small" title="Si lo dejas vacío, vuelve este nombre">catálogo: ' + esc(nameOf(l.ref, d.lang)) + '</span>' : '') + (l.unit != null && !l.manual ? '<br><span class="muted small">tarifa guardada: ' + esc(Q.unitMoney(l.unit)) + '</span>' : '') + '</td>' +
         '<td><input class="qr-n" type="number" min="1" max="1000000" step="1" value="' + Number(l.qty) + '" data-qr-qty="' + i + '" aria-label="Cantidad de ' + esc(l.ref) + '"></td>' +
         '<td><input class="qr-n" type="text" inputmode="decimal" value="' + esc(l.price) + '" data-qr-price="' + i + '" placeholder="tarifa" aria-label="Precio unitario de ' + esc(l.ref) + '"></td>' +
         '<td><button class="btn sm ghost" type="button" data-qr-rm="' + i + '" aria-label="Quitar ' + esc(l.ref) + '">✕</button></td></tr>'; }).join('') + '</tbody></table></div>' +
-      '<p class="muted small">Si cambias la cantidad de una línea sin escribir precio, se valora con la <strong>tarifa de hoy</strong> para esa cantidad. Las líneas que no toques conservan su precio. Para <strong>cambiar la referencia</strong> de una línea, escríbela en la primera columna: si es otra del catálogo, cambian también el artículo y la tarifa; si es cualquier otro texto, solo cambia la referencia que se ve en el panel, el PDF y el correo (el artículo y el precio se quedan). Dejarla vacía vuelve a la del catálogo.</p>';
+      '<p class="muted small">Si cambias la cantidad de una línea sin escribir precio, se valora con la <strong>tarifa de hoy</strong> para esa cantidad. Las líneas que no toques conservan su precio. Para <strong>cambiar la referencia</strong> de una línea, escríbela en la primera columna: si es otra del catálogo, cambian también el artículo y la tarifa; si es cualquier otro texto, solo cambia la referencia que se ve en el panel, el PDF y el correo (el artículo y el precio se quedan). Dejarla vacía vuelve a la del catálogo. El <strong>nombre del artículo</strong> también se escribe a mano en la segunda columna (sale en el panel, el PDF y el correo); vacío vuelve al del catálogo.</p>';
   }
   /** Pinta (o repinta) la zona de líneas del formulario de edición. */
   function paintLines() { var n = document.querySelector('[data-qr-lines]'); if (n) n.innerHTML = editLines(); }
@@ -217,6 +219,7 @@
     for (var i = 0; i < d.lines.length; i++) {
       var l = d.lines[i];
       if (!(TV.items && Object.prototype.hasOwnProperty.call(TV.items, l.ref))) return 'La referencia ' + l.ref + ' no está en el catálogo.';
+      if (String(l.name || '').length > 200) return 'El nombre del artículo ' + l.ref + ' es demasiado largo (máximo 200 caracteres).';
       if (String(l.label || '').length > 60) return 'La referencia «' + String(l.label).slice(0, 20) + '…» es demasiado larga (máximo 60 caracteres).';
       if (d.lines.some(function (x, j) { return j < i && x.ref === l.ref; })) return 'La referencia ' + l.ref + ' está en dos líneas: deja una sola.';
       if (!(Number.isInteger(l.qty) && l.qty >= 1 && l.qty <= 1000000)) return 'La cantidad de ' + l.ref + ' debe ser un número entero entre 1 y 1.000.000.';
@@ -228,7 +231,7 @@
   function draftBody() {
     var d = S.draft, tier = document.querySelector('[data-qr-tier]');
     return Object.assign(tier && tier.value ? { tier: tier.value } : {}, { rev: d.rev, customer: { name: d.customer.name.trim(), company: d.customer.company.trim(), email: d.customer.email.trim(), phone: d.customer.phone.trim(), notes: d.customer.notes.trim() }, quoteNote: d.quoteNote.trim(),
-      lines: d.lines.map(function (l) { var x = { ref: l.ref, qty: l.qty, label: l.label || null }; if (l.price !== '') x.price = num(l.price); else if (l.manual) x.price = null; return x; }) });
+      lines: d.lines.map(function (l) { var x = { ref: l.ref, qty: l.qty, label: l.label || null, name: l.name || null }; if (l.price !== '') x.price = num(l.price); else if (l.manual) x.price = null; return x; }) });
   }
   /** Guarda la edición (PUT) y vuelve al detalle; si hay conflicto de revisión o un error de texto, lo dice sin perder lo escrito. */
   function saveEdit(btn) {
@@ -301,6 +304,7 @@
     });
     root.addEventListener('change', function (e) {
       var t = e.target; if (t.closest && t.closest('[data-qr-root]') && t.hasAttribute('data-qr-lineref') && S.draft) renameLine(+t.getAttribute('data-qr-lineref'), t.value);
+      else if (t.closest && t.closest('[data-qr-root]') && t.hasAttribute('data-qr-linename') && S.draft) renameArticle(+t.getAttribute('data-qr-linename'), t.value);
     });
     root.addEventListener('input', function (e) {
       var t = e.target; if (!t.closest || !t.closest('[data-qr-root]')) return;
@@ -326,9 +330,21 @@
     if (ref && ref !== l.ref && S.draft.lines.some(function (x, j) { return j !== i && x.ref === ref; })) { say('La referencia ' + ref + ' ya está en otra línea: cambia la cantidad de esa línea o quítala.'); return paintLines(); }
     if (text.length > 60) { say('La referencia es demasiado larga (máximo 60 caracteres).'); return paintLines(); }
     say('');
-    if (ref && ref !== l.ref) { l.ref = ref; l.label = ''; l.unit = ref === l.origRef ? l.origUnit : null; }
+    if (ref && ref !== l.ref) { l.ref = ref; l.label = ''; l.name = ''; l.unit = ref === l.origRef ? l.origUnit : null; }
     else if (!text || ref) l.label = '';                                                                                           // vacío, o la misma del catálogo: sin referencia manual
     else l.label = text;
+    S.dirty = true; paintLines();
+  }
+  /**
+   * Cambia a mano el nombre del artículo de la línea `i` por `value`: texto libre (≤ 200) que se ve en el panel, el PDF y el correo; vacío, o igual al del catálogo, quita el nombre manual y vuelve el del catálogo.
+   * No cambia la referencia ni el precio.
+   */
+  function renameArticle(i, value) {
+    var l = S.draft.lines[i]; if (!l) return;
+    var text = String(value || '').replace(/\s+/g, ' ').trim();
+    if (text.length > 200) { say('El nombre es demasiado largo (máximo 200 caracteres).'); return paintLines(); }
+    say('');
+    l.name = text && text !== nameOf(l.ref, S.draft.lang) ? text : '';
     S.dirty = true; paintLines();
   }
   /** Añade al borrador la referencia escrita (si ya está, suma 1 a su cantidad; si no existe en el catálogo, avisa). */
@@ -338,7 +354,7 @@
     if (!ref) return say('Esa referencia no está en el catálogo. Elige una de la lista que aparece al escribir.');
     say('');
     var ex = S.draft.lines.filter(function (l) { return l.ref === ref; })[0];
-    if (ex) ex.qty += 1; else S.draft.lines.push({ ref: ref, label: '', orig: null, origRef: null, origUnit: null, qty: 1, manual: false, price: '', unit: null });
+    if (ex) ex.qty += 1; else S.draft.lines.push({ ref: ref, label: '', name: '', orig: null, origName: null, origRef: null, origUnit: null, qty: 1, manual: false, price: '', unit: null });
     S.dirty = true; i.value = ''; paintLines();
   }
 })();
