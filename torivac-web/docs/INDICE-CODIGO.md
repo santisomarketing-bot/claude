@@ -2,7 +2,7 @@
 
 > Generado por `scripts/gen_code_index.py`. **No editar a mano**: se rehace con `python3 -I scripts/gen_code_index.py`.
 > Cada archivo se describe por su cabecera; las secciones `[ETIQUETA]` marcan los bloques; cada función lleva su descripción (⚠ = falta describirla).
-**Cobertura**: 2616/2616 funciones descritas (100 %) · 266/266 archivos con cabecera.
+**Cobertura**: 2621/2621 funciones descritas (100 %) · 266/266 archivos con cabecera.
 
 
 ## `site/`
@@ -19,30 +19,30 @@ Secciones: `[BUILD]` · `[LOAD]` · `[CATS]` · `[PRODUCTS]` · `[SITE]` · `[EM
 - `normName` (l. 85) — Normaliza un nombre de categoría para detectar duplicados: minúsculas, sin tildes ni signos y con las palabras en singular.
 - `depthOf` (l. 89) — Profundidad de una categoría en el árbol (0 = raíz), subiendo por `parent`.
 - `canon` (l. 92) — Id de la categoría que se conserva tras fusionar duplicados (el mismo `id` si no se fusionó).
-- `subtreeIds` (l. 186) — Ids de una categoría y de todas sus descendientes.
-- `prodIdsOf` (l. 188) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
-- `visible` (l. 192) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
-- `prune` (l. 194) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
-- `pth` (l. 224) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
-- `pickCats` (l. 290) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
-- `groupEquiv` (l. 310) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
-- `emit` (l. 321) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
-- `mkctx` (l. 323) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
-- `fitTitle` (l. 328) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
-- `crumbHome` (l. 330) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
-- `crumbProducts` (l. 332) — Miga de pan «Productos» del idioma `lang`: { name, path }.
-- `pickAlt` (l. 334) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
-- `absImg` (l. 336) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
-- `alts` (l. 343) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
-- `a` (l. 531) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
-- `copyDir` (l. 549) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
-- `css` (l. 559) — Texto del archivo site/assets/css/<n>.css.
-- `xml` (l. 579) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
-- `url` (l. 581) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
-- `sec` (l. 593) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
-- `t` (l. 620) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
-- `hashOf` (l. 638) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
-- `walk` (l. 648) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
+- `subtreeIds` (l. 191) — Ids de una categoría y de todas sus descendientes.
+- `prodIdsOf` (l. 193) — Ids de los productos asignados a una categoría o a cualquiera de sus subcategorías.
+- `visible` (l. 197) — Una categoría se muestra si tiene productos y su slug no está en la lista de ocultas (HIDE).
+- `prune` (l. 199) — Quita (recursivo) las categorías no visibles y ordena cada nivel por nombre en español.
+- `pth` (l. 229) — Ruta de una URL de grupotorivac.com con barra final, salvo que termine en una extensión de archivo.
+- `pickCats` (l. 295) — Categorías visibles (ya fusionadas) de una lista de ids, en el mismo orden y sin repetir.
+- `groupEquiv` (l. 319) — Registra un grupo de páginas equivalentes ({ es, en, fr, de } → ruta): cada ruta del grupo apunta al grupo entero.
+- `emit` (l. 330) — Escribe en dist el HTML de la ruta lógica `p` (como p/index.html si termina en barra) y suma una página al contador.
+- `mkctx` (l. 332) — Contexto de render (Ctx) de la página `p` en el idioma `lang`; `section` marca el ítem activo del menú.
+- `fitTitle` (l. 337) — título ≤ 65: «Nombre · Torivac» si cabe; si no, solo el nombre (recortado). Las categorías homónimas llevan el nombre del padre.
+- `crumbHome` (l. 339) — Miga de pan «Inicio» del idioma `lang`: { name, path }.
+- `crumbProducts` (l. 341) — Miga de pan «Productos» del idioma `lang`: { name, path }.
+- `pickAlt` (l. 343) — Texto alt de una imagen en el idioma `lang` (español si falta; '' si no hay).
+- `absImg` (l. 345) — URL absoluta de una imagen (solo con --base); null si no hay base o la imagen no tiene archivo.
+- `alts` (l. 352) — Traducciones de la página `pagePath` ({ idioma: ruta }), solo las que existen en el sitio generado.
+- `a` (l. 540) — Ruta relativa al recurso `s` desde /admin/ (assets del panel).
+- `copyDir` (l. 558) — Copia recursivamente la carpeta `a` en `b`, creando los directorios que falten.
+- `css` (l. 568) — Texto del archivo site/assets/css/<n>.css.
+- `xml` (l. 588) — Escapa &, <, > y comillas para el XML del sitemap (null/undefined → '').
+- `url` (l. 590) — Entrada <url> del sitemap de una página registrada: loc, enlaces hreflang (con x-default) e imágenes con alt.
+- `sec` (l. 602) — Sección Markdown de llms.txt: encabezado `## título` y una línea por fila.
+- `t` (l. 629) — Texto de interfaz `k` en el idioma del bucle (español si falta la traducción; la propia clave si no existe).
+- `hashOf` (l. 647) — Huella (10 hex) del contenido del archivo `p` de dist/ (con caché); aborta si el archivo no existe.
+- `walk` (l. 657) — Recorre dist/ y resuelve los marcadores de versión de cada .html.
 
 ### `templates.mjs`
 
@@ -297,9 +297,11 @@ Secciones: `[SHARED-CLIENT]`
 
 Secciones: `[STRUCTURE]`
 
-- `isAncestorOrSelf` (l. 19) — ¿Está `id` entre los antepasados de `start` (o es el propio `start`)? Sirve para no crear ciclos al mover una categoría bajo su descendiente.
-- `applyStructure` (l. 25) — Aplica los movimientos de categorías y los desasignados de productos sobre los datos en memoria; devuelve lo aplicado, lo que ya no tiene efecto y los problemas graves.
-- `applyLayout` (l. 52) — Coloca una categoría en las listas de orden de «Original» (`layout` = data/catalog/original-layout.json ya leído, que se modifica en memoria): insertar tras otra en `shop` o `panel`, y sacar de `sub[padre]`.
+- `isAncestorOrSelf` (l. 25) — ¿Está `id` entre los antepasados de `start` (o es el propio `start`)? Sirve para no crear ciclos al mover una categoría bajo su descendiente.
+- `applyStructure` (l. 31) — Aplica los movimientos de categorías y los desasignados de productos sobre los datos en memoria; devuelve lo aplicado, lo que ya no tiene efecto y los problemas graves.
+- `applyLayout` (l. 58) — Coloca una categoría en las listas de orden de «Original» (`layout` = data/catalog/original-layout.json ya leído, que se modifica en memoria): insertar tras otra en `shop` o `panel`, y sacar de `sub[padre]`.
+- `applyCategoryImages` (l. 83) — Cambia la foto de varias categorías (la de sus tarjetas): cada regla da el archivo, su miniatura y su tamaño; los archivos tienen que existir en site/ (`exists`) y la categoría también.
+- `applyHeroes` (l. 100) — Cambia la foto grande de la página de varias categorías (`heroOf`, el mapa id → { file, w, h } de «Original»): el archivo tiene que existir en site/ (`exists`) y la categoría también.
 
 ### `terminology.mjs`
 
@@ -662,18 +664,19 @@ Secciones: `[ADMIN-QUOTES]` · `[UTIL]` · `[DATOS]` · `[PDF]` · `[LISTA]` · 
 - `detailView` (l. 155) — Vista de detalle de un presupuesto.
 - `startDraft` (l. 172) — Prepara el borrador de edición a partir del registro `o` (precio vacío = tarifa; el precio manual se enseña escrito).
 - `field` (l. 178) — Campo de texto del formulario de edición (`k` = clave de `customer` o «quoteNote»).
-- `editLines` (l. 183) — Tabla editable de líneas del borrador (cantidad y precio por línea, quitar).
+- `editLines` (l. 183) — Tabla editable de líneas del borrador (referencia, cantidad y precio por línea, quitar).
 - `paintLines` (l. 193) — Pinta (o repinta) la zona de líneas del formulario de edición.
 - `editView` (l. 195) — Vista de edición de un presupuesto.
 - `draftProblem` (l. 210) — Comprueba el borrador antes de mandarlo → texto del primer problema o ''.
-- `draftBody` (l. 223) — Cuerpo del PUT con el borrador: el precio solo viaja si la persona lo escribió (o si había uno manual que ha vaciado: null = volver a la tarifa).
-- `saveEdit` (l. 229) — Guarda la edición (PUT) y vuelve al detalle; si hay conflicto de revisión o un error de texto, lo dice sin perder lo escrito.
-- `sendView` (l. 241) — Vista de reenvío: destinatarios (el del solicitante ya puesto), mensaje y copia para quien envía.
-- `doSend` (l. 254) — Lee, comprueba y manda el reenvío: fabrica el PDF del presupuesto cargado y lo envía con POST; cuenta lo que pasó (salió, no salió, correo apagado, límite).
-- `A.view` (l. 273) — Vista según la ruta: «» lista · «<nº>» detalle · «<nº>/editar» · «<nº>/enviar».
-- `A.bind` (l. 282) — Engancha los eventos de la sección una sola vez (el contenedor del panel no se repinta, sus vistas sí).
-- `repaintRows` (l. 308) — Repinta solo las filas de la lista con el filtro actual (así no se pierde el foco del buscador).
-- `addLine` (l. 310) — Añade al borrador la referencia escrita (si ya está, suma 1 a su cantidad; si no existe en el catálogo, avisa).
+- `draftBody` (l. 225) — Cuerpo del PUT con el borrador: el precio solo viaja si la persona lo escribió (o si había uno manual que ha vaciado: null = volver a la tarifa).
+- `saveEdit` (l. 231) — Guarda la edición (PUT) y vuelve al detalle; si hay conflicto de revisión o un error de texto, lo dice sin perder lo escrito.
+- `sendView` (l. 243) — Vista de reenvío: destinatarios (el del solicitante ya puesto), mensaje y copia para quien envía.
+- `doSend` (l. 256) — Lee, comprueba y manda el reenvío: fabrica el PDF del presupuesto cargado y lo envía con POST; cuenta lo que pasó (salió, no salió, correo apagado, límite).
+- `A.view` (l. 275) — Vista según la ruta: «» lista · «<nº>» detalle · «<nº>/editar» · «<nº>/enviar».
+- `A.bind` (l. 284) — Engancha los eventos de la sección una sola vez (el contenedor del panel no se repinta, sus vistas sí).
+- `repaintRows` (l. 313) — Repinta solo las filas de la lista con el filtro actual (así no se pierde el foco del buscador).
+- `renameLine` (l. 315) — Cambia a mano la referencia de la línea `i` por `value` (se busca en el catálogo sin distinguir mayúsculas ni espacios). Si no existe o ya está en otra línea, avisa y deja la anterior. Con otra referencia la línea pierde la «tarifa guardada» (se valora con la de hoy al guardar); el precio escrito a mano se conserva.
+- `addLine` (l. 326) — Añade al borrador la referencia escrita (si ya está, suma 1 a su cantidad; si no existe en el catálogo, avisa).
 
 ### `admin-report.js`
 
@@ -2011,15 +2014,16 @@ Secciones: `[TEST-BLOG-MD]`
 
 Secciones: `[TEST-ESTRUCTURA]`
 
-- `load` (l. 17) — Lee un JSON de data/catalog.
-- `clone` (l. 19) — Copia profunda de datos JSON.
-- `ok` (l. 22) — Anota una comprobación: correcta, o fallo con su mensaje.
-- `cats` (l. 27) — Árbol de ejemplo: Madre → Hija → Nieta, más una categoría suelta (Otra).
-- `prods` (l. 29) — Dos fichas de ejemplo: A cuelga de Hija y Madre; B, solo de Nieta.
-- `lay` (l. 48) — Orden de «Original» de ejemplo: tarjetas (shop), menú (panel) y subcategorías de la 2.
-- `byId` (l. 68) — Elemento de una lista de productos o categorías por su id.
-- `subtree` (l. 97) — Ids de una categoría y de todas sus descendientes.
-- `prodsOf` (l. 99) — Ids de los productos de una categoría y sus subcategorías, ordenados.
+- `load` (l. 18) — Lee un JSON de data/catalog.
+- `clone` (l. 20) — Copia profunda de datos JSON.
+- `ok` (l. 23) — Anota una comprobación: correcta, o fallo con su mensaje.
+- `cats` (l. 28) — Árbol de ejemplo: Madre → Hija → Nieta, más una categoría suelta (Otra).
+- `prods` (l. 30) — Dos fichas de ejemplo: A cuelga de Hija y Madre; B, solo de Nieta.
+- `lay` (l. 49) — Orden de «Original» de ejemplo: tarjetas (shop), menú (panel) y subcategorías de la 2.
+- `cats` (l. 64) — Dos categorías de ejemplo, cada una con su foto de tarjeta.
+- `byId` (l. 92) — Elemento de una lista de productos o categorías por su id.
+- `subtree` (l. 129) — Ids de una categoría y de todas sus descendientes.
+- `prodsOf` (l. 131) — Ids de los productos de una categoría y sus subcategorías, ordenados.
 
 ### `test-newcontent.mjs`
 
@@ -2839,10 +2843,10 @@ Secciones: `[PRUEBAS-PRESUPUESTOS]`
 - `edit` (l. 29) — Cuerpo mínimo válido del PUT con las líneas de ejemplo (REF×2 y REF2×3) y la revisión indicada.
 - `send` (l. 31) — Cuerpo válido del POST send.
 - `setPrices` (l. 33) — Cambia la tarifa vigente (precios de REF y REF2) para comprobar qué líneas se revaloran.
-- `cust` (l. 140) — Solicitante válido de ejemplo con los campos que se indiquen cambiados.
-- `go` (l. 188) — POST send como `who` con ese cuerpo; comprueba el 200 y devuelve el cuerpo del último correo enviado.
-- `go` (l. 242) — POST send como `who`, `ms` milisegundos después del instante base de la prueba → Response.
-- `go` (l. 253) — POST send como `who`, `ms` milisegundos después del instante base de la prueba → Response.
+- `cust` (l. 163) — Solicitante válido de ejemplo con los campos que se indiquen cambiados.
+- `go` (l. 211) — POST send como `who` con ese cuerpo; comprueba el 200 y devuelve el cuerpo del último correo enviado.
+- `go` (l. 265) — POST send como `who`, `ms` milisegundos después del instante base de la prueba → Response.
+- `go` (l. 276) — POST send como `who`, `ms` milisegundos después del instante base de la prueba → Response.
 
 ### `security-auth.test.js`
 
@@ -4105,18 +4109,19 @@ Pruebas de «Presupuestos recibidos» (Quotes.php, docs/PRESUPUESTOS-RECIBIDOS.m
 - `test_qt_get_one_order_and_weird_numbers` (l. 98) — 2 · Ver uno: 200 con y sin ip según el rol, 404 si no existe, 404 con números raros (también para el propietario, nunca 403) y 401 sin sesión.
 - `test_qt_put_edits_customer_lines_and_note` (l. 133) — 3 · Editar: solicitante en minúsculas, líneas, nota; conserva unit de las líneas sin tocar, revalora al cambiar qty, guarda original, rev, edited y history, y no pierde ip ni emailed.
 - `test_qt_put_pricing_rules` (l. 166) — 3 · Precios: sin price se conserva si ref y qty son los mismos; price número = manual; price:null = tarifa; a consultar; 0 vale; decimales y topes.
-- `test_qt_put_original_once_and_history_capped_at_50` (l. 201) — 3 · original se guarda una sola vez; rev sube de uno en uno; history crece y se corta en 50 (se descartan las más antiguas).
-- `test_qt_put_conflict_on_stale_rev` (l. 222) — 3 · rev viejo → 409 con el registro actual; rev ausente o raro → 400; el 409 no cambia nada.
-- `test_qt_put_validation` (l. 243) — 3 · Validación del PUT: referencia desconocida o repetida, cantidades, texto con HTML, correo, nombre, cuerpo grande o roto; nada de eso modifica el registro.
-- `test_qt_put_roles_and_master` (l. 308) — 3 · Roles: el propietario (client) edita y no ve la ip; el token maestro firma como «maestro»; el registro conserva la ip.
-- `test_qt_send_basic_recipients_cc_and_history` (l. 324) — 4 · Reenviar a 1 y a 3 destinatarios con adjunto: lista normalizada (minúsculas, sin repetir), Reply-To del equipo, cc solo con copyToMe, asunto fijo, historial y lastSent.
-- `test_qt_send_validation_does_not_send_or_spend_quota` (l. 362) — 4 · Validación del envío: 4 destinatarios, correo malo, sin pdf o pdf falso, mensaje con HTML, 404, 413; nada sale, nada se anota y no gastan cupo.
-- `test_qt_send_language_escaping_and_stored_prices` (l. 409) — 4 · Asunto y texto fijo según el idioma del pedido (es, en, fr, de; otro = es); mensaje escapado con <br>; tabla con los precios GUARDADOS (no los de la tarifa); nota del presupuesto.
-- `test_qt_quote_mail_escapes_everything` (l. 456) — 4 · Mail::quoteMail escapa SIEMPRE lo que escribe una persona, aunque no pasara por PlainText (defensa en profundidad).
-- `test_qt_send_rate_limits` (l. 468) — 4 · Topes: 20 por hora y persona (la 21.ª es 429 sin enviar), por persona y no global, la ventana se renueva, 150 al día en total (configurable, 0 = ninguno).
-- `test_qt_send_mail_off` (l. 499) — 4 · Sin correo configurado: 409 mail_off, sin gastar cupo y sin anotar historial; al configurarlo, el mismo envío funciona.
-- `test_qt_send_provider_failure` (l. 514) — 4 · Fallo del proveedor: 200 con sent:false, historial ok:false y lastSent; error solo para manager y sin secretos; el cupo no se devuelve; el texto del error no se guarda.
-- `test_qt_edit_and_send_are_audited` (l. 538) — Auditoría: cada edición y cada reenvío queda en Actividad; el correo del destinatario va con la parte local enmascarada.
+- `test_qt_put_change_line_reference` (l. 201) — 3 bis · Cambiar la referencia de una línea (el panel la deja editar a mano): la nueva SUSTITUYE a la antigua (no se suman), se valora con la tarifa de hoy si no trae precio, un precio escrito es manual, la antigua sigue en «original», y una referencia desconocida o repetida se rechaza sin tocar el registro.
+- `test_qt_put_original_once_and_history_capped_at_50` (l. 234) — 3 · original se guarda una sola vez; rev sube de uno en uno; history crece y se corta en 50 (se descartan las más antiguas).
+- `test_qt_put_conflict_on_stale_rev` (l. 255) — 3 · rev viejo → 409 con el registro actual; rev ausente o raro → 400; el 409 no cambia nada.
+- `test_qt_put_validation` (l. 276) — 3 · Validación del PUT: referencia desconocida o repetida, cantidades, texto con HTML, correo, nombre, cuerpo grande o roto; nada de eso modifica el registro.
+- `test_qt_put_roles_and_master` (l. 341) — 3 · Roles: el propietario (client) edita y no ve la ip; el token maestro firma como «maestro»; el registro conserva la ip.
+- `test_qt_send_basic_recipients_cc_and_history` (l. 357) — 4 · Reenviar a 1 y a 3 destinatarios con adjunto: lista normalizada (minúsculas, sin repetir), Reply-To del equipo, cc solo con copyToMe, asunto fijo, historial y lastSent.
+- `test_qt_send_validation_does_not_send_or_spend_quota` (l. 395) — 4 · Validación del envío: 4 destinatarios, correo malo, sin pdf o pdf falso, mensaje con HTML, 404, 413; nada sale, nada se anota y no gastan cupo.
+- `test_qt_send_language_escaping_and_stored_prices` (l. 442) — 4 · Asunto y texto fijo según el idioma del pedido (es, en, fr, de; otro = es); mensaje escapado con <br>; tabla con los precios GUARDADOS (no los de la tarifa); nota del presupuesto.
+- `test_qt_quote_mail_escapes_everything` (l. 489) — 4 · Mail::quoteMail escapa SIEMPRE lo que escribe una persona, aunque no pasara por PlainText (defensa en profundidad).
+- `test_qt_send_rate_limits` (l. 501) — 4 · Topes: 20 por hora y persona (la 21.ª es 429 sin enviar), por persona y no global, la ventana se renueva, 150 al día en total (configurable, 0 = ninguno).
+- `test_qt_send_mail_off` (l. 532) — 4 · Sin correo configurado: 409 mail_off, sin gastar cupo y sin anotar historial; al configurarlo, el mismo envío funciona.
+- `test_qt_send_provider_failure` (l. 547) — 4 · Fallo del proveedor: 200 con sent:false, historial ok:false y lastSent; error solo para manager y sin secretos; el cupo no se devuelve; el texto del error no se guarda.
+- `test_qt_edit_and_send_are_audited` (l. 571) — Auditoría: cada edición y cada reenvío queda en Actividad; el correo del destinatario va con la parte local enmascarada.
 
 ### `SecurityAuthTest.php`
 

@@ -3,7 +3,7 @@
  * Lo usan el rol Propietario (en el API, `client`: las personas dueñas de la web, NO compradores) y el manager. Contrato de las rutas: docs/PRESUPUESTOS-RECIBIDOS.md.
  *   · Lista con búsqueda (número, nombre, empresa, correo, referencia) y filtros (editados, reenviados, sin avisar al equipo).
  *   · Detalle: datos de la persona que lo pidió, líneas, total, nota, historial y, si se editó, lo que llegó originalmente de la web.
- *   · Edición: datos de la persona, cantidad y precio por línea (vacío = tarifa), quitar y añadir líneas por referencia, nota del presupuesto. Guardar manda la revisión que se cargó:
+ *   · Edición: datos de la persona, REFERENCIA, cantidad y precio por línea (vacío = tarifa), quitar y añadir líneas por referencia, nota del presupuesto. La referencia se cambia a mano escribiendo otra DEL CATÁLOGO (de ella salen el nombre y la tarifa); si no existe o ya está en otra línea, se avisa y se deja la anterior (el servidor lo vuelve a comprobar). Guardar manda la revisión que se cargó:
  *     si otra persona lo cambió entretanto, el servidor lo rechaza (409) y aquí se avisa para recargar.
  *   · PDF: se fabrica en ESTE navegador con TV.makeQuotePdf, en el idioma del pedido (Q.withLang) y con los precios GUARDADOS del presupuesto (nunca los de la tarifa de hoy).
  *     Descargar = archivo; reenviar = el mismo PDF en base64 dentro de POST /api/orders/<nº>/send (el servidor lo valida y no lo guarda).
@@ -172,22 +172,22 @@
   function startDraft(o) {
     S.dirty = false;
     S.draft = { number: o.number, rev: o.rev || 0, lang: o.lang, customer: { name: o.customer.name || '', company: o.customer.company || '', email: o.customer.email || '', phone: o.customer.phone || '', notes: o.customer.notes || '' }, quoteNote: o.quoteNote || '',
-      lines: o.lines.map(function (l) { return { ref: l.ref, qty: l.qty, manual: !!l.manual, price: l.manual && l.unit != null ? String(l.unit).replace('.', ',') : '', unit: l.unit }; }) };
+      lines: o.lines.map(function (l) { return { ref: l.ref, orig: l.ref, origUnit: l.unit, qty: l.qty, manual: !!l.manual, price: l.manual && l.unit != null ? String(l.unit).replace('.', ',') : '', unit: l.unit }; }) };
   }
   /** Campo de texto del formulario de edición (`k` = clave de `customer` o «quoteNote»). */
   function field(label, k, value, o) {
     o = o || {};
     return '<label class="qr-f' + (o.wide ? ' wide' : '') + '">' + esc(label) + (o.area ? '<textarea data-qr-field="' + k + '" rows="3" maxlength="' + (o.max || 1000) + '">' + esc(value) + '</textarea>' : '<input data-qr-field="' + k + '" type="' + (o.type || 'text') + '" value="' + esc(value) + '" maxlength="' + (o.max || 200) + '"' + (o.req ? ' required' : '') + ' autocomplete="off">') + '</label>';
   }
-  /** Tabla editable de líneas del borrador (cantidad y precio por línea, quitar). */
+  /** Tabla editable de líneas del borrador (referencia, cantidad y precio por línea, quitar). */
   function editLines() {
     var d = S.draft;
     return '<div class="tbl-wrap"><table class="spec qr-edit"><thead><tr><th>Ref.</th><th>Artículo</th><th>Cant.</th><th>Precio ud. (vacío = tarifa)</th><th><span class="vh">Quitar</span></th></tr></thead><tbody>' +
-      d.lines.map(function (l, i) { return '<tr><td class="mono">' + esc(l.ref) + '</td><td>' + esc(nameOf(l.ref, d.lang)) + (l.unit != null && !l.manual ? '<br><span class="muted small">tarifa guardada: ' + esc(Q.unitMoney(l.unit)) + '</span>' : '') + '</td>' +
+      d.lines.map(function (l, i) { return '<tr><td class="mono"><input class="qr-r mono" type="text" value="' + esc(l.ref) + '" data-qr-lineref="' + i + '" list="qr-refs" maxlength="60" autocomplete="off" spellcheck="false" aria-label="Referencia de la línea ' + (i + 1) + '">' + (l.orig && l.ref !== l.orig ? '<br><span class="muted small">antes: ' + esc(l.orig) + '</span>' : '') + '</td><td>' + esc(nameOf(l.ref, d.lang)) + (l.unit != null && !l.manual ? '<br><span class="muted small">tarifa guardada: ' + esc(Q.unitMoney(l.unit)) + '</span>' : '') + '</td>' +
         '<td><input class="qr-n" type="number" min="1" max="1000000" step="1" value="' + Number(l.qty) + '" data-qr-qty="' + i + '" aria-label="Cantidad de ' + esc(l.ref) + '"></td>' +
         '<td><input class="qr-n" type="text" inputmode="decimal" value="' + esc(l.price) + '" data-qr-price="' + i + '" placeholder="tarifa" aria-label="Precio unitario de ' + esc(l.ref) + '"></td>' +
         '<td><button class="btn sm ghost" type="button" data-qr-rm="' + i + '" aria-label="Quitar ' + esc(l.ref) + '">✕</button></td></tr>'; }).join('') + '</tbody></table></div>' +
-      '<p class="muted small">Si cambias la cantidad de una línea sin escribir precio, se valora con la <strong>tarifa de hoy</strong> para esa cantidad. Las líneas que no toques conservan su precio.</p>';
+      '<p class="muted small">Si cambias la cantidad de una línea sin escribir precio, se valora con la <strong>tarifa de hoy</strong> para esa cantidad. Las líneas que no toques conservan su precio. Para <strong>cambiar la referencia</strong> de una línea, escribe otra del catálogo en la primera columna (el artículo y la tarifa salen de ella; si la línea ya tenía precio escrito a mano, se queda).</p>';
   }
   /** Pinta (o repinta) la zona de líneas del formulario de edición. */
   function paintLines() { var n = document.querySelector('[data-qr-lines]'); if (n) n.innerHTML = editLines(); }
@@ -214,6 +214,8 @@
     if (!d.lines.length) return 'El presupuesto no puede quedarse sin líneas.';
     for (var i = 0; i < d.lines.length; i++) {
       var l = d.lines[i];
+      if (!(TV.items && Object.prototype.hasOwnProperty.call(TV.items, l.ref))) return 'La referencia ' + l.ref + ' no está en el catálogo.';
+      if (d.lines.some(function (x, j) { return j < i && x.ref === l.ref; })) return 'La referencia ' + l.ref + ' está en dos líneas: deja una sola.';
       if (!(Number.isInteger(l.qty) && l.qty >= 1 && l.qty <= 1000000)) return 'La cantidad de ' + l.ref + ' debe ser un número entero entre 1 y 1.000.000.';
       if (l.price !== '' && isNaN(num(l.price))) return 'El precio de ' + l.ref + ' no es válido (usa cifras, con coma o punto).';
     }
@@ -294,6 +296,9 @@
       if (e.target.hasAttribute('data-qr-edit')) saveEdit(e.target.querySelector('[data-qr-save]'));
       else if (e.target.hasAttribute('data-qr-send')) doSend(e.target.querySelector('[data-qr-dosend]'));
     });
+    root.addEventListener('change', function (e) {
+      var t = e.target; if (t.closest && t.closest('[data-qr-root]') && t.hasAttribute('data-qr-lineref') && S.draft) renameLine(+t.getAttribute('data-qr-lineref'), t.value);
+    });
     root.addEventListener('input', function (e) {
       var t = e.target; if (!t.closest || !t.closest('[data-qr-root]')) return;
       if (t.hasAttribute('data-qr-q')) { S.filter.q = t.value; repaintRows(); }
@@ -306,6 +311,17 @@
   };
   /** Repinta solo las filas de la lista con el filtro actual (así no se pierde el foco del buscador). */
   function repaintRows() { var n = document.querySelector('[data-qr-rows]'); if (n) n.innerHTML = rowsHtml(); }
+  /** Cambia a mano la referencia de la línea `i` por `value` (se busca en el catálogo sin distinguir mayúsculas ni espacios). Si no existe o ya está en otra línea, avisa y deja la anterior. Con otra referencia la línea pierde la «tarifa guardada» (se valora con la de hoy al guardar); el precio escrito a mano se conserva. */
+  function renameLine(i, value) {
+    var l = S.draft.lines[i]; if (!l) return;
+    var v = String(value || '').trim().toLowerCase().replace(/\s+/g, '');
+    var ref = v && Object.keys(TV.items || {}).filter(function (k) { return k.toLowerCase().replace(/\s+/g, '') === v; })[0];
+    if (!ref) { say(v ? 'La referencia «' + String(value).trim().slice(0, 60) + '» no está en el catálogo. Elige una de la lista que aparece al escribir.' : 'La referencia no puede quedar vacía.'); return paintLines(); }
+    if (ref !== l.ref && S.draft.lines.some(function (x, j) { return j !== i && x.ref === ref; })) { say('La referencia ' + ref + ' ya está en otra línea: cambia la cantidad de esa línea o quítala.'); return paintLines(); }
+    say('');
+    if (ref === l.ref) return paintLines();
+    l.ref = ref; l.unit = ref === l.orig ? l.origUnit : null; S.dirty = true; paintLines();
+  }
   /** Añade al borrador la referencia escrita (si ya está, suma 1 a su cantidad; si no existe en el catálogo, avisa). */
   function addLine() {
     var i = document.querySelector('[data-qr-ref]'), v = String(i.value || '').trim().toLowerCase().replace(/\s+/g, ''); if (!v) return;
@@ -313,7 +329,7 @@
     if (!ref) return say('Esa referencia no está en el catálogo. Elige una de la lista que aparece al escribir.');
     say('');
     var ex = S.draft.lines.filter(function (l) { return l.ref === ref; })[0];
-    if (ex) ex.qty += 1; else S.draft.lines.push({ ref: ref, qty: 1, manual: false, price: '', unit: null });
+    if (ex) ex.qty += 1; else S.draft.lines.push({ ref: ref, orig: null, origUnit: null, qty: 1, manual: false, price: '', unit: null });
     S.dirty = true; i.value = ''; paintLines();
   }
 })();

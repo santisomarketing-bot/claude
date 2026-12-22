@@ -104,6 +104,29 @@ test('Presupuestos · PUT: price fija el unitario a mano (manual), price:null vu
   assert.deepEqual(r.order.lines, [{ ref: REF, qty: 2, unit: 67.65, total: 135.3 }, { ref: REF2, qty: 5, unit: 15.82, total: 79.1 }], 'null vuelve a la tarifa y qty cambiada también; manual desaparece');
   assert.equal(r.order.total, 214.4); assert.deepEqual(r.order.history.map((h) => [h.kind, h.rev]), [['edit', 1], ['edit', 2], ['edit', 3]]);
 });
+test('Presupuestos · PUT: cambiar la referencia de una línea la sustituye (no se suma), se valora con la tarifa de hoy si no trae precio, un precio escrito es manual, la antigua sigue en original y una ref desconocida o repetida se rechaza', async () => {
+  const { env, jefa, duena } = await setup(), n = await place(env), before = stored(env, n);
+  await setPrices(env, 70, 20);                                                                                      // la tarifa de hoy: REF 70, REF2 20
+  // REF (2 uds.) pasa a REF3 (sin precio en la tarifa): línea nueva «a consultar»; REF2 no se toca y conserva el precio de cuando se pidió
+  let r = await q(env, jefa, n, { method: 'PUT', body: edit(0, { lines: [{ ref: REF3, qty: 2 }, { ref: REF2, qty: 3 }] }) }); assert.equal(r.status, 200);
+  let o = (await r.json()).order;
+  assert.deepEqual(o.lines, [{ ref: REF3, qty: 2, unit: null, total: null }, { ref: REF2, qty: 3, unit: 15.82, total: 47.46 }], 'la nueva sustituye a la antigua; la otra línea no cambia');
+  assert.deepEqual([o.total, o.unpriced, o.rev], [47.46, 1, 1]); assert.deepEqual(o.original.lines, before.lines, 'lo que llegó de la web (con la referencia antigua) se conserva');
+  // REF3 pasa a REF sin precio escrito: tarifa de hoy (70); y con un precio escrito: manual
+  o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(1, { lines: [{ ref: REF, qty: 2 }, { ref: REF2, qty: 3 }] }) })).json()).order;
+  assert.deepEqual(o.lines[0], { ref: REF, qty: 2, unit: 70, total: 140 }, 'una referencia que no estaba en el presupuesto se valora con la tarifa de hoy');
+  o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(2, { lines: [{ ref: REF3, qty: 2, price: 9.9 }, { ref: REF2, qty: 3 }] }) })).json()).order;
+  assert.deepEqual(o.lines[0], { ref: REF3, qty: 2, unit: 9.9, total: 19.8, manual: true }, 'con precio escrito, la referencia nueva queda con precio manual');
+  // lo que rompería el presupuesto se rechaza y no cambia nada
+  const disk = stored(env, n);
+  for (const [lines, msg] of [[[{ ref: 'NOEXISTE', qty: 2 }, { ref: REF2, qty: 3 }], 'Referencia desconocida: NOEXISTE'], [[{ ref: '', qty: 2 }], 'Referencia desconocida: (vacía)'], [[{ ref: REF, qty: 2 }, { ref: REF, qty: 1 }], `Línea repetida: ${REF}`], [[{ ref: REF2, qty: 2 }, { ref: REF2, qty: 3 }], `Línea repetida: ${REF2}`]]) {
+    const x = await q(env, jefa, n, { method: 'PUT', body: edit(3, { lines }) }); assert.equal(x.status, 400, msg); assert.equal((await x.json()).error, msg);
+  }
+  assert.deepEqual(stored(env, n), disk, 'y el registro no cambia');
+  // el propietario también puede; sin sesión no
+  const own = await q(env, duena, n, { method: 'PUT', body: edit(3, { lines: [{ ref: REF, qty: 2 }, { ref: REF2, qty: 3 }] }) }); assert.equal(own.status, 200); assert.equal((await own.json()).order.lines[0].ref, REF);
+  assert.equal((await q(env, null, n, { method: 'PUT', body: edit(4) })).status, 401);
+});
 test('Presupuestos · PUT: customer y quoteNote son opcionales (si faltan se conservan); quoteNote "" la quita; el token maestro firma como «maestro»', async () => {
   const { env, jefa } = await setup(), n = await place(env), before = stored(env, n);
   let o = (await (await q(env, jefa, n, { method: 'PUT', body: edit(0, { quoteNote: 'Entrega en 10 días' }) })).json()).order;

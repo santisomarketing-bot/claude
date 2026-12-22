@@ -409,6 +409,28 @@ console.log('\n11) Presupuestos recibidos: detalle, edición (con historial y co
   // f) números que no existen o no tienen forma de número
   await go('#recibidos/TV-20990101-0001', '[data-qr-root] .notice'); ok(/No existe ese presupuesto/.test(await page.locator('main').innerText()), 'un número que no existe → «No existe ese presupuesto»');
   await go('#recibidos/..%2F..%2Fx', '[data-qr-root] .notice'); ok(/no válido/.test(await page.locator('main').innerText()), 'un número sin forma de número ni se pide al servidor');
+  // f2) cambiar la REFERENCIA de una línea a mano (con un presupuesto nuevo, para no tocar las revisiones del de arriba)
+  const RP = await fetch(API + '/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: SITE }, body: JSON.stringify({ customer: { name: 'Pablo Refs', company: 'Refs SL', email: 'pablo@refs.es', privacy: true }, lines: [{ ref: R_RES, qty: 5 }, { ref: R_RES2, qty: 2 }] }) }).then((r) => r.json());
+  ok(RP.ok && RP.number, `un presupuesto nuevo para probar el cambio de referencia (${RP.number})`);
+  await go('#recibidos/' + RP.number + '/editar', '[data-qr-edit]');
+  ok((await page.locator('[data-qr-lineref="0"]').inputValue()) === R_RES && (await page.locator('[data-qr-lineref="1"]').inputValue()) === R_RES2, 'la referencia de cada línea sale en un campo editable');
+  const nombre0 = await page.locator('.qr-edit tbody tr').first().locator('td').nth(1).innerText();
+  await page.fill('[data-qr-lineref="0"]', 'NO-EXISTE-123'); await page.locator('[data-qr-lineref="0"]').blur();
+  ok(/no está en el catálogo/.test(await say()) && (await page.locator('[data-qr-lineref="0"]').inputValue()) === R_RES, 'una referencia que no existe se avisa y se deja la anterior');
+  await page.fill('[data-qr-lineref="0"]', R_RES2.toLowerCase()); await page.locator('[data-qr-lineref="0"]').blur();
+  ok(/ya está en otra línea/.test(await say()) && (await page.locator('[data-qr-lineref="0"]').inputValue()) === R_RES, 'una referencia que ya está en otra línea se avisa y se deja la anterior');
+  await page.fill('[data-qr-lineref="0"]', '  ' + R_BO.toLowerCase() + ' '); await page.locator('[data-qr-lineref="0"]').blur();
+  ok((await page.locator('[data-qr-lineref="0"]').inputValue()) === R_BO && (await say()) === '', 'una referencia del catálogo se acepta (sin importar mayúsculas ni espacios) y quita el aviso');
+  const fila0 = await page.locator('.qr-edit tbody tr').first().innerText();
+  ok(fila0.includes('antes: ' + R_RES) && !fila0.includes(nombre0.split('\n')[0]), `la fila muestra la referencia anterior («antes: ${R_RES}») y el artículo nuevo`);
+  await page.click('[data-qr-save]'); await page.waitForSelector('[data-qr-root] h1 .tag', { timeout: 8000 });
+  const orp = await getO(RP.number);
+  ok(orp.rev === 1 && orp.lines[0].ref === R_BO && orp.lines[0].qty === 5 && orp.lines[0].unit === 49.128 && orp.lines[0].total === 245.64 && orp.lines[1].ref === R_RES2 && orp.lines.length === 2 && orp.original.lines[0].ref === R_RES, 'guardado en el servidor: la referencia nueva sustituye a la antigua y se valora con la tarifa; lo que llegó de la web conserva la antigua');
+  ok((await page.locator('main table').first().innerText()).includes(R_BO) && !(await page.locator('main table').first().innerText()).includes(R_RES + '\n'), 'el detalle enseña la referencia nueva');
+  // y el servidor decide: aunque alguien salte el panel, una referencia que no existe o repetida no se guarda
+  const mal = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: 1, lines: [{ ref: 'NO-EXISTE-123', qty: 1 }] }) }).then((r) => r.json());
+  const rep = await fetch(API + '/api/orders/' + RP.number, { method: 'PUT', headers: AUTH, body: JSON.stringify({ rev: 1, lines: [{ ref: R_BO, qty: 1 }, { ref: R_BO, qty: 2 }] }) }).then((r) => r.json());
+  ok(mal.ok === false && /desconocida/i.test(mal.error) && rep.ok === false && /repetida/i.test(rep.error) && (await getO(RP.number)).rev === 1, 'el servidor rechaza una referencia desconocida o repetida aunque no pase por el panel');
   ok(!errs.length, 'sin errores de JS' + (errs.length ? ': ' + errs[0] : ''));
   await ctx.close();
   // g) el propietario puede lo mismo (ver, editar, reenviar) pero la API le oculta lo interno

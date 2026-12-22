@@ -197,6 +197,39 @@ function test_qt_put_pricing_rules()
     T::same([\Torivac\Util::round2(9999999.9999 * 1000000), 1000000], [$big['total'], $big['lines'][0]['qty']], 'cantidad máxima × precio máximo, redondeado a céntimos');
 }
 
+/** 3 bis · Cambiar la referencia de una línea (el panel la deja editar a mano): la nueva SUSTITUYE a la antigua (no se suman), se valora con la tarifa de hoy si no trae precio, un precio escrito es manual, la antigua sigue en «original», y una referencia desconocida o repetida se rechaza sin tocar el registro. */
+function test_qt_put_change_line_reference()
+{
+    $s = qt_setup();
+    $n = $s['n'][0];
+    $h = bearer($s['mgr']);
+    $before = qt_rec($n);
+    T::same(['TT0020210', 'P16633'], array_map(function ($l) { return $l['ref']; }, $before['lines']), 'el pedido de partida lleva TT0020210 y P16633');
+    qt_tariff(['TT0020210' => ['p' => 20.0], 'P16633' => ['p' => 100.0], 'R100' => ['p' => 5.5]]);
+    // TT0020210 (12 uds.) pasa a R100 con la misma cantidad: línea nueva, tarifa de hoy; la otra línea no se toca (conserva su precio de cuando se pidió)
+    $r = qt_call('PUT', "/orders/$n", ['rev' => 0, 'lines' => [['ref' => 'R100', 'qty' => 12], ['ref' => 'P16633', 'qty' => 3]]], $h);
+    T::same(200, $r->status, 'cambiar la referencia de una línea es una edición normal');
+    $o = $r->body['order'];
+    T::same([['ref' => 'R100', 'qty' => 12, 'unit' => 5.5, 'total' => 66.0], ['ref' => 'P16633', 'qty' => 3, 'unit' => 67.65, 'total' => 202.95]], $o['lines'], 'la referencia nueva sustituye a la antigua y se valora con la tarifa de hoy; la otra línea no cambia');
+    T::same([268.95, 0, 1], [$o['total'], $o['unpriced'], $o['rev']], 'total, sin precio y revisión');
+    T::same($before['lines'], $o['original']['lines'], 'lo que llegó de la web (con la referencia antigua) se conserva');
+    // R100 pasa a TT0020210 con un precio escrito a mano: manual
+    $r = qt_call('PUT', "/orders/$n", ['rev' => 1, 'lines' => [['ref' => 'TT0020210', 'qty' => 12, 'price' => 9.9], ['ref' => 'P16633', 'qty' => 3]]], $h);
+    T::same([['ref' => 'TT0020210', 'qty' => 12, 'unit' => 9.9, 'total' => 118.8, 'manual' => true], ['ref' => 'P16633', 'qty' => 3, 'unit' => 67.65, 'total' => 202.95]], $r->body['order']['lines'], 'con precio escrito, la referencia nueva queda con precio manual');
+    // una referencia desconocida, vacía o repetida se rechaza y el registro no cambia
+    $disk = qt_rec($n);
+    foreach ([[[['ref' => 'NOEXISTE', 'qty' => 12], ['ref' => 'P16633', 'qty' => 3]], 'Referencia desconocida: NOEXISTE'], [[['ref' => '', 'qty' => 12]], 'Referencia desconocida: (vacía)'],
+        [[['ref' => 'TT0020210', 'qty' => 12], ['ref' => 'TT0020210', 'qty' => 1]], 'Línea repetida: TT0020210'], [[['ref' => 'P16633', 'qty' => 12], ['ref' => 'P16633', 'qty' => 3]], 'Línea repetida: P16633']] as [$lines, $msg]) {
+        $x = qt_call('PUT', "/orders/$n", ['rev' => 2, 'lines' => $lines], $h);
+        T::same([400, $msg], [$x->status, $x->body['error']], 'rechaza: ' . $msg);
+    }
+    T::same($disk, qt_rec($n), 'y no cambia nada del registro');
+    // el propietario también puede cambiar la referencia; el servidor decide, no el navegador
+    $own = qt_call('PUT', "/orders/$n", ['rev' => 2, 'lines' => [['ref' => 'R100', 'qty' => 12], ['ref' => 'P16633', 'qty' => 3]]], bearer($s['own']));
+    T::same([200, 'R100'], [$own->status, $own->body['order']['lines'][0]['ref']], 'el propietario también cambia la referencia');
+    T::same(401, qt_call('PUT', "/orders/$n", ['rev' => 3, 'lines' => [['ref' => 'TT0020210', 'qty' => 12]]])->status, 'sin sesión: 401');
+}
+
 /** 3 · original se guarda una sola vez; rev sube de uno en uno; history crece y se corta en 50 (se descartan las más antiguas). */
 function test_qt_put_original_once_and_history_capped_at_50()
 {

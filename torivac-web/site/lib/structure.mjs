@@ -9,6 +9,12 @@
 //   problems: referencias que no existen, ciclos o una ficha sin categoría: la compilación se detiene (saldría una web rota).
 //   missing:  reglas que ya no tienen efecto (la categoría ya está en ese padre, el producto ya no está en esa categoría): se avisan para que la regla no se pudra en silencio.
 //
+//   applyCategoryImages({ rules, categories, exists }) → { applied, missing, problems }
+//     rules: [{ category, image: { file, thumb, w, h }, why }]   la foto de la tarjeta de una categoría (Productos, subcategorías, menú). `file` y `thumb` son archivos que YA están en site/ (`exists(ruta)` lo comprueba).
+//
+//   applyHeroes({ rules, heroOf, categories, exists }) → { applied, missing, problems }
+//     rules: [{ category, hero: { file, w, h }, why }]   la foto grande que «Original» enseña junto al texto de la página de una categoría (site.heroOf)
+//
 //   applyLayout({ rules, layout }) → { applied, missing, problems }   (solo aspecto «Original»)
 //     «Original» enseña las categorías en el ORDEN de la web actual (data/catalog/original-layout.json: `shop` = tarjetas de la página de Productos, `panel` = menú flotante, `sub[padre]` = subcategorías
 //     de cada categoría) y SOLO enseña las que están en esa lista. Una categoría nueva no está: existe pero no se ve. Estas reglas la colocan sin tocar el archivo:
@@ -69,6 +75,39 @@ export function applyLayout({ rules = [], layout = {} }) {
       a.splice(i, 1);
       applied.push({ rule: tag, from: i, to: null });
     } else problems.push(`layout: lista «${r.list}» desconocida (shop, panel o sub)`);
+  }
+  return { applied, missing, problems };
+}
+
+/** Cambia la foto de varias categorías (la de sus tarjetas): cada regla da el archivo, su miniatura y su tamaño; los archivos tienen que existir en site/ (`exists`) y la categoría también. */
+export function applyCategoryImages({ rules = [], categories = [], exists = () => true }) {
+  const applied = [], missing = [], problems = [];
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  for (const r of rules) {
+    const c = byId.get(r.category), im = r.image || {};
+    if (!c) { problems.push(`foto: la categoría ${r.category} no existe`); continue; }
+    if (!im.file || !im.thumb || !(im.w > 0) || !(im.h > 0)) { problems.push(`foto: «${c.name?.es}» (${c.id}) necesita file, thumb, w y h`); continue; }
+    const falta = [im.file, im.thumb].filter((f) => !exists(f));
+    if (falta.length) { problems.push(`foto: «${c.name?.es}» (${c.id}): no existe ${falta.join(' ni ')}`); continue; }
+    if (c.image?.file === im.file) { missing.push({ rule: `image:${c.id}`, from: 'ya lleva esa foto' }); continue; }
+    applied.push({ rule: `image:${c.id}`, from: c.image?.file || null, to: im.file });
+    c.image = { file: im.file, thumb: im.thumb, w: im.w, h: im.h };
+  }
+  return { applied, missing, problems };
+}
+
+/** Cambia la foto grande de la página de varias categorías (`heroOf`, el mapa id → { file, w, h } de «Original»): el archivo tiene que existir en site/ (`exists`) y la categoría también. */
+export function applyHeroes({ rules = [], heroOf = new Map(), categories = [], exists = () => true }) {
+  const applied = [], missing = [], problems = [];
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  for (const r of rules) {
+    const c = byId.get(r.category), h = r.hero || {};
+    if (!c) { problems.push(`hero: la categoría ${r.category} no existe`); continue; }
+    if (!h.file || !(h.w > 0) || !(h.h > 0)) { problems.push(`hero: «${c.name?.es}» (${c.id}) necesita file, w y h`); continue; }
+    if (!exists(h.file)) { problems.push(`hero: «${c.name?.es}» (${c.id}): no existe ${h.file}`); continue; }
+    if (heroOf.get(c.id)?.file === h.file) { missing.push({ rule: `hero:${c.id}`, from: 'ya lleva esa foto' }); continue; }
+    applied.push({ rule: `hero:${c.id}`, from: heroOf.get(c.id)?.file || null, to: h.file });
+    heroOf.set(c.id, { file: h.file, w: h.w, h: h.h });
   }
   return { applied, missing, problems };
 }

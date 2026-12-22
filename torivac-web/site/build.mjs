@@ -17,7 +17,7 @@ import { THEMES, themeBootJs } from './lib/themes.mjs';
 import { plainTextScript, blogMarkdownScript } from './lib/shared-client.mjs';
 import { applyApproved } from './lib/proposals-apply.mjs';
 import { applyTerminology, applyPathFixes } from './lib/terminology.mjs';
-import { applyStructure, applyLayout } from './lib/structure.mjs';
+import { applyStructure, applyLayout, applyCategoryImages, applyHeroes } from './lib/structure.mjs';
 import { applyProductImages } from './lib/product-images.mjs';
 import { dropBuilderLabels } from './lib/outline.mjs';
 import { loadNewContent, applyNewContent } from './lib/newcontent.mjs';
@@ -174,6 +174,11 @@ const pathRedirects = [];
   console.log(`[ESTRUCTURA] ${rep.applied.length} cambio(s) de estructura`);
   for (const m of rep.missing) console.warn(`[ESTRUCTURA] sin efecto: ${m.rule} · ${m.from}`);
   if (rep.problems.length) { console.error('✗ data/catalog/estructura.curated.json:\n  - ' + rep.problems.join('\n  - ')); process.exit(2); }
+  // fotos de las tarjetas de categoría (estructura.curated.json › images): los archivos tienen que estar ya en site/
+  const im = applyCategoryImages({ rules: estructura.images || [], categories: [...byId.values()], exists: (f) => fs.existsSync(path.join(ROOT, 'site', f)) });
+  console.log(`[ESTRUCTURA] ${im.applied.length} foto(s) de categoría cambiada(s)`);
+  for (const m of im.missing) console.warn(`[ESTRUCTURA] sin efecto: ${m.rule} · ${m.from}`);
+  if (im.problems.length) { console.error('✗ data/catalog/estructura.curated.json (images):\n  - ' + im.problems.join('\n  - ')); process.exit(2); }
 }
 const nodes = new Map();
 for (const c of byId.values()) {
@@ -292,6 +297,10 @@ if (site.O) {
   site.orderSub = new Map(Object.entries(oLayout.sub).map(([k, ids]) => [canon(+k), pickCats(ids)]));
   site.oSections = new Map(Object.entries(oLayout.sections || {}).filter(([k]) => !k.startsWith('_')));          // cómo maqueta la web actual cada sección de las páginas (por id de sección de Elementor)
   site.heroOf = new Map(Object.entries(oLayout.hero || {}).map(([k, v]) => [canon(+k), v]));          // foto grande de cada categoría que la web actual enseña junto al texto (scripts/probe_original_heroes.mjs)
+  { const rep = applyHeroes({ rules: estructura.heroes || [], heroOf: site.heroOf, categories: flatVisible, exists: (f) => fs.existsSync(path.join(ROOT, 'site', f)) });          // estructura.curated.json › heroes: la foto grande de la página de una categoría
+    console.log(`[ESTRUCTURA] ${rep.applied.length} foto(s) grande(s) de categoría cambiada(s)`);
+    for (const m of rep.missing) console.warn(`[ESTRUCTURA] sin efecto: ${m.rule} · ${m.from}`);
+    if (rep.problems.length) { console.error('✗ data/catalog/estructura.curated.json (heroes):\n  - ' + rep.problems.join('\n  - ')); process.exit(2); } }
   for (const c of flatVisible) if (!c.children.length && prodIdsOf(c).length === 1) site.leafProduct.set(c.id, prodById.get(prodIdsOf(c)[0]));
   for (const l of LANGS) {
     const sec = ((pages[l] || {})[site.home[l]]?.sections || [])[6], hs = (sec?.blocks || []).filter((b) => b.t === 'h'), ps = (sec?.blocks || []).filter((b) => b.t === 'p' && !/reCAPTCHA|^\./.test(b.h));
