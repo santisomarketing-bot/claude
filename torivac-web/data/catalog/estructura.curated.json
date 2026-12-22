@@ -406,6 +406,66 @@
     ]
    ],
    "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "product",
+   "id": 964,
+   "lang": "es",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Resistencias – Banco de carga",
+     "Banco de carga"
+    ]
+   ],
+   "why": "Petición del cliente (22 dic 2026): el nombre «Resistencias – Banco de carga» está mal; al ser Bancos de carga una categoría propia, la ficha se llama solo «Banco de carga»."
+  },
+  {
+   "scope": "product",
+   "id": 964,
+   "lang": "en",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Resistors – Load bank",
+     "Load bank"
+    ]
+   ],
+   "why": "Petición del cliente (22 dic 2026): el nombre «Resistors – Load bank» está mal; al ser Bancos de carga una categoría propia, la ficha se llama solo «Load bank»."
+  },
+  {
+   "scope": "product",
+   "id": 964,
+   "lang": "fr",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Résistances – Banc de charge",
+     "Banc de charge"
+    ]
+   ],
+   "why": "Petición del cliente (22 dic 2026): el nombre «Résistances – Banc de charge» está mal; al ser Bancos de carga una categoría propia, la ficha se llama solo «Banc de charge»."
+  },
+  {
+   "scope": "product",
+   "id": 964,
+   "lang": "de",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Widerstände – Lastbank",
+     "Lastbank"
+    ]
+   ],
+   "why": "Petición del cliente (22 dic 2026): el nombre «Widerstände – Lastbank» está mal; al ser Bancos de carga una categoría propia, la ficha se llama solo «Lastbank»."
   }
  ],
  "paths": [

@@ -89,7 +89,7 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error('  �
 // ── con el catálogo real, en el orden de la compilación
 {
   const est = load('estructura.curated.json');
-  ok(est.moves?.length === 2 && est.unassign?.length === 2 && est.images?.length === 2 && est.heroes?.length === 1 && est.layout?.length === 7 && est.texts?.length === 20 && est.paths?.length === 11, 'el archivo trae 2 movimientos, 2 desasignados, 2 fotos de tarjeta, 1 foto grande, 7 reglas de orden, 20 textos y 11 reglas de URL');
+  ok(est.moves?.length === 2 && est.unassign?.length === 2 && est.images?.length === 2 && est.heroes?.length === 1 && est.layout?.length === 7 && est.texts?.length === 24 && est.paths?.length === 11, 'el archivo trae 2 movimientos, 2 desasignados, 2 fotos de tarjeta, 1 foto grande, 7 reglas de orden, 24 textos y 11 reglas de URL');
   const products = load('products.json'), categories = load('categories.json'), pages = load('pages.json');
   const before = clone({ products, categories, pages });
   const terms = load('terminology.curated.json');
@@ -97,10 +97,13 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error('  �
   const byId = (a, id) => a.find((x) => x.id === id);
   // 1) textos
   const t = applyTerminology({ rules: est.texts, products, categories, pages });
-  ok(t.missing.length === 0 && t.applied.length === 20, 'los 20 textos surten efecto' + (t.missing.length ? ': ' + JSON.stringify(t.missing) : ''));
+  ok(t.missing.length === 0 && t.applied.length === 24, 'los 24 textos surten efecto' + (t.missing.length ? ': ' + JSON.stringify(t.missing) : ''));
   const nombres = { es: 'Resistencias', en: 'Resistors', fr: 'Résistances', de: 'Widerstände' };
   for (const [l, n] of Object.entries(nombres)) ok(byId(categories, 88).name[l] === n, `categoría 88 se llama «${n}» en ${l}`);
   ok(byId(categories, 93).name.es === 'Bancos de carga' && byId(categories, 93).name.en === 'Load banks', 'Bancos de carga conserva su nombre');
+  // la ficha 964 ya no se llama «Resistencias – Banco de carga» (petición del cliente, 22 dic 2026)
+  const ficha = { es: 'Banco de carga', en: 'Load bank', fr: 'Banc de charge', de: 'Lastbank' };
+  for (const [l, n] of Object.entries(ficha)) ok(byId(products, 964).name[l] === n, `la ficha 964 se llama «${n}» en ${l}`);
   ok(byId(categories, 95).name.es === 'Resistencias de puesta a tierra' && byId(categories, 95).name.en === 'Grounding resistors', 'Resistencias de puesta a tierra conserva su nombre');
   // las subcategorías llevan la palabra «Resistencia» en el título (documento del cliente), en los 4 idiomas
   const subs = { 92: { es: 'Resistencias cementadas', en: 'Cemented resistors', fr: 'Résistances cimentées', de: 'Zementierte Widerstände' }, 120: { es: 'Resistencia en caja', en: 'Boxed resistor', fr: 'Résistance en boîte', de: 'Widerstand in Box' }, 90: { es: 'Resistencias helicoidales', en: 'Helical resistors', fr: 'Résistances hélicoïdales', de: 'Wendelwiderstände' } };

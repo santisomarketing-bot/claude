@@ -2025,8 +2025,8 @@ Secciones: `[TEST-ESTRUCTURA]`
 - `lay` (l. 49) — Orden de «Original» de ejemplo: tarjetas (shop), menú (panel) y subcategorías de la 2.
 - `cats` (l. 69) — Dos categorías de ejemplo, cada una con su foto de tarjeta.
 - `byId` (l. 97) — Elemento de una lista de productos o categorías por su id.
-- `subtree` (l. 134) — Ids de una categoría y de todas sus descendientes.
-- `prodsOf` (l. 136) — Ids de los productos de una categoría y sus subcategorías, ordenados.
+- `subtree` (l. 137) — Ids de una categoría y de todas sus descendientes.
+- `prodsOf` (l. 139) — Ids de los productos de una categoría y sus subcategorías, ordenados.
 
 ### `test-newcontent.mjs`
 
