@@ -117,7 +117,7 @@ details.prop [aria-invalid=true]{border-color:var(--err);outline:2px solid var(-
 .qr-n.gg-l{width:100%;min-width:15rem;text-align:left}
 .qr-r{width:12rem;max-width:100%;padding:.45rem .6rem;border:1px solid var(--line-strong);border-radius:var(--radius);font:inherit;font-family:var(--mono,ui-monospace,monospace);text-align:left}
 .form input.qr-r{width:12rem;max-width:100%}
-.qr-a{width:100%;min-width:12rem;max-width:100%;padding:.45rem .6rem;border:1px solid var(--line-strong);border-radius:var(--radius);font:inherit;text-align:left}
+.qr-a{width:100%;min-width:26rem;max-width:100%;padding:.45rem .6rem;border:1px solid var(--line-strong);border-radius:var(--radius);font:inherit;text-align:left}
 .form input.qr-a{width:100%;max-width:100%}
 .qr-add{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:flex-end;margin-top:var(--s-3)}
 .qr-add .qr-f{flex:1 1 280px}
