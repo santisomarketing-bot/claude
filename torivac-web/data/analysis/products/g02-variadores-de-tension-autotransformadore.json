@@ -1,0 +1,1537 @@
+{
+ "group": "g02-variadores-de-tension-autotransformadore",
+ "products": [
+  {
+   "id_es": 294,
+   "slug": "a-medida-2",
+   "url_es": "https://grupotorivac.com/product/a-medida-2/",
+   "sku": "58923a85804f",
+   "names": {
+    "es": "Variador de tensión a medida",
+    "en": "Tailor-made voltage regulator",
+    "fr": "Régulateur de tension sur mesure",
+    "de": "Maßgeschneiderter Spannungsregler"
+   },
+   "urls": {
+    "es": "https://grupotorivac.com/product/a-medida-2/",
+    "en": "https://grupotorivac.com/en/product/a-medida-2/",
+    "fr": "https://grupotorivac.com/fr/product/a-medida-2/",
+    "de": "https://grupotorivac.com/de/product/a-medida-2/"
+   },
+   "ids": {
+    "es": 294,
+    "en": 15918,
+    "fr": 15884,
+    "de": 15886
+   },
+   "category_path_es": [
+    "Variadores de tensión - Autotransformadores regulables",
+    "Fabricación a medida"
+   ],
+   "categories_all_es": [
+    {
+     "id": 28,
+     "name": "Fabricación a medida",
+     "slug": "fabricacion-a-media"
+    }
+   ],
+   "type": "simple",
+   "short_description": {
+    "es": "Cada cliente es único, y por lo tanto hay matices o variaciones de productos estándar que precisan.\n\nEn TORIVAC hacemos adaptaciones de productos para que sea SU producto, desde un eje más largo para poder instalar el variador de tensión en el fondo de un armario, motorizaciones especiales en corriente continua o en trifásica, elementos de visualización concretos, tamaños especiales. Fijaciones adaptadas a su sistema etc.\n\nNo dude en consultarnos y le propondremos la solución óptima.",
+    "en": "Each customer is unique, and therefore there are nuances or variations of standard products that they require.\n\nIn TORIVAC we make adaptations of products to make it YOUR product, from a longer shaft to be able to install the voltage variator at the bottom of a cabinet, special motorizations in direct current or three-phase, specific display elements, special sizes. Fixings adapted to your system, etc.\n\nDo not hesitate to contact us and we will propose you the optimal solution.",
+    "fr": "Chaque client est unique et il existe donc des nuances ou des variations des produits standard dont il a besoin.\n\nChez TORIVAC, nous adaptons les produits pour en faire VOTRE produit, qu’il s’agisse d’un arbre plus long pour pouvoir installer le variateur de tension au fond d’une armoire, de motorisations spéciales en courant continu ou en triphasé, d’éléments d’affichage spécifiques, de tailles spéciales. Des fixations adaptées à votre système, etc.\n\nN’hésitez pas à nous contacter et nous vous proposerons la solution optimale.",
+    "de": "Jeder Kunde ist einzigartig, und daher gibt es Nuancen oder Variationen von Standardprodukten, die er benötigt.\n\nBei TORIVAC passen wir Produkte an, um es zu IHREM Produkt zu machen, von einer längeren Welle, um den Spannungsregler unten in einem Schrank installieren zu können, über spezielle Motorisierungen in Gleichstrom oder Drehstrom, spezifische Anzeigeelemente, Sondergrößen. An Ihr System angepasste Befestigungen, usw.\n\nZögern Sie nicht, uns zu kontaktieren und wir werden Ihnen die optimale Lösung vorschlagen."
+   },
+   "description_text": {
+    "es": "",
+    "en": "",
+    "fr": "",
+    "de": ""
+   },
+   "spec_tables": [],
+   "attributes": [],
+   "images": [
+    {
+     "src": "https://grupotorivac.com/wp-content/uploads/2025/02/4Z0A9199.jpg",
+     "alt": {
+      "es": "Maßgeschneiderter Spannungsregler",
+      "en": "Maßgeschneiderter Spannungsregler",
+      "fr": "Maßgeschneiderter Spannungsregler",
+      "de": "Maßgeschneiderter Spannungsregler"
+     },
+     "id": 9561
+    },
+    {
+     "src": "https://grupotorivac.com/wp-content/uploads/2025/01/controlador0-10.jpg",
+     "alt": {
+      "es": "Variador de tensión a medida",
+      "en": "Tailor-made voltage regulator",
+      "fr": "Régulateur de tension sur mesure",
+      "de": "Maßgeschneiderter Spannungsregler"
+     },
+     "id": 9114
+    },
+    {
+     "src": "https://grupotorivac.com/wp-content/uploads/2025/01/trifasico-servomotor.jpg",
+     "alt": {
+      "es": "Variador de tensión a medida",
+      "en": "Tailor-made voltage regulator",
+      "fr": "Régulateur de tension sur mesure",
+      "de": "Maßgeschneiderter Spannungsregler"
+     },
+     "id": 9202
+    }
+   ],
+   "pdf_links": [],
+   "voltage_mentions": [],
+   "power_mentions": [],
+   "variation_axes_hint": [
+    "Especificación a medida que pida el cliente (longitud de eje, motorización especial en corriente continua o trifásica, elementos de visualización, tamaños, fijaciones): sin opciones cerradas ni referencias en la web; se tramita como consulta/presupuesto"
+   ],
+   "orderable_items": [],
+   "extra_sections": [
+    {
+     "title": "CONTACTA CON NOSOTROS",
+     "text": "¿Necesita asesoramiento técnico o un presupuesto?\n Escríbenos y te la resolveremos\n\nEn Torivac encontrareis una amplia gama de productos especializados para la regulación de la tensión, diseñados para ofrecer el máximo rendimiento en aplicaciones industriales y sistemas eléctricos de alta exigencia. Disponemos de múltiples medidas y formatos, además de opciones de fabricación a medida que garantizan una solución adaptada a cada necesidad. Nuestro equipo de expertos está preparado para asesorarle en la mejor elección para su proyecto.\n\nPor favor, activa JavaScript en tu navegador para completar este formulario.\n\n*\nHe leído y acepto la política de privacidad\nEnviar\n\nEste sitio está protegido por reCAPTCHA y se aplican la Política de Privacidad y los Términos del Servicio de Google.",
+     "lang": "es",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "CONTACT WITH US",
+     "text": "Do you need technical advice or a quotation?\n Write us and we will solve it for you\n\nIn Torivac you will find a wide range of specialized products for voltage regulation, designed to offer maximum performance in industrial applications and high demanding electrical systems. We have multiple sizes and formats, as well as custom manufacturing options that guarantee a solution adapted to every need. Our team of experts is ready to advise you on the best choice for your project. \n\nPlease enable JavaScript in your browser to complete this form.\n\n*\nI agree to the privacy policy\nSend\n\nThis site is protected by reCAPTCHA and Google’s Privacy Policy and Terms of Service apply.",
+     "lang": "en",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explore similar products",
+     "text": "- Tailor-made voltage regulator",
+     "lang": "en",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACTEZ-NOUS",
+     "text": "Vous avez besoin d'un conseil technique ou d'un devis ?\n Écrivez-nous et nous résoudrons le problème pour vous.\n\nChez Torivac, vous trouverez une large gamme de produits spécialisés pour la régulation de la tension, conçus pour offrir des performances maximales dans les applications industrielles et les systèmes électriques très exigeants. Nous disposons d’une large gamme de tailles et de formats, ainsi que d’options de fabrication sur mesure qui garantissent une solution adaptée à chaque besoin. Notre équipe d’experts est prête à vous conseiller sur le meilleur choix pour votre projet. \n\nVeuillez activer JavaScript dans votre navigateur pour remplir ce formulaire.\n\n*\nIl a accepté et accepté la politique de confidentialité\nEnvoyer\n\nCe site est protégé par reCAPTCHA et les règles de confidentialité et les conditions d’utilisation de Google s’appliquent.",
+     "lang": "fr",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Découvrez des produits similaires",
+     "text": "- Régulateur de tension sur mesure",
+     "lang": "fr",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "KONTAKT US",
+     "text": "Benötigen Sie eine technische Beratung oder ein Angebot?\n Schreiben Sie uns und wir werden es für Sie lösen\n\nBei Torivac finden Sie eine große Auswahl an spezialisierten Produkten für die Spannungsregelung, die für maximale Leistung in industriellen Anwendungen und sehr anspruchsvollen elektrischen Systemen entwickelt wurden. Wir verfügen über eine große Auswahl an Größen und Formaten sowie über kundenspezifische Fertigungsmöglichkeiten, die Ihnen eine an jeden Bedarf angepasste Lösung garantieren. Unser Expertenteam berät Sie gerne bei der Auswahl der besten Lösung für Ihr Projekt. \n\nBitte aktiviere JavaScript in deinem Browser, um dieses Formular fertigzustellen.\n\n*\nHij gaat akkoord met het privacybeleid.\nVersturen\n\nDiese Seite ist durch reCAPTCHA geschützt und es gelten die Datenschutzbestimmungen und Nutzungsbedingungen von Google.",
+     "lang": "de",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Ähnliche Produkte erkunden",
+     "text": "- Maßgeschneiderter Spannungsregler",
+     "lang": "de",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    }
+   ],
+   "seo": {
+    "es": {
+     "title": "Variador de tensión a medida - Torivac",
+     "meta_description": "Cada cliente es único, y por lo tanto hay matices o variaciones de productos estándar que precisan. Fabricado por Torivac.",
+     "og_title": "Variador de tensión a medida - Torivac",
+     "og_description": "Cada cliente es único, y por lo tanto hay matices o variaciones de productos estándar que precisan. Fabricado por Torivac.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2025/02/4Z0A9199.jpg",
+     "canonical": "https://grupotorivac.com/product/a-medida-2/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:04:32",
+     "source": "rest/product.es.json yoast_head_json"
+    },
+    "en": {
+     "title": "Tailor-made voltage regulator - Torivac",
+     "meta_description": "Each customer is unique, and therefore there are nuances or variations of standard products that they require.",
+     "og_title": "Tailor-made voltage regulator - Torivac",
+     "og_description": "Each customer is unique, and therefore there are nuances or variations of standard products that they require.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2025/02/4Z0A9199.jpg",
+     "canonical": "https://grupotorivac.com/product/a-medida-2/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:36",
+     "source": "rest/product.en.json yoast_head_json"
+    },
+    "fr": {
+     "title": "Régulateur de tension sur mesure - Torivac",
+     "meta_description": "Chaque client est unique et il existe donc des nuances ou des variations des produits standard dont il a besoin.",
+     "og_title": "Régulateur de tension sur mesure - Torivac",
+     "og_description": "Chaque client est unique et il existe donc des nuances ou des variations des produits standard dont il a besoin.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2025/02/4Z0A9199.jpg",
+     "canonical": "https://grupotorivac.com/product/a-medida-2/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:13",
+     "source": "rest/product.fr.json yoast_head_json"
+    },
+    "de": {
+     "title": "Maßgeschneiderter Spannungsregler - Torivac",
+     "meta_description": "Jeder Kunde ist einzigartig, und daher gibt es Nuancen oder Variationen von Standardprodukten, die er benötigt.",
+     "og_title": "Maßgeschneiderter Spannungsregler - Torivac",
+     "og_description": "Jeder Kunde ist einzigartig, und daher gibt es Nuancen oder Variationen von Standardprodukten, die er benötigt.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2025/02/4Z0A9199.jpg",
+     "canonical": "https://grupotorivac.com/product/a-medida-2/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:14",
+     "source": "rest/product.de.json yoast_head_json"
+    }
+   },
+   "translation_status": {
+    "en": "ok",
+    "fr": "ok",
+    "de": "ok"
+   },
+   "quality_flags": [
+    "descripcion_vacia",
+    "sin_modelos",
+    "sin_alt",
+    "texto_en_idioma_incorrecto",
+    "nombre_de_archivo_poco_descriptivo",
+    "relacionados_autorreferente",
+    "canonical_apunta_a_es",
+    "sin_h1_en_traducciones",
+    "sku_no_comercial"
+   ],
+   "gaps": [
+    "description vacía en es/en/fr/de: todo el texto está en short_description (3 párrafos); la página renderizada no añade secciones, tablas ni pestañas (solo el bloque de contacto).",
+    "Producto 'a medida' sin modelos, referencias, potencias ni tensiones: la web describe un servicio (eje más largo, motorizaciones especiales en corriente continua o trifásica, elementos de visualización, tamaños especiales, fijaciones) y remite a consulta. Sin ficha PDF ni tabla; orderable_items=[] (se tramita como consulta/presupuesto, no como referencia pedible).",
+    "Slug 'a-medida-2' (sufijo '-2'). Solo está asignado a la categoría 'Fabricación a medida' (id 28, slug 'fabricacion-a-media', con 'media' por 'medida'); la jerarquía hasta 'Variadores de tensión - Autotransformadores regulables' sale de product-map.json (category_path_es).",
+    "Imágenes: 3. La 1ª (id 9561, fichero '4Z0A9199.jpg', nombre de cámara) tiene alt 'Maßgeschneiderter Spannungsregler' (alemán) en los 4 idiomas, también en las páginas ES, EN y FR (texto en idioma incorrecto). Las otras dos tienen alt vacío en los 4 idiomas y la página renderizada pone el nombre del producto de cada idioma (valor automático, no descriptivo). En 'images[].alt' se ha guardado el alt de la biblioteca o, si está vacío, el renderizado.",
+    "Las imágenes 2 y 3 (controlador0-10.jpg, trifasico-servomotor.jpg) tienen ids distintos en EN (9115, 9203) y FR (9116, 9204); ES y DE usan 9114 y 9202 (mismos ficheros). Por el nombre de fichero y el título de medios ('Controller0-10', 'Servomotor triphasé') parecen un controlador 0-10 y un servomotor trifásico, no una variante a medida: comprobar con Torivac que son la imagen que se quiere mostrar.",
+    "Las páginas EN, FR y DE listan este mismo producto como único elemento de 'productos similares'; la página ES no muestra ese bloque.",
+    "Sin menciones numéricas de tensión ni de potencia (V, kV, VA, kVA, W) en nombre, descripción corta, página renderizada ni SEO de ningún idioma; el texto solo cita 'motorizaciones especiales en corriente continua o en trifásica' sin valores. voltage_mentions=[] y power_mentions=[].",
+    "SEO: en las páginas EN, FR y DE el canonical y el og:url de Yoast apuntan a la URL española (https://grupotorivac.com/product/a-medida-2/), no a la del propio idioma; los títulos y descripciones sí están traducidos. Las URLs propias de cada idioma (Store API) se conservan en 'urls' y el canonical de Yoast de cada idioma en seo.<idioma>.canonical.",
+    "Las páginas EN, FR y DE no renderizan ningún <h1> (el outline empieza en el h3 'Products' / 'Produits' / 'Produkte' del menú lateral); la página ES sí lo hace (h1 = nombre del producto).",
+    "SKU '58923a85804f' (12 caracteres hexadecimales) parece un hash generado por la importación, no una referencia comercial; la Store API lo repite igual en las traducciones. No hay referencia de fabricante en las fuentes.",
+    "Precio: la Store API devuelve price '0' y price_html vacío en todos los idiomas existentes (catálogo sin precios); no hay ningún dato de precio en las fuentes.",
+    "Plantilla de página con textos mal traducidos o en idioma equivocado (afecta a todas las páginas de producto del lote; se guarda tal cual en extra_sections): ES 'encontrareis' sin tilde en el párrafo del bloque de contacto; EN título del bloque de contacto 'CONTACT WITH US'; FR casilla de privacidad 'Il a accepté et accepté la politique de confidentialité'; DE 'KONTAKT US', casilla de privacidad en neerlandés ('Hij gaat akkoord met het privacybeleid.', botón 'Versturen').",
+    "El bloque 'productos similares' de la página lo genera WooCommerce y cambia entre idiomas (otros productos de otros lotes); se conserva en extra_sections y no se usa para voltage_mentions/power_mentions."
+   ]
+  },
+  {
+   "id_es": 310,
+   "slug": "doble-manual",
+   "url_es": "https://grupotorivac.com/product/doble-manual/",
+   "sku": "0e113f234788",
+   "names": {
+    "es": "Variador Doble manual",
+    "en": "Double manual variator",
+    "fr": "Double variateur manuel",
+    "de": "Doppelter manueller Variator"
+   },
+   "urls": {
+    "es": "https://grupotorivac.com/product/doble-manual/",
+    "en": "https://grupotorivac.com/en/product/double-manual-variator/",
+    "fr": "https://grupotorivac.com/fr/product/double-variateur-manuel/",
+    "de": "https://grupotorivac.com/de/product/doppelter-manueller-variator/"
+   },
+   "ids": {
+    "es": 310,
+    "en": 16297,
+    "fr": 16298,
+    "de": 16299
+   },
+   "category_path_es": [
+    "Variadores de tensión - Autotransformadores regulables",
+    "Variador Doble",
+    "Doble manual"
+   ],
+   "categories_all_es": [
+    {
+     "id": 44,
+     "name": "Doble manual",
+     "slug": "doble-manual"
+    },
+    {
+     "id": 33,
+     "name": "Variador Doble",
+     "slug": "dobles"
+    },
+    {
+     "id": 19,
+     "name": "Variadores de tensión - Autotransformadores regulables",
+     "slug": "variadores-de-tension"
+    }
+   ],
+   "type": "simple",
+   "short_description": {
+    "es": "Por medio de un botón de mando se actúa sobre el eje, este a su vez permite realizar la rotación del cursor de grafito seleccionando la tensión deseada en cada momento.\n\nDependiendo de la tensión incorporamos bobina de compensación.\n\nVer ficha técnica",
+    "en": "By means of a control button, the shaft is actuated, which in turn allows the rotation of the graphite cursor by selecting the desired tension at all times.\n\nDepending on the tension, we incorporate a compensation coil.\n\nSee data sheet",
+    "fr": "L’axe est actionné au moyen d’un bouton de commande qui, à son tour, permet la rotation du chariot en graphite en sélectionnant la tension souhaitée à tout moment.\n\nEn fonction de la tension, nous incorporons une bobine de compensation.\n\nVoir la fiche technique",
+    "de": "Die Achse wird über einen Drehknopf bedient, der wiederum die Drehung des Graphitläufers ermöglicht, indem er die gewünschte Spannung zu einem bestimmten Zeitpunkt wählt.\n\nJe nach Spannung bauen wir eine Ausgleichsspule ein.\n\nSiehe technisches Datenblatt"
+   },
+   "description_text": {
+    "es": "",
+    "en": "",
+    "fr": "",
+    "de": ""
+   },
+   "spec_tables": [],
+   "attributes": [],
+   "images": [
+    {
+     "src": "https://grupotorivac.com/wp-content/uploads/2022/05/doble_manual-1.png",
+     "alt": {
+      "es": "Variador Doble manual",
+      "en": "Double manual variator",
+      "fr": "Double variateur manuel",
+      "de": "Doppelter manueller Variator"
+     },
+     "id": 1070
+    }
+   ],
+   "pdf_links": [
+    {
+     "url": "https://grupotorivac.com/wp-content/uploads/2023/02/Variador-tension-doble-regulacion-manual.pdf",
+     "label": "Ver ficha técnica",
+     "labels": {
+      "es": "Ver ficha técnica",
+      "en": "See data sheet",
+      "fr": "Voir la fiche technique",
+      "de": "Siehe technisches Datenblatt"
+     },
+     "found_in": [
+      "es",
+      "en",
+      "fr",
+      "de"
+     ]
+    }
+   ],
+   "voltage_mentions": [],
+   "power_mentions": [],
+   "variation_axes_hint": [
+    "Potencia (VA) de cada uno de los dos variadores (no figura en la web; ver ficha técnica PDF)",
+    "Tensión (según el texto, de ella depende que se incorpore bobina de compensación; los valores no figuran en la web, ver ficha técnica PDF)"
+   ],
+   "orderable_items": [],
+   "extra_sections": [
+    {
+     "title": "CONTACTA CON NOSOTROS",
+     "text": "¿Necesita asesoramiento técnico o un presupuesto?\n Escríbenos y te la resolveremos\n\nEn Torivac encontrareis una amplia gama de productos especializados para la regulación de la tensión, diseñados para ofrecer el máximo rendimiento en aplicaciones industriales y sistemas eléctricos de alta exigencia. Disponemos de múltiples medidas y formatos, además de opciones de fabricación a medida que garantizan una solución adaptada a cada necesidad. Nuestro equipo de expertos está preparado para asesorarle en la mejor elección para su proyecto.\n\nPor favor, activa JavaScript en tu navegador para completar este formulario.\n\n*\nHe leído y acepto la política de privacidad\nEnviar\n\nEste sitio está protegido por reCAPTCHA y se aplican la Política de Privacidad y los Términos del Servicio de Google.",
+     "lang": "es",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explora productos similares",
+     "text": "- Variador de tensión portatil\n- Accesorios de mando\n- Comunicación MODBUS\n- Variador Monofásico motorizado",
+     "lang": "es",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACT WITH US",
+     "text": "Do you need technical advice or a quotation?\n Write us and we will solve it for you\n\nIn Torivac you will find a wide range of specialized products for voltage regulation, designed to offer maximum performance in industrial applications and high demanding electrical systems. We have multiple sizes and formats, as well as custom manufacturing options that guarantee a solution adapted to every need. Our team of experts is ready to advise you on the best choice for your project. \n\nPlease enable JavaScript in your browser to complete this form.\n\n*\nI agree to the privacy policy\nSend\n\nThis site is protected by reCAPTCHA and Google’s Privacy Policy and Terms of Service apply.",
+     "lang": "en",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explore similar products",
+     "text": "- MODBUS communication\n- Regulating accessories\n- Single-phase motorized inverter\n- Motorized three-phase inverter",
+     "lang": "en",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACTEZ-NOUS",
+     "text": "Vous avez besoin d'un conseil technique ou d'un devis ?\n Écrivez-nous et nous résoudrons le problème pour vous.\n\nChez Torivac, vous trouverez une large gamme de produits spécialisés pour la régulation de la tension, conçus pour offrir des performances maximales dans les applications industrielles et les systèmes électriques très exigeants. Nous disposons d’une large gamme de tailles et de formats, ainsi que d’options de fabrication sur mesure qui garantissent une solution adaptée à chaque besoin. Notre équipe d’experts est prête à vous conseiller sur le meilleur choix pour votre projet. \n\nVeuillez activer JavaScript dans votre navigateur pour remplir ce formulaire.\n\n*\nIl a accepté et accepté la politique de confidentialité\nEnvoyer\n\nCe site est protégé par reCAPTCHA et les règles de confidentialité et les conditions d’utilisation de Google s’appliquent.",
+     "lang": "fr",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Découvrez des produits similaires",
+     "text": "- Accessoires de contrôle\n- Communication MODBUS\n- Accessoires de régulation\n- Inverseur motorisé triphasé",
+     "lang": "fr",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "KONTAKT US",
+     "text": "Benötigen Sie eine technische Beratung oder ein Angebot?\n Schreiben Sie uns und wir werden es für Sie lösen\n\nBei Torivac finden Sie eine große Auswahl an spezialisierten Produkten für die Spannungsregelung, die für maximale Leistung in industriellen Anwendungen und sehr anspruchsvollen elektrischen Systemen entwickelt wurden. Wir verfügen über eine große Auswahl an Größen und Formaten sowie über kundenspezifische Fertigungsmöglichkeiten, die Ihnen eine an jeden Bedarf angepasste Lösung garantieren. Unser Expertenteam berät Sie gerne bei der Auswahl der besten Lösung für Ihr Projekt. \n\nBitte aktiviere JavaScript in deinem Browser, um dieses Formular fertigzustellen.\n\n*\nHij gaat akkoord met het privacybeleid.\nVersturen\n\nDiese Seite ist durch reCAPTCHA geschützt und es gelten die Datenschutzbestimmungen und Nutzungsbedingungen von Google.",
+     "lang": "de",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Ähnliche Produkte erkunden",
+     "text": "- Zubehör kontrollieren\n- MODBUS-Kommunikation\n- Dubbele gemotoriseerde variator\n- Einphasiger manueller Antrieb mit variabler Geschwindigkeit",
+     "lang": "de",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    }
+   ],
+   "seo": {
+    "es": {
+     "title": "Variador Doble manual - Torivac",
+     "meta_description": "Por medio de un botón de mando se actúa sobre el eje, este a su vez permite realizar la rotación del cursor de grafito seleccionando la tensión.",
+     "og_title": "Variador Doble manual - Torivac",
+     "og_description": "Por medio de un botón de mando se actúa sobre el eje, este a su vez permite realizar la rotación del cursor de grafito seleccionando la tensión.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/doble_manual-1.png",
+     "canonical": "https://grupotorivac.com/product/doble-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:04:35",
+     "source": "rest/product.es.json yoast_head_json"
+    },
+    "en": {
+     "title": "Double manual variator - Torivac",
+     "meta_description": "By means of a control button, the shaft is actuated, which in turn allows the rotation of the graphite cursor by selecting the desired tension.",
+     "og_title": "Double manual variator - Torivac",
+     "og_description": "By means of a control button, the shaft is actuated, which in turn allows the rotation of the graphite cursor by selecting the desired tension.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/doble_manual-1.png",
+     "canonical": "https://grupotorivac.com/product/doble-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:48",
+     "source": "rest/product.en.json yoast_head_json"
+    },
+    "fr": {
+     "title": "Double variateur manuel - Torivac",
+     "meta_description": "L'axe est actionné au moyen d'un bouton de commande qui, à son tour, permet la rotation du chariot en graphite en sélectionnant la tension souhaitée.",
+     "og_title": "Double variateur manuel - Torivac",
+     "og_description": "L'axe est actionné au moyen d'un bouton de commande qui, à son tour, permet la rotation du chariot en graphite en sélectionnant la tension souhaitée.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/doble_manual-1.png",
+     "canonical": "https://grupotorivac.com/product/doble-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:48",
+     "source": "rest/product.fr.json yoast_head_json"
+    },
+    "de": {
+     "title": "Doppelter manueller Variator - Torivac",
+     "meta_description": "Die Achse wird über einen Drehknopf bedient, der wiederum die Drehung des Graphitläufers ermöglicht.",
+     "og_title": "Doppelter manueller Variator - Torivac",
+     "og_description": "Die Achse wird über einen Drehknopf bedient, der wiederum die Drehung des Graphitläufers ermöglicht.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/doble_manual-1.png",
+     "canonical": "https://grupotorivac.com/product/doble-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:49",
+     "source": "rest/product.de.json yoast_head_json"
+    }
+   },
+   "translation_status": {
+    "en": "ok",
+    "fr": "ok",
+    "de": "ok"
+   },
+   "quality_flags": [
+    "descripcion_vacia",
+    "sin_modelos",
+    "sin_alt",
+    "duplicado_posible",
+    "terminologia_dudosa",
+    "canonical_apunta_a_es",
+    "sin_h1_en_traducciones",
+    "sku_no_comercial"
+   ],
+   "gaps": [
+    "description vacía en los 4 idiomas: el texto está en short_description (2 párrafos + botón 'Ver ficha técnica'); la página renderizada no añade nada.",
+    "Texto casi idéntico al de 'Variador Monofásico manual' (866) y 'Variador Trifásico manual' (326): la primera frase solo cambia 'Por medio de' por 'Mediante'; aquí se añade 'Dependiendo de la tensión incorporamos bobina de compensación.' (sin indicar a partir de qué tensión). El texto no explica qué es un variador 'doble' (no menciona dos variadores); eso solo aparece en el PDF ('160 VA x 2 – 4000 VA x 2').",
+    "Sin tabla ni modelos en la web (spec_tables=[], orderable_items=[]). La ficha PDF enlazada (data/analysis/pdf-text/Variador-tension-doble-regulacion-manual/p001.txt, 1 pág., texto extraíble) contiene dos tablas por rango '160 VA x 2 – 4000 VA x 2' (Entrada/Input 230V, Salida/Output 230/250V) y '5000 VA x 2 – 11000 VA x 2' (Entrada/Input 230V, Salida/Output 230/250V), con columnas VA, intensidades In, dimensiones y peso. NO se incorpora aquí (fuente PDF, no web; sesión de PDFs) y no se ha verificado su coherencia interna.",
+    "Alt de la biblioteca de medios vacío en 1 de 1 imágenes (ES); la página renderizada pone como alt el nombre del producto de cada idioma (valor automático, no descriptivo). En 'images[].alt' se ha guardado el alt renderizado.",
+    "Terminología EN/FR: EN usa 'tension' ('selecting the desired tension', 'Depending on the tension') en vez de 'voltage' y traduce 'cursor de grafito' como 'graphite cursor' aquí pero como 'graphite traveller' en 866 y 326; FR 'chariot en graphite'. DE 'Graphitläufer'. Se conservan.",
+    "Sin menciones numéricas de tensión ni de potencia (V, kV, VA, kVA, W) en nombre, descripción corta, página renderizada ni SEO de ningún idioma; solo referencias cualitativas ('la tensión deseada', 'bobina de compensación'). Las cifras (entrada 230 V, salida 230/250 V, VA x 2) solo existen en el PDF. voltage_mentions=[] y power_mentions=[].",
+    "SEO: en las páginas EN, FR y DE el canonical y el og:url de Yoast apuntan a la URL española (https://grupotorivac.com/product/doble-manual/), no a la del propio idioma; los títulos y descripciones sí están traducidos. Las URLs propias de cada idioma (Store API) se conservan en 'urls' y el canonical de Yoast de cada idioma en seo.<idioma>.canonical.",
+    "Las páginas EN, FR y DE no renderizan ningún <h1> (el outline empieza en el h3 'Products' / 'Produits' / 'Produkte' del menú lateral); la página ES sí lo hace (h1 = nombre del producto).",
+    "SKU '0e113f234788' (12 caracteres hexadecimales) parece un hash generado por la importación, no una referencia comercial; la Store API lo repite igual en las traducciones. No hay referencia de fabricante en las fuentes.",
+    "Precio: la Store API devuelve price '0' y price_html vacío en todos los idiomas existentes (catálogo sin precios); no hay ningún dato de precio en las fuentes.",
+    "Plantilla de página con textos mal traducidos o en idioma equivocado (afecta a todas las páginas de producto del lote; se guarda tal cual en extra_sections): ES 'encontrareis' sin tilde en el párrafo del bloque de contacto; EN título del bloque de contacto 'CONTACT WITH US'; FR casilla de privacidad 'Il a accepté et accepté la politique de confidentialité'; DE 'KONTAKT US', casilla de privacidad en neerlandés ('Hij gaat akkoord met het privacybeleid.', botón 'Versturen').",
+    "El bloque 'productos similares' de la página lo genera WooCommerce y cambia entre idiomas (otros productos de otros lotes); se conserva en extra_sections y no se usa para voltage_mentions/power_mentions."
+   ]
+  },
+  {
+   "id_es": 308,
+   "slug": "doble-motorizado",
+   "url_es": "https://grupotorivac.com/product/doble-motorizado/",
+   "sku": "4e6209352a32",
+   "names": {
+    "es": "Variador Doble motorizado",
+    "en": "Dual motorized variator",
+    "fr": "Double inverseur motorisé",
+    "de": "Dubbele gemotoriseerde variator"
+   },
+   "urls": {
+    "es": "https://grupotorivac.com/product/doble-motorizado/",
+    "en": "https://grupotorivac.com/en/product/dual-motorized-variator/",
+    "fr": "https://grupotorivac.com/fr/product/double-inverseur-motorise/",
+    "de": "https://grupotorivac.com/de/product/doble-motorizado/"
+   },
+   "ids": {
+    "es": 308,
+    "en": 16300,
+    "fr": 16301,
+    "de": 16302
+   },
+   "category_path_es": [
+    "Variadores de tensión - Autotransformadores regulables",
+    "Variador Doble",
+    "Doble motorizado"
+   ],
+   "categories_all_es": [
+    {
+     "id": 34,
+     "name": "Doble motorizado",
+     "slug": "doble-motorizado"
+    },
+    {
+     "id": 33,
+     "name": "Variador Doble",
+     "slug": "dobles"
+    },
+    {
+     "id": 19,
+     "name": "Variadores de tensión - Autotransformadores regulables",
+     "slug": "variadores-de-tension"
+    }
+   ],
+   "type": "simple",
+   "short_description": {
+    "es": "Es utilizado fundamentalmente para regular los equipos a distancia ó para equipos estabilizadores. También es recomendable motorizar los variadores de tensión de grandes potencias, por la comodidad de uso que proporcionan.\n\nEn este tipo de regulación el eje del variador es accionado por un motor-reductor, mediante un conmutador manual que permite elevar o reducir la tensión de salida.\n\nLas motorizaciones que ensambla TORIVAC carecen de inercia, por lo que son ideales para control remoto.\n\nBajo demanda se fabrican modelos estabilizados por medio de una electrónica propia con una precisión del 2%.\n\nVer ficha técnica",
+    "en": "It is primarily used for remotely regulating equipment or for voltage stabilization equipment. It is also advisable to motorize high power voltage variators, for the convenience of use they provide.\n\nIn this type of regulation, the drive shaft is driven by a geared motor, by means of a manual switch that allows the output voltage to be raised or lowered.\n\nThe motors assembled by TORIVAC have no inertia, making them ideal for remote control.\n\nOn request, stabilized models are manufactured by means of our own electronics with an accuracy of 2%.\n\nSee technical data sheet",
+    "fr": "Il est principalement utilisé pour la commande à distance d’équipements ou pour la stabilisation d’équipements. Il est également conseillé de motoriser les variateurs de tension de forte puissance en raison de la facilité d’utilisation qu’ils procurent.\n\nDans ce type de régulation, l’arbre de l’onduleur est entraîné par un motoréducteur via un interrupteur manuel qui permet d’augmenter ou de diminuer la tension de sortie.\n\nLes moteurs assemblés par TORIVAC n’ont pas d’inertie, ce qui les rend idéaux pour la télécommande.\n\nSur demande, des modèles stabilisés peuvent être fabriqués à l’aide de notre propre électronique avec une précision de 2 %.\n\nVoir la fiche technique",
+    "de": "Het wordt voornamelijk gebruikt voor het op afstand regelen van apparatuur of voor spanningsstabilisatieapparatuur. Es ist auch ratsam, Hochleistungs-Spannungsvariatoren zu motorisieren, weil sie so einfach zu bedienen sind.\n\nBei dieser Art der Regelung wird die Wechselrichterwelle von einem Getriebemotor über einen manuellen Schalter angetrieben, mit dem die Ausgangsspannung erhöht oder gesenkt werden kann.\n\nDie von TORIVAC montierten Motoren haben keine Trägheit, was sie ideal für die Fernsteuerung macht.\n\nAuf Wunsch können stabilisierte Modelle mit unserer eigenen Elektronik mit einer Genauigkeit von 2% hergestellt werden.\n\nSiehe technisches Datenblatt"
+   },
+   "description_text": {
+    "es": "",
+    "en": "",
+    "fr": "",
+    "de": ""
+   },
+   "spec_tables": [],
+   "attributes": [],
+   "images": [
+    {
+     "src": "https://grupotorivac.com/wp-content/uploads/2022/12/DOBLE-MOTORIZADO.jpg",
+     "alt": {
+      "es": "Variador Doble motorizado",
+      "en": "Dual motorized variator",
+      "fr": "Double inverseur motorisé",
+      "de": "Dubbele gemotoriseerde variator"
+     },
+     "id": 1069
+    }
+   ],
+   "pdf_links": [
+    {
+     "url": "https://grupotorivac.com/wp-content/uploads/2023/02/Variador-tension-doble-regulacion-motorizada.pdf",
+     "label": "Ver ficha técnica",
+     "labels": {
+      "es": "Ver ficha técnica",
+      "en": "See technical data sheet",
+      "fr": "Voir la fiche technique",
+      "de": "Siehe technisches Datenblatt"
+     },
+     "found_in": [
+      "es",
+      "en",
+      "fr",
+      "de"
+     ]
+    }
+   ],
+   "voltage_mentions": [],
+   "power_mentions": [],
+   "variation_axes_hint": [
+    "Potencia (VA) de cada uno de los dos variadores (no figura en la web; ver ficha técnica PDF)",
+    "Tensión de entrada/salida (no figura en la web; ver ficha técnica PDF)",
+    "Modelo estabilizado con electrónica propia, precisión del 2 % (solo bajo demanda)"
+   ],
+   "orderable_items": [],
+   "extra_sections": [
+    {
+     "title": "CONTACTA CON NOSOTROS",
+     "text": "¿Necesita asesoramiento técnico o un presupuesto?\n Escríbenos y te la resolveremos\n\nEn Torivac encontrareis una amplia gama de productos especializados para la regulación de la tensión, diseñados para ofrecer el máximo rendimiento en aplicaciones industriales y sistemas eléctricos de alta exigencia. Disponemos de múltiples medidas y formatos, además de opciones de fabricación a medida que garantizan una solución adaptada a cada necesidad. Nuestro equipo de expertos está preparado para asesorarle en la mejor elección para su proyecto.\n\nPor favor, activa JavaScript en tu navegador para completar este formulario.\n\n*\nHe leído y acepto la política de privacidad\nEnviar\n\nEste sitio está protegido por reCAPTCHA y se aplican la Política de Privacidad y los Términos del Servicio de Google.",
+     "lang": "es",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explora productos similares",
+     "text": "- Variador de tensión portatil\n- Accesorios de mando\n- Variador Doble manual\n- Variador Monofásico motorizado",
+     "lang": "es",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACT WITH US",
+     "text": "Do you need technical advice or a quotation?\n Write us and we will solve it for you\n\nIn Torivac you will find a wide range of specialized products for voltage regulation, designed to offer maximum performance in industrial applications and high demanding electrical systems. We have multiple sizes and formats, as well as custom manufacturing options that guarantee a solution adapted to every need. Our team of experts is ready to advise you on the best choice for your project. \n\nPlease enable JavaScript in your browser to complete this form.\n\n*\nI agree to the privacy policy\nSend\n\nThis site is protected by reCAPTCHA and Google’s Privacy Policy and Terms of Service apply.",
+     "lang": "en",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explore similar products",
+     "text": "- Control accessories\n- Double manual variator\n- Single-phase manual variable speed drive\n- Motorized three-phase inverter",
+     "lang": "en",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACTEZ-NOUS",
+     "text": "Vous avez besoin d'un conseil technique ou d'un devis ?\n Écrivez-nous et nous résoudrons le problème pour vous.\n\nChez Torivac, vous trouverez une large gamme de produits spécialisés pour la régulation de la tension, conçus pour offrir des performances maximales dans les applications industrielles et les systèmes électriques très exigeants. Nous disposons d’une large gamme de tailles et de formats, ainsi que d’options de fabrication sur mesure qui garantissent une solution adaptée à chaque besoin. Notre équipe d’experts est prête à vous conseiller sur le meilleur choix pour votre projet. \n\nVeuillez activer JavaScript dans votre navigateur pour remplir ce formulaire.\n\n*\nIl a accepté et accepté la politique de confidentialité\nEnvoyer\n\nCe site est protégé par reCAPTCHA et les règles de confidentialité et les conditions d’utilisation de Google s’appliquent.",
+     "lang": "fr",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Découvrez des produits similaires",
+     "text": "- Communication MODBUS\n- Accessoires de régulation\n- Variateur de vitesse manuel monophasé\n- Inverseur motorisé monophasé",
+     "lang": "fr",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "KONTAKT US",
+     "text": "Benötigen Sie eine technische Beratung oder ein Angebot?\n Schreiben Sie uns und wir werden es für Sie lösen\n\nBei Torivac finden Sie eine große Auswahl an spezialisierten Produkten für die Spannungsregelung, die für maximale Leistung in industriellen Anwendungen und sehr anspruchsvollen elektrischen Systemen entwickelt wurden. Wir verfügen über eine große Auswahl an Größen und Formaten sowie über kundenspezifische Fertigungsmöglichkeiten, die Ihnen eine an jeden Bedarf angepasste Lösung garantieren. Unser Expertenteam berät Sie gerne bei der Auswahl der besten Lösung für Ihr Projekt. \n\nBitte aktiviere JavaScript in deinem Browser, um dieses Formular fertigzustellen.\n\n*\nHij gaat akkoord met het privacybeleid.\nVersturen\n\nDiese Seite ist durch reCAPTCHA geschützt und es gelten die Datenschutzbestimmungen und Nutzungsbedingungen von Google.",
+     "lang": "de",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Ähnliche Produkte erkunden",
+     "text": "- MODBUS-Kommunikation\n- Doppelter manueller Variator\n- Einphasiger manueller Antrieb mit variabler Geschwindigkeit\n- Einphasiger motorisierter Wechselrichter",
+     "lang": "de",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    }
+   ],
+   "seo": {
+    "es": {
+     "title": "Variador Doble motorizado - Torivac",
+     "meta_description": "Es utilizado fundamentalmente para regular los equipos a distancia ó para equipos estabilizadores. Fabricado por Torivac.",
+     "og_title": "Variador Doble motorizado - Torivac",
+     "og_description": "Es utilizado fundamentalmente para regular los equipos a distancia ó para equipos estabilizadores. Fabricado por Torivac.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/12/DOBLE-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/product/doble-motorizado/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:04:35",
+     "source": "rest/product.es.json yoast_head_json"
+    },
+    "en": {
+     "title": "Dual motorized variator - Torivac",
+     "meta_description": "It is primarily used for remotely regulating equipment or for voltage stabilization equipment. Made by Torivac.",
+     "og_title": "Dual motorized variator - Torivac",
+     "og_description": "It is primarily used for remotely regulating equipment or for voltage stabilization equipment. Made by Torivac.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/12/DOBLE-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/product/doble-motorizado/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:49",
+     "source": "rest/product.en.json yoast_head_json"
+    },
+    "fr": {
+     "title": "Double inverseur motorisé - Torivac",
+     "meta_description": "Il est principalement utilisé pour la commande à distance d'équipements ou pour la stabilisation d'équipements.",
+     "og_title": "Double inverseur motorisé - Torivac",
+     "og_description": "Il est principalement utilisé pour la commande à distance d'équipements ou pour la stabilisation d'équipements.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/12/DOBLE-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/product/doble-motorizado/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:50",
+     "source": "rest/product.fr.json yoast_head_json"
+    },
+    "de": {
+     "title": "Dubbele gemotoriseerde variator - Torivac",
+     "meta_description": "Het wordt voornamelijk gebruikt voor het op afstand regelen van apparatuur of voor spanningsstabilisatieapparatuur.",
+     "og_title": "Dubbele gemotoriseerde variator - Torivac",
+     "og_description": "Het wordt voornamelijk gebruikt voor het op afstand regelen van apparatuur of voor spanningsstabilisatieapparatuur.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/12/DOBLE-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/product/doble-motorizado/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:50",
+     "source": "rest/product.de.json yoast_head_json"
+    }
+   },
+   "translation_status": {
+    "en": "ok",
+    "fr": "ok",
+    "de": "wrong_language"
+   },
+   "quality_flags": [
+    "descripcion_vacia",
+    "sin_modelos",
+    "sin_alt",
+    "duplicado_posible",
+    "typo",
+    "texto_en_idioma_incorrecto",
+    "terminologia_dudosa",
+    "canonical_apunta_a_es",
+    "sin_h1_en_traducciones",
+    "sku_no_comercial"
+   ],
+   "gaps": [
+    "description vacía en los 4 idiomas: el texto está en short_description (4 párrafos + botón 'Ver ficha técnica'); la página renderizada no añade nada.",
+    "DE en idioma equivocado (parcial): el nombre 'Dubbele gemotoriseerde variator' y la 1ª frase de la descripción corta ('Het wordt voornamelijk gebruikt voor het op afstand regelen van apparatuur of voor spanningsstabilisatieapparatuur.') están en neerlandés; el resto del texto está en alemán. También en neerlandés: título SEO y meta description DE, el alt renderizado de la imagen, la categoría DE 'Dubbele motor' (id 589) y el nombre cuando aparece como similar en las páginas DE de 310 y 866. El slug DE es el español 'doble-motorizado'. Se marca 'wrong_language' (el texto está completo pero el nombre y la frase inicial no sirven tal cual).",
+    "Texto ES casi idéntico al de 'Variador Monofásico motorizado' (867) y 'Variador Trifasico motorizado' (328): solo cambian 'ó' por 'o' y 'elevar o reducir' por 'elevar o bajar' (867), más la nota '(link a accesorios de control)' en 328.",
+    "Typo ES: 'a distancia ó para equipos estabilizadores' (ó con tilde); se repite en la meta description de Yoast ES. Se conserva.",
+    "Terminología dudosa: FR nombre 'Double inverseur motorisé' y texto 'l'arbre de l'onduleur'; DE texto 'die Wechselrichterwelle'. 'Inverseur', 'onduleur' y 'Wechselrichter' designan en electrotecnia otros aparatos (conmutador/inversor), no un variador de tensión; el producto hermano 310 se traduce 'Double variateur manuel' / 'Doppelter manueller Variator'. EN 'Dual motorized variator' frente a 'Double manual variator' (310): 'Dual' y 'Double' para el mismo 'Doble'. Las categorías padre heredan lo mismo (DE 'Doppelter Wechselrichter', id 583; FR 'Double onduleur', id 582).",
+    "'Bajo demanda se fabrican modelos estabilizados por medio de una electrónica propia con una precisión del 2%': el 2 % es precisión, no tensión ni potencia; no se cuenta en voltage_mentions/power_mentions.",
+    "Sin tabla ni modelos en la web (spec_tables=[], orderable_items=[]). La ficha PDF enlazada (data/analysis/pdf-text/Variador-tension-doble-regulacion-motorizada/p001.txt, 1 pág., texto extraíble) contiene dos tablas por rango '160 VA x 2 – 4000 VA x 2' (Entrada/Input 230V, Salida/Output 230/250V) y '5000 VA x 2 – 11000 VA x 2' (Entrada/Input 230V, Salida/Output 230/250V), con columnas VA, intensidades In, dimensiones y peso. NO se incorpora aquí (fuente PDF, no web; sesión de PDFs) y no se ha verificado su coherencia interna.",
+    "Alt de la biblioteca de medios vacío en 1 de 1 imágenes (ES); la página renderizada pone como alt el nombre del producto de cada idioma (valor automático, no descriptivo; en DE, neerlandés). En 'images[].alt' se ha guardado el alt renderizado.",
+    "Sin menciones numéricas de tensión ni de potencia (V, kV, VA, kVA, W) en nombre, descripción corta, página renderizada ni SEO de ningún idioma; solo referencias cualitativas ('elevar o reducir la tensión de salida', 'variadores de tensión de grandes potencias'). Las cifras solo existen en el PDF. voltage_mentions=[] y power_mentions=[].",
+    "SEO: en las páginas EN, FR y DE el canonical y el og:url de Yoast apuntan a la URL española (https://grupotorivac.com/product/doble-motorizado/), no a la del propio idioma; los títulos y descripciones sí están traducidos. Las URLs propias de cada idioma (Store API) se conservan en 'urls' y el canonical de Yoast de cada idioma en seo.<idioma>.canonical.",
+    "Las páginas EN, FR y DE no renderizan ningún <h1> (el outline empieza en el h3 'Products' / 'Produits' / 'Produkte' del menú lateral); la página ES sí lo hace (h1 = nombre del producto).",
+    "SKU '4e6209352a32' (12 caracteres hexadecimales) parece un hash generado por la importación, no una referencia comercial; la Store API lo repite igual en las traducciones. No hay referencia de fabricante en las fuentes.",
+    "Precio: la Store API devuelve price '0' y price_html vacío en todos los idiomas existentes (catálogo sin precios); no hay ningún dato de precio en las fuentes.",
+    "Plantilla de página con textos mal traducidos o en idioma equivocado (afecta a todas las páginas de producto del lote; se guarda tal cual en extra_sections): ES 'encontrareis' sin tilde en el párrafo del bloque de contacto; EN título del bloque de contacto 'CONTACT WITH US'; FR casilla de privacidad 'Il a accepté et accepté la politique de confidentialité'; DE 'KONTAKT US', casilla de privacidad en neerlandés ('Hij gaat akkoord met het privacybeleid.', botón 'Versturen').",
+    "El bloque 'productos similares' de la página lo genera WooCommerce y cambia entre idiomas (otros productos de otros lotes); se conserva en extra_sections y no se usa para voltage_mentions/power_mentions."
+   ]
+  },
+  {
+   "id_es": 866,
+   "slug": "monofasico-manual",
+   "url_es": "https://grupotorivac.com/product/monofasico-manual/",
+   "sku": "12bdc8ede58d",
+   "names": {
+    "es": "Variador Monofásico manual",
+    "en": "Single-phase manual variable speed drive",
+    "fr": "Variateur de vitesse manuel monophasé",
+    "de": "Einphasiger manueller Antrieb mit variabler Geschwindigkeit"
+   },
+   "urls": {
+    "es": "https://grupotorivac.com/product/monofasico-manual/",
+    "en": "https://grupotorivac.com/en/product/monofasico-manual/",
+    "fr": "https://grupotorivac.com/fr/product/monofasico-manual/",
+    "de": "https://grupotorivac.com/de/product/monofasico-manual/"
+   },
+   "ids": {
+    "es": 866,
+    "en": 15907,
+    "fr": 15885,
+    "de": 15887
+   },
+   "category_path_es": [
+    "Variadores de tensión - Autotransformadores regulables",
+    "Variadores Monofasicos",
+    "Manual"
+   ],
+   "categories_all_es": [
+    {
+     "id": 38,
+     "name": "Manual",
+     "slug": "monofasicos-manual"
+    },
+    {
+     "id": 19,
+     "name": "Variadores de tensión - Autotransformadores regulables",
+     "slug": "variadores-de-tension"
+    },
+    {
+     "id": 37,
+     "name": "Variadores Monofasicos",
+     "slug": "monofasico"
+    }
+   ],
+   "type": "simple",
+   "short_description": {
+    "es": "Mediante un botón de mando se actúa sobre el eje, este a su vez permite realizar la rotación del cursor de grafito seleccionando la tensión deseada en cada momento.\n\nVer ficha técnica",
+    "en": "A control knob is used to operate the shaft, which in turn allows rotation of the graphite traveller by selecting the desired tension at any given moment.\n\nSee technical data sheet",
+    "fr": "L’axe est actionné au moyen d’un bouton de commande, qui permet à son tour de faire tourner le chariot en graphite en sélectionnant la tension souhaitée à un moment donné.\n\nVoir la fiche technique",
+    "de": "Die Achse wird über einen Drehknopf bedient, mit dem der Graphitläufer gedreht werden kann, indem die gewünschte Spannung zu einem bestimmten Zeitpunkt gewählt wird.\n\nSiehe technisches Datenblatt"
+   },
+   "description_text": {
+    "es": "",
+    "en": "",
+    "fr": "",
+    "de": ""
+   },
+   "spec_tables": [],
+   "attributes": [],
+   "images": [
+    {
+     "src": "https://grupotorivac.com/wp-content/uploads/2022/05/MONOFASICO-MANUAL-scaled.jpg",
+     "alt": {
+      "es": "Variador Monofásico manual",
+      "en": "Single-phase manual variable speed drive",
+      "fr": "Variateur de vitesse manuel monophasé",
+      "de": "Einphasiger manueller Antrieb mit variabler Geschwindigkeit"
+     },
+     "id": 319
+    }
+   ],
+   "pdf_links": [
+    {
+     "url": "https://grupotorivac.com/wp-content/uploads/2024/09/1.-Variadores-de-tension_monofasicomanual.pdf",
+     "label": "Ver ficha técnica",
+     "labels": {
+      "es": "Ver ficha técnica",
+      "en": "See technical data sheet",
+      "fr": "Voir la fiche technique",
+      "de": "Siehe technisches Datenblatt"
+     },
+     "found_in": [
+      "es",
+      "en",
+      "fr",
+      "de"
+     ]
+    }
+   ],
+   "voltage_mentions": [],
+   "power_mentions": [],
+   "variation_axes_hint": [
+    "Potencia (VA) (no figura en la web; ver ficha técnica PDF)",
+    "Tensión de entrada/salida (no figura en la web; ver ficha técnica PDF)"
+   ],
+   "orderable_items": [],
+   "extra_sections": [
+    {
+     "title": "CONTACTA CON NOSOTROS",
+     "text": "¿Necesita asesoramiento técnico o un presupuesto?\n Escríbenos y te la resolveremos\n\nEn Torivac encontrareis una amplia gama de productos especializados para la regulación de la tensión, diseñados para ofrecer el máximo rendimiento en aplicaciones industriales y sistemas eléctricos de alta exigencia. Disponemos de múltiples medidas y formatos, además de opciones de fabricación a medida que garantizan una solución adaptada a cada necesidad. Nuestro equipo de expertos está preparado para asesorarle en la mejor elección para su proyecto.\n\nPor favor, activa JavaScript en tu navegador para completar este formulario.\n\n*\nHe leído y acepto la política de privacidad\nEnviar\n\nEste sitio está protegido por reCAPTCHA y se aplican la Política de Privacidad y los Términos del Servicio de Google.",
+     "lang": "es",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explora productos similares",
+     "text": "- Variador de tensión portatil\n- Comunicación MODBUS\n- Variador Doble motorizado\n- Variador Monofásico motorizado",
+     "lang": "es",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACT WITH US",
+     "text": "Do you need technical advice or a quotation?\n Write us and we will solve it for you\n\nIn Torivac you will find a wide range of specialized products for voltage regulation, designed to offer maximum performance in industrial applications and high demanding electrical systems. We have multiple sizes and formats, as well as custom manufacturing options that guarantee a solution adapted to every need. Our team of experts is ready to advise you on the best choice for your project. \n\nPlease enable JavaScript in your browser to complete this form.\n\n*\nI agree to the privacy policy\nSend\n\nThis site is protected by reCAPTCHA and Google’s Privacy Policy and Terms of Service apply.",
+     "lang": "en",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explore similar products",
+     "text": "- Control accessories\n- MODBUS communication\n- Regulating accessories\n- Double manual variator",
+     "lang": "en",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACTEZ-NOUS",
+     "text": "Vous avez besoin d'un conseil technique ou d'un devis ?\n Écrivez-nous et nous résoudrons le problème pour vous.\n\nChez Torivac, vous trouverez une large gamme de produits spécialisés pour la régulation de la tension, conçus pour offrir des performances maximales dans les applications industrielles et les systèmes électriques très exigeants. Nous disposons d’une large gamme de tailles et de formats, ainsi que d’options de fabrication sur mesure qui garantissent une solution adaptée à chaque besoin. Notre équipe d’experts est prête à vous conseiller sur le meilleur choix pour votre projet. \n\nVeuillez activer JavaScript dans votre navigateur pour remplir ce formulaire.\n\n*\nIl a accepté et accepté la politique de confidentialité\nEnvoyer\n\nCe site est protégé par reCAPTCHA et les règles de confidentialité et les conditions d’utilisation de Google s’appliquent.",
+     "lang": "fr",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Découvrez des produits similaires",
+     "text": "- Communication MODBUS\n- Accessoires de régulation\n- Inverseur motorisé monophasé\n- Inverseur motorisé triphasé",
+     "lang": "fr",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "KONTAKT US",
+     "text": "Benötigen Sie eine technische Beratung oder ein Angebot?\n Schreiben Sie uns und wir werden es für Sie lösen\n\nBei Torivac finden Sie eine große Auswahl an spezialisierten Produkten für die Spannungsregelung, die für maximale Leistung in industriellen Anwendungen und sehr anspruchsvollen elektrischen Systemen entwickelt wurden. Wir verfügen über eine große Auswahl an Größen und Formaten sowie über kundenspezifische Fertigungsmöglichkeiten, die Ihnen eine an jeden Bedarf angepasste Lösung garantieren. Unser Expertenteam berät Sie gerne bei der Auswahl der besten Lösung für Ihr Projekt. \n\nBitte aktiviere JavaScript in deinem Browser, um dieses Formular fertigzustellen.\n\n*\nHij gaat akkoord met het privacybeleid.\nVersturen\n\nDiese Seite ist durch reCAPTCHA geschützt und es gelten die Datenschutzbestimmungen und Nutzungsbedingungen von Google.",
+     "lang": "de",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Ähnliche Produkte erkunden",
+     "text": "- Zubehör kontrollieren\n- Zubehör zum Regulieren\n- Doppelter manueller Variator\n- Dubbele gemotoriseerde variator",
+     "lang": "de",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    }
+   ],
+   "seo": {
+    "es": {
+     "title": "Variador Monofásico manual - Torivac",
+     "meta_description": "Mediante un botón de mando se actúa sobre el eje, este a su vez permite realizar la rotación del cursor de grafito seleccionando la tensión deseada.",
+     "og_title": "Variador Monofásico manual - Torivac",
+     "og_description": "Mediante un botón de mando se actúa sobre el eje, este a su vez permite realizar la rotación del cursor de grafito seleccionando la tensión deseada.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/MONOFASICO-MANUAL-scaled.jpg",
+     "canonical": "https://grupotorivac.com/product/monofasico-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:04:36",
+     "source": "rest/product.es.json yoast_head_json"
+    },
+    "en": {
+     "title": "Single-phase manual variable speed drive - Torivac",
+     "meta_description": "A control knob is used to operate the shaft, which in turn allows rotation of the graphite traveller by selecting the desired tension at any given moment.",
+     "og_title": "Single-phase manual variable speed drive - Torivac",
+     "og_description": "A control knob is used to operate the shaft, which in turn allows rotation of the graphite traveller by selecting the desired tension at any given moment.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/MONOFASICO-MANUAL-scaled.jpg",
+     "canonical": "https://grupotorivac.com/product/monofasico-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:29",
+     "source": "rest/product.en.json yoast_head_json"
+    },
+    "fr": {
+     "title": "Variateur de vitesse manuel monophasé - Torivac",
+     "meta_description": "L'axe est actionné au moyen d'un bouton de commande, qui permet à son tour de faire tourner le chariot en graphite en sélectionnant la tension.",
+     "og_title": "Variateur de vitesse manuel monophasé - Torivac",
+     "og_description": "L'axe est actionné au moyen d'un bouton de commande, qui permet à son tour de faire tourner le chariot en graphite en sélectionnant la tension.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/MONOFASICO-MANUAL-scaled.jpg",
+     "canonical": "https://grupotorivac.com/product/monofasico-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:13",
+     "source": "rest/product.fr.json yoast_head_json"
+    },
+    "de": {
+     "title": "Einphasiger manueller Antrieb mit variabler Geschwindigkeit - Torivac",
+     "meta_description": "Die Achse wird über einen Drehknopf bedient, mit dem der Graphitläufer gedreht werden kann. Hergestellt von Torivac.",
+     "og_title": "Einphasiger manueller Antrieb mit variabler Geschwindigkeit - Torivac",
+     "og_description": "Die Achse wird über einen Drehknopf bedient, mit dem der Graphitläufer gedreht werden kann. Hergestellt von Torivac.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/MONOFASICO-MANUAL-scaled.jpg",
+     "canonical": "https://grupotorivac.com/product/monofasico-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:15",
+     "source": "rest/product.de.json yoast_head_json"
+    }
+   },
+   "translation_status": {
+    "en": "ok",
+    "fr": "ok",
+    "de": "ok"
+   },
+   "quality_flags": [
+    "descripcion_vacia",
+    "sin_modelos",
+    "sin_alt",
+    "duplicado_posible",
+    "terminologia_dudosa",
+    "canonical_apunta_a_es",
+    "sin_h1_en_traducciones",
+    "sku_no_comercial"
+   ],
+   "gaps": [
+    "description vacía en los 4 idiomas: el texto está en short_description (1 párrafo + botón 'Ver ficha técnica'); la página renderizada no añade nada.",
+    "El texto ES es idéntico, carácter a carácter, al de 'Variador Trifásico manual' (326) y no menciona 'monofásico' ni tensión alguna; el EN y el FR de ambos también son idénticos. Solo el nombre y el PDF distinguen los dos productos. Muy parecido además al de 310 ('Por medio de' / 'Mediante').",
+    "Traducción conceptualmente errónea del nombre: EN 'Single-phase manual variable speed drive', FR 'Variateur de vitesse manuel monophasé' y DE 'Einphasiger manueller Antrieb mit variabler Geschwindigkeit' traducen 'variador (de tensión)' como variador de velocidad, mientras el texto habla de seleccionar la tensión con el cursor de grafito. El hermano motorizado 867 usa 'inverter' / 'inverseur' / 'Wechselrichter'. Las categorías padre heredan lo mismo (EN 'Single Phase Inverters' id 536, FR 'Onduleurs monophasés' id 534, DE 'Einphasen-Wechselrichter' id 557). Se conserva tal cual.",
+    "El slug es el español 'monofasico-manual' en los 4 idiomas (sin traducir); el nombre ES ('Variador Monofásico manual') coincide con la categoría 'Variadores Monofasicos' (id 37, sin tilde).",
+    "Sin tabla ni modelos en la web (spec_tables=[], orderable_items=[]). La ficha PDF enlazada (data/analysis/pdf-text/1_-Variadores-de-tension_monofasicomanual/p001.txt, 1 pág., texto extraíble) contiene dos tablas por rango '160 VA – 4000 VA' (Entrada/Input 230V, Salida/Output 230/250V) y '5000 VA – 11000 VA' (Entrada/Input 230V, Salida/Output 230/250V), con columnas VA, intensidades In, dimensiones y peso. NO se incorpora aquí (fuente PDF, no web; sesión de PDFs) y no se ha verificado su coherencia interna.",
+    "Alt de la biblioteca de medios vacío en 1 de 1 imágenes (ES); la página renderizada pone como alt el nombre del producto de cada idioma (valor automático, no descriptivo). En 'images[].alt' se ha guardado el alt renderizado.",
+    "Sin menciones numéricas de tensión ni de potencia (V, kV, VA, kVA, W) en nombre, descripción corta, página renderizada ni SEO de ningún idioma; solo 'la tensión deseada'. Las cifras (entrada 230 V, salida 230/250 V, 160-11000 VA) solo existen en el PDF. voltage_mentions=[] y power_mentions=[].",
+    "SEO: en las páginas EN, FR y DE el canonical y el og:url de Yoast apuntan a la URL española (https://grupotorivac.com/product/monofasico-manual/), no a la del propio idioma; los títulos y descripciones sí están traducidos. Las URLs propias de cada idioma (Store API) se conservan en 'urls' y el canonical de Yoast de cada idioma en seo.<idioma>.canonical.",
+    "Las páginas EN, FR y DE no renderizan ningún <h1> (el outline empieza en el h3 'Products' / 'Produits' / 'Produkte' del menú lateral); la página ES sí lo hace (h1 = nombre del producto).",
+    "SKU '12bdc8ede58d' (12 caracteres hexadecimales) parece un hash generado por la importación, no una referencia comercial; la Store API lo repite igual en las traducciones. No hay referencia de fabricante en las fuentes.",
+    "Precio: la Store API devuelve price '0' y price_html vacío en todos los idiomas existentes (catálogo sin precios); no hay ningún dato de precio en las fuentes.",
+    "Plantilla de página con textos mal traducidos o en idioma equivocado (afecta a todas las páginas de producto del lote; se guarda tal cual en extra_sections): ES 'encontrareis' sin tilde en el párrafo del bloque de contacto; EN título del bloque de contacto 'CONTACT WITH US'; FR casilla de privacidad 'Il a accepté et accepté la politique de confidentialité'; DE 'KONTAKT US', casilla de privacidad en neerlandés ('Hij gaat akkoord met het privacybeleid.', botón 'Versturen').",
+    "El bloque 'productos similares' de la página lo genera WooCommerce y cambia entre idiomas (otros productos de otros lotes); se conserva en extra_sections y no se usa para voltage_mentions/power_mentions."
+   ]
+  },
+  {
+   "id_es": 867,
+   "slug": "monofasico-motorizado",
+   "url_es": "https://grupotorivac.com/product/monofasico-motorizado/",
+   "sku": "4f2cbb78e2ed",
+   "names": {
+    "es": "Variador Monofásico motorizado",
+    "en": "Single-phase motorized inverter",
+    "fr": "Inverseur motorisé monophasé",
+    "de": "Einphasiger motorisierter Wechselrichter"
+   },
+   "urls": {
+    "es": "https://grupotorivac.com/product/monofasico-motorizado/",
+    "en": "https://grupotorivac.com/en/product/monofasico-motorizado/",
+    "fr": "https://grupotorivac.com/fr/product/monofasico-motorizado/",
+    "de": "https://grupotorivac.com/de/product/monofasico-motorizado/"
+   },
+   "ids": {
+    "es": 867,
+    "en": 15910,
+    "fr": 15880,
+    "de": 15883
+   },
+   "category_path_es": [
+    "Variadores de tensión - Autotransformadores regulables",
+    "Variadores Monofasicos",
+    "Motorizado"
+   ],
+   "categories_all_es": [
+    {
+     "id": 43,
+     "name": "Motorizado",
+     "slug": "motorizado-monofasico"
+    },
+    {
+     "id": 19,
+     "name": "Variadores de tensión - Autotransformadores regulables",
+     "slug": "variadores-de-tension"
+    },
+    {
+     "id": 37,
+     "name": "Variadores Monofasicos",
+     "slug": "monofasico"
+    }
+   ],
+   "type": "simple",
+   "short_description": {
+    "es": "Es utilizado fundamentalmente para regular los equipos a distancia o para equipos estabilizadores. También es recomendable motorizar los variadores de tensión de grandes potencias, por la comodidad de uso que proporcionan.\n\nEn este tipo de regulación el eje del variador es accionado por un motor-reductor, mediante un conmutador manual que permite elevar o bajar la tensión de salida.\n\nLas motorizaciones que ensambla TORIVAC carecen de inercia, por lo que son ideales para control remoto.\n\nBajo demanda se fabrican modelos estabilizados por medio de una electrónica propia con una precisión del 2%.\n\nVer ficha técnica",
+    "en": "It is mainly used to regulate equipment remotely or for stabilizing equipment. It is also recommended to motorize high power voltage variators, due to the ease of use they provide.\n\nIn this type of regulation, the drive shaft is driven by a geared motor, by means of a manual switch that allows the output voltage to be raised or lowered.\n\nThe motors assembled by TORIVAC have no inertia, making them ideal for remote control.\n\nOn request, stabilized models are manufactured by means of our own electronics with an accuracy of 2%.\n\nSee technical data sheet",
+    "fr": "Il est principalement utilisé pour réguler des équipements à distance ou pour stabiliser des équipements. Il est également recommandé pour motoriser les variateurs de tension de forte puissance, en raison de la facilité d’utilisation qu’il procure.\n\nDans ce type de régulation, l’arbre de l’onduleur est entraîné par un motoréducteur via un interrupteur manuel qui permet d’augmenter ou de diminuer la tension de sortie.\n\nLes moteurs assemblés par TORIVAC n’ont pas d’inertie, ce qui les rend idéaux pour la télécommande.\n\nDes modèles stabilisés par notre propre électronique avec une précision de 2% sont produits sur demande.\n\nVoir la fiche technique",
+    "de": "Es wird hauptsächlich zur Fernsteuerung von Geräten oder zur Stabilisierung von Geräten verwendet. Es ist auch ratsam, Hochleistungs-Spannungsvariatoren zu motorisieren, weil sie so einfach zu bedienen sind.\n\nBei dieser Art der Regelung wird die Wechselrichterwelle von einem Getriebemotor über einen manuellen Schalter angetrieben, mit dem die Ausgangsspannung erhöht oder gesenkt werden kann.\n\nDie von TORIVAC montierten Motoren haben keine Trägheit, was sie ideal für die Fernsteuerung macht.\n\nAuf Wunsch können stabilisierte Modelle mit unserer eigenen Elektronik mit einer Genauigkeit von 2% hergestellt werden.\n\nSiehe technisches Datenblatt"
+   },
+   "description_text": {
+    "es": "",
+    "en": "",
+    "fr": "",
+    "de": ""
+   },
+   "spec_tables": [],
+   "attributes": [],
+   "images": [
+    {
+     "src": "https://grupotorivac.com/wp-content/uploads/2022/06/MONOFASICO-MOTORIZADO.jpg",
+     "alt": {
+      "es": "Variador Monofásico motorizado",
+      "en": "Single-phase motorized inverter",
+      "fr": "Inverseur motorisé monophasé",
+      "de": "Einphasiger motorisierter Wechselrichter"
+     },
+     "id": 332
+    }
+   ],
+   "pdf_links": [
+    {
+     "url": "https://grupotorivac.com/wp-content/uploads/2024/09/1.-Variadores-de-tension_monofasicomotorizado.pdf",
+     "label": "Ver ficha técnica",
+     "labels": {
+      "es": "Ver ficha técnica",
+      "en": "See technical data sheet",
+      "fr": "Voir la fiche technique",
+      "de": "Siehe technisches Datenblatt"
+     },
+     "found_in": [
+      "es",
+      "en",
+      "fr",
+      "de"
+     ]
+    }
+   ],
+   "voltage_mentions": [],
+   "power_mentions": [],
+   "variation_axes_hint": [
+    "Potencia (VA) (no figura en la web; ver ficha técnica PDF)",
+    "Tensión de entrada/salida (no figura en la web; ver ficha técnica PDF)",
+    "Modelo estabilizado con electrónica propia, precisión del 2 % (solo bajo demanda)"
+   ],
+   "orderable_items": [],
+   "extra_sections": [
+    {
+     "title": "CONTACTA CON NOSOTROS",
+     "text": "¿Necesita asesoramiento técnico o un presupuesto?\n Escríbenos y te la resolveremos\n\nEn Torivac encontrareis una amplia gama de productos especializados para la regulación de la tensión, diseñados para ofrecer el máximo rendimiento en aplicaciones industriales y sistemas eléctricos de alta exigencia. Disponemos de múltiples medidas y formatos, además de opciones de fabricación a medida que garantizan una solución adaptada a cada necesidad. Nuestro equipo de expertos está preparado para asesorarle en la mejor elección para su proyecto.\n\nPor favor, activa JavaScript en tu navegador para completar este formulario.\n\n*\nHe leído y acepto la política de privacidad\nEnviar\n\nEste sitio está protegido por reCAPTCHA y se aplican la Política de Privacidad y los Términos del Servicio de Google.",
+     "lang": "es",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explora productos similares",
+     "text": "- Comunicación MODBUS\n- Accesorios de regulacion\n- Variador Doble motorizado\n- Variador Trifasico motorizado",
+     "lang": "es",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACT WITH US",
+     "text": "Do you need technical advice or a quotation?\n Write us and we will solve it for you\n\nIn Torivac you will find a wide range of specialized products for voltage regulation, designed to offer maximum performance in industrial applications and high demanding electrical systems. We have multiple sizes and formats, as well as custom manufacturing options that guarantee a solution adapted to every need. Our team of experts is ready to advise you on the best choice for your project. \n\nPlease enable JavaScript in your browser to complete this form.\n\n*\nI agree to the privacy policy\nSend\n\nThis site is protected by reCAPTCHA and Google’s Privacy Policy and Terms of Service apply.",
+     "lang": "en",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explore similar products",
+     "text": "- Double manual variator\n- Dual motorized variator\n- Single-phase manual variable speed drive\n- Motorized three-phase inverter",
+     "lang": "en",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACTEZ-NOUS",
+     "text": "Vous avez besoin d'un conseil technique ou d'un devis ?\n Écrivez-nous et nous résoudrons le problème pour vous.\n\nChez Torivac, vous trouverez une large gamme de produits spécialisés pour la régulation de la tension, conçus pour offrir des performances maximales dans les applications industrielles et les systèmes électriques très exigeants. Nous disposons d’une large gamme de tailles et de formats, ainsi que d’options de fabrication sur mesure qui garantissent une solution adaptée à chaque besoin. Notre équipe d’experts est prête à vous conseiller sur le meilleur choix pour votre projet. \n\nVeuillez activer JavaScript dans votre navigateur pour remplir ce formulaire.\n\n*\nIl a accepté et accepté la politique de confidentialité\nEnvoyer\n\nCe site est protégé par reCAPTCHA et les règles de confidentialité et les conditions d’utilisation de Google s’appliquent.",
+     "lang": "fr",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Découvrez des produits similaires",
+     "text": "- Communication MODBUS\n- Accessoires de régulation\n- Double inverseur motorisé\n- Inverseur motorisé triphasé",
+     "lang": "fr",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "KONTAKT US",
+     "text": "Benötigen Sie eine technische Beratung oder ein Angebot?\n Schreiben Sie uns und wir werden es für Sie lösen\n\nBei Torivac finden Sie eine große Auswahl an spezialisierten Produkten für die Spannungsregelung, die für maximale Leistung in industriellen Anwendungen und sehr anspruchsvollen elektrischen Systemen entwickelt wurden. Wir verfügen über eine große Auswahl an Größen und Formaten sowie über kundenspezifische Fertigungsmöglichkeiten, die Ihnen eine an jeden Bedarf angepasste Lösung garantieren. Unser Expertenteam berät Sie gerne bei der Auswahl der besten Lösung für Ihr Projekt. \n\nBitte aktiviere JavaScript in deinem Browser, um dieses Formular fertigzustellen.\n\n*\nHij gaat akkoord met het privacybeleid.\nVersturen\n\nDiese Seite ist durch reCAPTCHA geschützt und es gelten die Datenschutzbestimmungen und Nutzungsbedingungen von Google.",
+     "lang": "de",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Ähnliche Produkte erkunden",
+     "text": "- Zubehör kontrollieren\n- Zubehör zum Regulieren\n- Doppelter manueller Variator\n- Dreiphasiger motorisierter Wechselrichter",
+     "lang": "de",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    }
+   ],
+   "seo": {
+    "es": {
+     "title": "Variador Monofásico motorizado - Torivac",
+     "meta_description": "Es utilizado fundamentalmente para regular los equipos a distancia o para equipos estabilizadores. Fabricado por Torivac.",
+     "og_title": "Variador Monofásico motorizado - Torivac",
+     "og_description": "Es utilizado fundamentalmente para regular los equipos a distancia o para equipos estabilizadores. Fabricado por Torivac.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/06/MONOFASICO-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/product/monofasico-motorizado/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:04:37",
+     "source": "rest/product.es.json yoast_head_json"
+    },
+    "en": {
+     "title": "Single-phase motorized inverter - Torivac",
+     "meta_description": "It is mainly used to regulate equipment remotely or for stabilizing equipment. It is also recommended to motorize high power voltage variators.",
+     "og_title": "Single-phase motorized inverter - Torivac",
+     "og_description": "It is mainly used to regulate equipment remotely or for stabilizing equipment. It is also recommended to motorize high power voltage variators.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/06/MONOFASICO-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/product/monofasico-motorizado/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:31",
+     "source": "rest/product.en.json yoast_head_json"
+    },
+    "fr": {
+     "title": "Inverseur motorisé monophasé - Torivac",
+     "meta_description": "Il est principalement utilisé pour réguler des équipements à distance ou pour stabiliser des équipements.",
+     "og_title": "Inverseur motorisé monophasé - Torivac",
+     "og_description": "Il est principalement utilisé pour réguler des équipements à distance ou pour stabiliser des équipements.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/06/MONOFASICO-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/product/monofasico-motorizado/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:11",
+     "source": "rest/product.fr.json yoast_head_json"
+    },
+    "de": {
+     "title": "Einphasiger motorisierter Wechselrichter - Torivac",
+     "meta_description": "Es wird hauptsächlich zur Fernsteuerung von Geräten oder zur Stabilisierung von Geräten verwendet. Hergestellt von Torivac.",
+     "og_title": "Einphasiger motorisierter Wechselrichter - Torivac",
+     "og_description": "Es wird hauptsächlich zur Fernsteuerung von Geräten oder zur Stabilisierung von Geräten verwendet. Hergestellt von Torivac.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/06/MONOFASICO-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/product/monofasico-motorizado/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:12",
+     "source": "rest/product.de.json yoast_head_json"
+    }
+   },
+   "translation_status": {
+    "en": "ok",
+    "fr": "ok",
+    "de": "ok"
+   },
+   "quality_flags": [
+    "descripcion_vacia",
+    "sin_modelos",
+    "sin_alt",
+    "duplicado_posible",
+    "terminologia_dudosa",
+    "canonical_apunta_a_es",
+    "sin_h1_en_traducciones",
+    "sku_no_comercial"
+   ],
+   "gaps": [
+    "description vacía en los 4 idiomas: el texto está en short_description (4 párrafos + botón 'Ver ficha técnica'); la página renderizada no añade nada.",
+    "Texto ES casi idéntico al de 308 y 328: aquí 'elevar o bajar la tensión de salida' (308 y 328: 'elevar o reducir'). Nada distingue lo monofásico en el texto; solo el nombre y el PDF.",
+    "Terminología dudosa: EN 'Single-phase motorized inverter', FR 'Inverseur motorisé monophasé' (texto: 'l'arbre de l'onduleur') y DE 'Einphasiger motorisierter Wechselrichter' (texto: 'Wechselrichterwelle') traducen 'variador' como inversor/conmutador, concepto distinto del variador de tensión; el hermano manual 866 se traduce como 'variable speed drive' / 'Variateur de vitesse' / 'Antrieb mit variabler Geschwindigkeit'. Categorías padre: EN 'Single Phase Inverters', FR 'Onduleurs monophasés', DE 'Einphasen-Wechselrichter'. Se conserva tal cual.",
+    "El slug es el español 'monofasico-motorizado' en los 4 idiomas (sin traducir).",
+    "'Bajo demanda se fabrican modelos estabilizados por medio de una electrónica propia con una precisión del 2%': el 2 % es precisión, no tensión ni potencia; no se cuenta en voltage_mentions/power_mentions.",
+    "Sin tabla ni modelos en la web (spec_tables=[], orderable_items=[]). La ficha PDF enlazada (data/analysis/pdf-text/1_-Variadores-de-tension_monofasicomotorizado/p001.txt, 1 pág., texto extraíble) contiene dos tablas por rango '160 VA – 4000 VA' (Entrada/Input 230V, Salida/Output 230/250V) y '5000 VA – 11000 VA' (Entrada/Input 230V, Salida/Output 230/250V), con columnas VA, intensidades In, dimensiones y peso. NO se incorpora aquí (fuente PDF, no web; sesión de PDFs) y no se ha verificado su coherencia interna.",
+    "Alt de la biblioteca de medios vacío en 1 de 1 imágenes (ES); la página renderizada pone como alt el nombre del producto de cada idioma (valor automático, no descriptivo). En 'images[].alt' se ha guardado el alt renderizado.",
+    "Sin menciones numéricas de tensión ni de potencia (V, kV, VA, kVA, W) en nombre, descripción corta, página renderizada ni SEO de ningún idioma; solo referencias cualitativas ('elevar o bajar la tensión de salida', 'grandes potencias'). Las cifras solo existen en el PDF. voltage_mentions=[] y power_mentions=[].",
+    "SEO: en las páginas EN, FR y DE el canonical y el og:url de Yoast apuntan a la URL española (https://grupotorivac.com/product/monofasico-motorizado/), no a la del propio idioma; los títulos y descripciones sí están traducidos. Las URLs propias de cada idioma (Store API) se conservan en 'urls' y el canonical de Yoast de cada idioma en seo.<idioma>.canonical.",
+    "Las páginas EN, FR y DE no renderizan ningún <h1> (el outline empieza en el h3 'Products' / 'Produits' / 'Produkte' del menú lateral); la página ES sí lo hace (h1 = nombre del producto).",
+    "SKU '4f2cbb78e2ed' (12 caracteres hexadecimales) parece un hash generado por la importación, no una referencia comercial; la Store API lo repite igual en las traducciones. No hay referencia de fabricante en las fuentes.",
+    "Precio: la Store API devuelve price '0' y price_html vacío en todos los idiomas existentes (catálogo sin precios); no hay ningún dato de precio en las fuentes.",
+    "Plantilla de página con textos mal traducidos o en idioma equivocado (afecta a todas las páginas de producto del lote; se guarda tal cual en extra_sections): ES 'encontrareis' sin tilde en el párrafo del bloque de contacto; EN título del bloque de contacto 'CONTACT WITH US'; FR casilla de privacidad 'Il a accepté et accepté la politique de confidentialité'; DE 'KONTAKT US', casilla de privacidad en neerlandés ('Hij gaat akkoord met het privacybeleid.', botón 'Versturen').",
+    "El bloque 'productos similares' de la página lo genera WooCommerce y cambia entre idiomas (otros productos de otros lotes); se conserva en extra_sections y no se usa para voltage_mentions/power_mentions."
+   ]
+  },
+  {
+   "id_es": 326,
+   "slug": "trifasico-manual",
+   "url_es": "https://grupotorivac.com/product/trifasico-manual/",
+   "sku": "6d6ab80b4cb5",
+   "names": {
+    "es": "Variador Trifásico manual",
+    "en": "Manual Three-Phase Inverter",
+    "fr": "Onduleur triphasé manuel",
+    "de": null
+   },
+   "urls": {
+    "es": "https://grupotorivac.com/product/trifasico-manual/",
+    "en": "https://grupotorivac.com/en/product/manual-three-phase-inverter/",
+    "fr": "https://grupotorivac.com/fr/product/onduleur-triphase-manuel/",
+    "de": null
+   },
+   "ids": {
+    "es": 326,
+    "en": 16303,
+    "fr": 16304,
+    "de": null
+   },
+   "category_path_es": [
+    "Variadores de tensión - Autotransformadores regulables",
+    "Variadores Trifásicos",
+    "Manual"
+   ],
+   "categories_all_es": [
+    {
+     "id": 41,
+     "name": "Manual",
+     "slug": "manual-trifasico"
+    }
+   ],
+   "type": "simple",
+   "short_description": {
+    "es": "Mediante un botón de mando se actúa sobre el eje, este a su vez permite realizar la rotación del cursor de grafito seleccionando la tensión deseada en cada momento.\n\nVer ficha técnica",
+    "en": "A control knob is used to operate the shaft, which in turn allows rotation of the graphite traveller by selecting the desired tension at any given moment.\n\nSee technical data sheet",
+    "fr": "L’axe est actionné au moyen d’un bouton de commande, qui permet à son tour de faire tourner le chariot en graphite en sélectionnant la tension souhaitée à un moment donné.\n\nVoir la fiche technique",
+    "de": null
+   },
+   "description_text": {
+    "es": "",
+    "en": "",
+    "fr": "",
+    "de": null
+   },
+   "spec_tables": [],
+   "attributes": [],
+   "images": [
+    {
+     "src": "https://grupotorivac.com/wp-content/uploads/2022/05/TRIFASICO-MANUAL-scaled-1.jpg",
+     "alt": {
+      "es": "Variador Trifásico manual",
+      "en": "Manual Three-Phase Inverter",
+      "fr": "Onduleur triphasé manuel",
+      "de": null
+     },
+     "id": 1072
+    }
+   ],
+   "pdf_links": [
+    {
+     "url": "https://grupotorivac.com/wp-content/uploads/2024/09/Variador-tension-trifasico-regulacion-manual.pdf",
+     "label": "Ver ficha técnica",
+     "labels": {
+      "es": "Ver ficha técnica",
+      "en": "See technical data sheet",
+      "fr": "Voir la fiche technique"
+     },
+     "found_in": [
+      "es",
+      "en",
+      "fr"
+     ]
+    }
+   ],
+   "voltage_mentions": [],
+   "power_mentions": [],
+   "variation_axes_hint": [
+    "Potencia (VA) (no figura en la web; ver ficha técnica PDF)",
+    "Tensión de entrada/salida trifásica (no figura en la web; ver ficha técnica PDF)"
+   ],
+   "orderable_items": [],
+   "extra_sections": [
+    {
+     "title": "CONTACTA CON NOSOTROS",
+     "text": "¿Necesita asesoramiento técnico o un presupuesto?\n Escríbenos y te la resolveremos\n\nEn Torivac encontrareis una amplia gama de productos especializados para la regulación de la tensión, diseñados para ofrecer el máximo rendimiento en aplicaciones industriales y sistemas eléctricos de alta exigencia. Disponemos de múltiples medidas y formatos, además de opciones de fabricación a medida que garantizan una solución adaptada a cada necesidad. Nuestro equipo de expertos está preparado para asesorarle en la mejor elección para su proyecto.\n\nPor favor, activa JavaScript en tu navegador para completar este formulario.\n\n*\nHe leído y acepto la política de privacidad\nEnviar\n\nEste sitio está protegido por reCAPTCHA y se aplican la Política de Privacidad y los Términos del Servicio de Google.",
+     "lang": "es",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "CONTACT WITH US",
+     "text": "Do you need technical advice or a quotation?\n Write us and we will solve it for you\n\nIn Torivac you will find a wide range of specialized products for voltage regulation, designed to offer maximum performance in industrial applications and high demanding electrical systems. We have multiple sizes and formats, as well as custom manufacturing options that guarantee a solution adapted to every need. Our team of experts is ready to advise you on the best choice for your project. \n\nPlease enable JavaScript in your browser to complete this form.\n\n*\nI agree to the privacy policy\nSend\n\nThis site is protected by reCAPTCHA and Google’s Privacy Policy and Terms of Service apply.",
+     "lang": "en",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explore similar products",
+     "text": "- Manual Three-Phase Inverter",
+     "lang": "en",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACTEZ-NOUS",
+     "text": "Vous avez besoin d'un conseil technique ou d'un devis ?\n Écrivez-nous et nous résoudrons le problème pour vous.\n\nChez Torivac, vous trouverez une large gamme de produits spécialisés pour la régulation de la tension, conçus pour offrir des performances maximales dans les applications industrielles et les systèmes électriques très exigeants. Nous disposons d’une large gamme de tailles et de formats, ainsi que d’options de fabrication sur mesure qui garantissent une solution adaptée à chaque besoin. Notre équipe d’experts est prête à vous conseiller sur le meilleur choix pour votre projet. \n\nVeuillez activer JavaScript dans votre navigateur pour remplir ce formulaire.\n\n*\nIl a accepté et accepté la politique de confidentialité\nEnvoyer\n\nCe site est protégé par reCAPTCHA et les règles de confidentialité et les conditions d’utilisation de Google s’appliquent.",
+     "lang": "fr",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Découvrez des produits similaires",
+     "text": "- Onduleur triphasé manuel",
+     "lang": "fr",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    }
+   ],
+   "seo": {
+    "es": {
+     "title": "Variador Trifásico manual - Torivac",
+     "meta_description": "Mediante un botón de mando se actúa sobre el eje, este a su vez permite realizar la rotación del cursor de grafito seleccionando la tensión deseada.",
+     "og_title": "Variador Trifásico manual - Torivac",
+     "og_description": "Mediante un botón de mando se actúa sobre el eje, este a su vez permite realizar la rotación del cursor de grafito seleccionando la tensión deseada.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/TRIFASICO-MANUAL-scaled-1.jpg",
+     "canonical": "https://grupotorivac.com/product/trifasico-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:04:36",
+     "source": "rest/product.es.json yoast_head_json"
+    },
+    "en": {
+     "title": "Manual Three-Phase Inverter - Torivac",
+     "meta_description": "A control knob is used to operate the shaft, which in turn allows rotation of the graphite traveller by selecting the desired tension at any given moment.",
+     "og_title": "Manual Three-Phase Inverter - Torivac",
+     "og_description": "A control knob is used to operate the shaft, which in turn allows rotation of the graphite traveller by selecting the desired tension at any given moment.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/TRIFASICO-MANUAL-scaled-1.jpg",
+     "canonical": "https://grupotorivac.com/product/trifasico-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:51",
+     "source": "rest/product.en.json yoast_head_json"
+    },
+    "fr": {
+     "title": "Onduleur triphasé manuel - Torivac",
+     "meta_description": "L'axe est actionné au moyen d'un bouton de commande, qui permet à son tour de faire tourner le chariot en graphite en sélectionnant la tension.",
+     "og_title": "Onduleur triphasé manuel - Torivac",
+     "og_description": "L'axe est actionné au moyen d'un bouton de commande, qui permet à son tour de faire tourner le chariot en graphite en sélectionnant la tension.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/05/TRIFASICO-MANUAL-scaled-1.jpg",
+     "canonical": "https://grupotorivac.com/product/trifasico-manual/",
+     "focus_keyword": null,
+     "modified": "2026-10-16T12:06:51",
+     "source": "rest/product.fr.json yoast_head_json"
+    },
+    "de": null
+   },
+   "translation_status": {
+    "en": "ok",
+    "fr": "ok",
+    "de": "missing"
+   },
+   "quality_flags": [
+    "descripcion_vacia",
+    "sin_traduccion",
+    "sin_modelos",
+    "sin_alt",
+    "duplicado_posible",
+    "terminologia_dudosa",
+    "categorias_incompletas",
+    "relacionados_autorreferente",
+    "canonical_apunta_a_es",
+    "sin_h1_en_traducciones",
+    "sku_no_comercial"
+   ],
+   "gaps": [
+    "Sin traducción DE en la web: coverage.json lo lista en 'missing_translation_of_es_products.de' (junto a 16633, 977, 976, 974 y 972); product-map.json no tiene translations.de y pages-index.json no tiene página DE. names/urls/ids/textos/seo de = null y translation_status.de='missing'. (El texto ES de este producto es idéntico al de 866, que sí tiene versión DE.)",
+    "description vacía en es/en/fr: el texto está en short_description (1 párrafo + botón 'Ver ficha técnica'); la página renderizada no añade nada.",
+    "El texto ES es idéntico, carácter a carácter, al de 'Variador Monofásico manual' (866) y no menciona 'trifásico' ni tensión alguna; EN y FR también son idénticos a los de 866. Solo el nombre y el PDF distinguen los dos productos.",
+    "Categorías incompletas: la Store API solo asigna la subcategoría 'Manual' (id 41, slug 'manual-trifasico'); en EN (id 545) y FR (id 542) también solo 'Manual'. No está asignado a 'Variadores Trifásicos' (id 40) ni a la categoría raíz (id 19), a diferencia de 328; la jerarquía completa sale de product-map.json (category_path_es).",
+    "Terminología dudosa: EN 'Manual Three-Phase Inverter' y FR 'Onduleur triphasé manuel' traducen 'variador' como inversor/SAI, concepto distinto del variador de tensión; EN/FR del texto usan 'graphite traveller' / 'chariot en graphite'. Se conserva tal cual.",
+    "Las páginas EN y FR listan este mismo producto como único elemento de 'productos similares'; la página ES no muestra ese bloque. El PDF solo se enlaza desde ES, EN y FR (found_in=['es','en','fr']).",
+    "Sin tabla ni modelos en la web (spec_tables=[], orderable_items=[]). La ficha PDF enlazada (data/analysis/pdf-text/Variador-tension-trifasico-regulacion-manual/p001.txt, 1 pág., texto extraíble) contiene dos tablas por rango '480 VA – 12000 VA' (Entrada/Input 400V, Salida/Output 400/430V) y '15000 VA – 33000 VA' (Entrada/Input 400 V, Salida/Output 400/430V), con columnas VA, intensidades In, dimensiones y peso. NO se incorpora aquí (fuente PDF, no web; sesión de PDFs) y no se ha verificado su coherencia interna.",
+    "Alt de la biblioteca de medios vacío en 1 de 1 imágenes (ES); la página renderizada pone como alt el nombre del producto de cada idioma (valor automático, no descriptivo). En 'images[].alt' se ha guardado el alt renderizado. El fichero se llama 'TRIFASICO-MANUAL-scaled-1.jpg' (sufijo '-scaled-1' de WordPress).",
+    "Sin menciones numéricas de tensión ni de potencia (V, kV, VA, kVA, W) en nombre, descripción corta, página renderizada ni SEO de ningún idioma; solo 'la tensión deseada'. Las cifras (entrada 400 V, salida 400/430 V, 480-33000 VA) solo existen en el PDF. voltage_mentions=[] y power_mentions=[].",
+    "SEO: en las páginas EN y FR el canonical y el og:url de Yoast apuntan a la URL española (https://grupotorivac.com/product/trifasico-manual/), no a la del propio idioma; los títulos y descripciones sí están traducidos. Las URLs propias de cada idioma (Store API) se conservan en 'urls' y el canonical de Yoast de cada idioma en seo.<idioma>.canonical.",
+    "Las páginas EN y FR no renderizan ningún <h1> (el outline empieza en el h3 'Products' / 'Produits' del menú lateral); la página ES sí lo hace (h1 = nombre del producto).",
+    "SKU '6d6ab80b4cb5' (12 caracteres hexadecimales) parece un hash generado por la importación, no una referencia comercial; la Store API lo repite igual en las traducciones. No hay referencia de fabricante en las fuentes.",
+    "Precio: la Store API devuelve price '0' y price_html vacío en todos los idiomas existentes (catálogo sin precios); no hay ningún dato de precio en las fuentes.",
+    "Plantilla de página con textos mal traducidos (afecta a todas las páginas de producto del lote; se guarda tal cual en extra_sections): ES 'encontrareis' sin tilde en el párrafo del bloque de contacto; EN título del bloque de contacto 'CONTACT WITH US'; FR casilla de privacidad 'Il a accepté et accepté la politique de confidentialité'.",
+    "El bloque 'productos similares' de la página lo genera WooCommerce y cambia entre idiomas (otros productos de otros lotes); se conserva en extra_sections y no se usa para voltage_mentions/power_mentions."
+   ]
+  },
+  {
+   "id_es": 328,
+   "slug": "variador-trifasico-motorizado",
+   "url_es": "https://grupotorivac.com/product/variador-trifasico-motorizado/",
+   "sku": "c7c4551cd46b",
+   "names": {
+    "es": "Variador Trifasico motorizado",
+    "en": "Motorized three-phase inverter",
+    "fr": "Inverseur motorisé triphasé",
+    "de": "Dreiphasiger motorisierter Wechselrichter"
+   },
+   "urls": {
+    "es": "https://grupotorivac.com/product/variador-trifasico-motorizado/",
+    "en": "https://grupotorivac.com/en/product/variador-trifasico-motorizado/",
+    "fr": "https://grupotorivac.com/fr/product/variador-trifasico-motorizado/",
+    "de": "https://grupotorivac.com/de/product/variador-trifasico-motorizado/"
+   },
+   "ids": {
+    "es": 328,
+    "en": 15862,
+    "fr": 15895,
+    "de": 15897
+   },
+   "category_path_es": [
+    "Variadores de tensión - Autotransformadores regulables",
+    "Variadores Trifásicos",
+    "Motorizado"
+   ],
+   "categories_all_es": [
+    {
+     "id": 42,
+     "name": "Motorizado",
+     "slug": "motorizado"
+    },
+    {
+     "id": 19,
+     "name": "Variadores de tensión - Autotransformadores regulables",
+     "slug": "variadores-de-tension"
+    },
+    {
+     "id": 40,
+     "name": "Variadores Trifásicos",
+     "slug": "trifasico"
+    }
+   ],
+   "type": "simple",
+   "short_description": {
+    "es": "Es utilizado fundamentalmente para regular los equipos a distancia o para equipos estabilizadores. También es recomendable motorizar los variadores de tensión de grandes potencias, por la comodidad de uso que proporcionan.\n\nEn este tipo de regulación el eje del variador es accionado por un motor-reductor, mediante un conmutador manual que permite elevar o reducir la tensión de salida.\n\nLas motorizaciones que ensambla TORIVAC carecen de inercia, por lo que son ideales para control remoto.\n\nBajo demanda se fabrican modelos estabilizados por medio de una electrónica propia con una precisión del 2%. (link a accesorios de control)\n\nVer ficha técnica",
+    "en": "It is mainly used to regulate equipment remotely or for stabilizing equipment. It is also recommended to motorize high power voltage variators, due to the ease of use they provide.\n\nIn this type of regulation, the drive shaft is driven by a geared motor, by means of a manual switch that allows the output voltage to be raised or lowered.\n\nThe motors assembled by TORIVAC have no inertia, making them ideal for remote control.\n\nOn request, stabilized models are manufactured by means of our own electronics with an accuracy of 2% (link to control accessories).\n\nSee technical data sheet",
+    "fr": "Il est principalement utilisé pour réguler des équipements à distance ou pour stabiliser des équipements. Il est également recommandé pour motoriser les variateurs de tension de forte puissance, en raison de la facilité d’utilisation qu’il procure.\n\nDans ce type de régulation, l’arbre de l’onduleur est entraîné par un motoréducteur via un interrupteur manuel qui permet d’augmenter ou de diminuer la tension de sortie.\n\nLes moteurs assemblés par TORIVAC n’ont pas d’inertie, ce qui les rend idéaux pour la télécommande.\n\nSur demande, des modèles stabilisés peuvent être fabriqués en utilisant notre propre électronique avec une précision de 2% (lien vers les accessoires de contrôle).\n\nVoir la fiche technique",
+    "de": "Es wird hauptsächlich zur Fernsteuerung von Geräten oder zur Stabilisierung von Geräten verwendet. Es ist auch ratsam, Hochleistungs-Spannungsvariatoren zu motorisieren, weil sie so einfach zu bedienen sind.\n\nBei dieser Art der Regelung wird die Wechselrichterwelle von einem Getriebemotor über einen manuellen Schalter angetrieben, mit dem die Ausgangsspannung erhöht oder gesenkt werden kann.\n\nDie von TORIVAC montierten Motoren haben keine Trägheit, was sie ideal für die Fernsteuerung macht.\n\nAuf Wunsch können stabilisierte Modelle mit unserer eigenen Elektronik mit einer Genauigkeit von 2% hergestellt werden. (Link zum Kontrollzubehör)\n\nSiehe technisches Datenblatt"
+   },
+   "description_text": {
+    "es": "## Aportes del variador trifásico motorizado Torivac\n\nUn variador trifásico motorizado Torivac es un dispositivo diseñado para regular y ajustar la tensión de salida en sistemas eléctricos trifásicos, permitiendo un control preciso del voltaje según las necesidades de la instalación. Su función elemental es estabilizar la energía suministrada a motores eléctricos y maquinaria industrial, evitando subidas o bajadas de energía que puedan afectar el rendimiento y la eficiencia operativa.\nEn entornos de alta exigencia, su uso es clave para optimizar el consumo eléctrico, prolongar la vida útil de los equipos y mejorar la seguridad en la infraestructura energética.\nEstá ubicado entre el motor y la fuente de tensión del equipo. Alimenta, regula y controla un motor de corriente alterna. Los variadores suelen tener una eficiencia entre el 95% y 98%, lo que implica una reducción considerable en los consumos energéticos de los motores y en consecuencia una reducción en costos.\n\n## ¿Para qué sirve un variador de trifásico motorizado?\n\nFuentes de alimentación senoidal de gran potencia\nControl de potencia en cargas lineales.\nCuando necesitamos realizar ensayos con sub o sobre tensión\nCuando el proceso requiere de una fuente de potencia eléctrica estable y un suministro constante.\n\n## Aporta estabilidad y una mejor sincronización en procesos operativos de grandes industrias energéticas\n\nEl variador trifásico motorizado permite ajustar con precisión la tensión de salida, lo que es fundamental en aplicaciones que requieren estabilidad y sincronización.\nEn líneas de producción automatizadas, por ejemplo, garantiza que las máquinas operen con una tensión ajustada según la necesidad, evitando fallos por desajustes en la temperatura de un tanque o en la corriente de un baño galvánico. En la industria alimentaria, donde los procesos deben cumplir con estándares de calidad, esta capacidad de control es clave para la consistencia del producto final.\n\nEste variador protege el sistema ante picos de tensión y variaciones de carga, evitando daños y garantizando una operación estable. En entornos industriales con redes eléctricas cambiantes, esta protección es esencial para evitar interrupciones y fallas inesperadas.\nEstá pensado para lograr una integración en distintos sectores, desde sistemas de climatización hasta maquinaria pesada. En la logística y el transporte, optimiza el rendimiento de cintas transportadoras, asegurando un flujo eficiente de materiales.\n\n## Torivac es una compañía especialista en diseño y fabricación de transformadores toroidales y variadores de tensión\n\nContamos con una experiencia de cerca de 60 años en el sector, que nos ha permitido ir creciendo hasta lograr una presencia en más de 30 países.\nDisponemos de un equipo técnico que garantiza la fabricación dispositivos de alta precisión y eficiencia. Nuestra metodología de trabajo nos permite realizar simulaciones avanzadas en cada fase de cada proyecto, asegurando que cada componente, desde variadores de tensión toroidales, transformadores regulables, descargadores de batería, potenciómetros y núcleos toroidales, cumpla con los más altos estándares del sector.\nTrabajamos estrechamente con empresas que cuentan con una gran infraestructura, en busca de garantizarles soluciones personalizadas y eficientes. Apuntamos a responder a las exigencias de industrias como la tecnológica, la energética y la automotriz. Nuestro objetivo es seguir innovando, fortaleciendo alianzas estratégicas y expandiendo nuestro alcance global, manteniendo siempre el sello de calidad y excelencia que nos ha caracterizado desde nuestros inicios.",
+    "en": "## Contributions of the Torivac three-phase motorized inverter\n\nA Torivac three-phase motorized inverter is a device designed to regulate and adjust the output voltage in three-phase electrical systems, allowing precise voltage control according to the needs of the installation. Its basic function is to stabilize the power supplied to electric motors and industrial machinery, avoiding power surges or dips that may affect performance and operating efficiency.\nIn highly demanding environments, its use is key to optimize power consumption, extend equipment life and improve safety in the energy infrastructure.\nIt is located between the motor and the equipment’s voltage source. It powers, regulates and controls an AC motor. Inverters usually have an efficiency between 95% and 98%, which implies a considerable reduction in the energy consumption of the motors and consequently a reduction in costs.\n\n## What is a motorized three-phase drive used for?\n\nHigh power sinusoidal power supplies\nPower control in linear loads.\nWhen we need to perform tests with under or over voltage\nWhen the process requires a stable electrical power source and a constant supply.\n\n## Provides stability and better synchronization in the operational processes of large energy industries.\n\nThe motorized three-phase drive allows the output voltage to be precisely adjusted, which is essential in applications requiring stability and synchronization.\nIn automated production lines, for example, it ensures that machines operate with a voltage adjusted as needed, avoiding failures due to mismatches in the temperature of a tank or in the current of a galvanic bath. In the food industry, where processes must meet quality standards, this control capability is key to the consistency of the final product.\n\nThis drive protects the system against voltage spikes and load variations, preventing damage and ensuring stable operation. In industrial environments with changing power grids, this protection is essential to avoid unexpected interruptions and failures.\nIt is designed for integration in various sectors, from air conditioning systems to heavy machinery. In logistics and transportation, it optimizes the performance of conveyor belts, ensuring an efficient flow of materials.\n\n## Torivac is a company specialized in the design and manufacture of toroidal transformers and voltage regulators.\n\nWe have nearly 60 years of experience in the industry, which has allowed us to grow to a presence in more than 30 countries.\nWe have a technical team that guarantees the manufacture of high precision and efficient devices. Our work methodology allows us to perform advanced simulations in each phase of each project, ensuring that each component, from toroidal voltage variators, adjustable transformers, battery dischargers, potentiometers and toroidal cores, meet the highest standards in the industry.\nWe work closely with companies that have a large infrastructure, seeking to ensure customized and efficient solutions. We aim to respond to the demands of industries such as technology, energy and automotive. Our goal is to continue innovating, strengthening strategic alliances and expanding our global reach, always maintaining the seal of quality and excellence that has characterized us since our beginnings.",
+    "fr": "## Apports de l’onduleur motorisé triphasé Torivac\n\nUn onduleur motorisé triphasé Torivac est un appareil conçu pour réguler et ajuster la tension de sortie dans les systèmes électriques triphasés, permettant un contrôle précis de la tension en fonction des besoins de l’installation. Sa fonction de base est de stabiliser la puissance fournie aux moteurs électriques et aux machines industrielles, en évitant les surtensions ou les chutes de tension qui peuvent affecter les performances et l’efficacité du fonctionnement.\nDans les environnements très exigeants, son utilisation est essentielle pour optimiser la consommation d’électricité, prolonger la durée de vie utile des équipements et améliorer la sécurité de l’infrastructure énergétique.\nIl est situé entre le moteur et la source de tension de l’équipement. Il alimente, régule et contrôle un moteur à courant alternatif. Les onduleurs ont généralement un rendement compris entre 95% et 98%, ce qui implique une réduction considérable de la consommation d’énergie des moteurs et, par conséquent, une réduction des coûts.\n\n## A quoi sert un onduleur triphasé motorisé ?\n\nAlimentations sinusoïdales de forte puissance\nContrôle de la puissance des charges linéaires.\nLorsque des tests de sous ou de surtension sont nécessaires\nLorsque le processus nécessite une source d’énergie électrique stable et une alimentation constante.\n\n## Il apporte une stabilité et une meilleure synchronisation aux processus opérationnels dans les grandes industries de l’énergie.\n\nL’entraînement triphasé motorisé permet d’ajuster précisément la tension de sortie, ce qui est essentiel dans les applications exigeant stabilité et synchronisation.\nDans les lignes de production automatisées, par exemple, il garantit que les machines fonctionnent avec une tension ajustée en fonction des besoins, évitant ainsi les défaillances dues à des écarts de température dans une cuve ou de courant dans un bain galvanique. Dans l’industrie alimentaire, où les processus doivent répondre à des normes de qualité, cette capacité de contrôle est essentielle à l’uniformité du produit final.\n\nCe variateur protège le système contre les pics de tension et les variations de charge, évitant ainsi les dommages et garantissant un fonctionnement stable. Dans les environnements industriels où les réseaux électriques changent, cette protection est essentielle pour éviter les pannes et les défaillances inattendues.\nIl est conçu pour être intégré dans divers secteurs, des systèmes de climatisation aux machines lourdes. Dans le domaine de la logistique et du transport, il optimise les performances des bandes transporteuses, garantissant un flux efficace de matériaux.\n\n## Torivac est une entreprise spécialisée dans la conception et la fabrication de transformateurs toroïdaux et de variateurs de tension.\n\nNous avons près de 60 ans d’expérience dans le secteur, ce qui nous a permis d’être présents dans plus de 30 pays.\nNous disposons d’une équipe technique qui garantit la fabrication de dispositifs de haute précision et efficaces. Notre méthodologie de travail nous permet d’effectuer des simulations avancées à chaque étape de chaque projet, en garantissant que chaque composant, qu’il s’agisse de variateurs de tension toroïdaux, de transformateurs de régulation, de déchargeurs de batterie, de potentiomètres ou de noyaux toroïdaux, réponde aux normes les plus élevées du secteur.\nNous travaillons en étroite collaboration avec des entreprises qui disposent d’une grande infrastructure, afin de garantir des solutions personnalisées et efficaces. Nous visons à répondre aux demandes d’industries telles que la technologie, l’énergie et l’automobile. Notre objectif est de continuer à innover, de renforcer les alliances stratégiques et d’étendre notre portée mondiale, en maintenant toujours le label de qualité et d’excellence qui nous caractérise depuis nos débuts.",
+    "de": "## Beiträge des dreiphasigen motorgetriebenen Wechselrichters von Torivac\n\nEin dreiphasiger Motorwechselrichter von Torivac ist ein Gerät zur Regulierung und Anpassung der Ausgangsspannung in dreiphasigen elektrischen Systemen, das eine präzise Spannungssteuerung entsprechend den Anforderungen der Anlage ermöglicht. Seine Hauptfunktion besteht darin, die Stromversorgung von Elektromotoren und Industriemaschinen zu stabilisieren und Spannungsspitzen oder -einbrüche zu vermeiden, die die Leistung und die Betriebseffizienz beeinträchtigen können.\nIn sehr anspruchsvollen Umgebungen ist sein Einsatz der Schlüssel zur Optimierung des Stromverbrauchs, zur Verlängerung der Nutzungsdauer von Geräten und zur Verbesserung der Sicherheit in der Energieinfrastruktur.\nEr befindet sich zwischen dem Motor und der Spannungsquelle des Geräts. Er versorgt, regelt und steuert einen Wechselstrommotor. Wechselrichter haben in der Regel einen Wirkungsgrad zwischen 95 % und 98 %, was eine erhebliche Senkung des Energieverbrauchs der Motoren und damit auch eine Senkung der Kosten bedeutet.\n\n## Wofür wird ein motorisierter dreiphasiger Wechselrichter verwendet?\n\nSinusförmige Hochleistungsnetzteile\nLeistungssteuerung von linearen Lasten.\nWenn Unter- oder Überspannungstests erforderlich sind\nWenn der Prozess eine stabile Stromquelle und eine konstante Versorgung erfordert.\n\n## Es sorgt für Stabilität und eine bessere Synchronisierung der Betriebsabläufe in großen Energieunternehmen.\n\nDer motorisierte Dreiphasenantrieb ermöglicht eine präzise Einstellung der Ausgangsspannung, was bei Anwendungen, die Stabilität und Synchronisation erfordern, unerlässlich ist.\nIn automatisierten Produktionslinien stellt sie beispielsweise sicher, dass die Maschinen mit einer bedarfsgerechten Spannung arbeiten, um Ausfälle aufgrund von Temperaturunterschieden in einem Tank oder der Stromstärke in einem galvanischen Bad zu vermeiden. In der Lebensmittelindustrie, wo die Prozesse den Qualitätsstandards entsprechen müssen, ist diese Kontrollfunktion der Schlüssel für die Konsistenz des Endprodukts.\n\nDieser Antrieb schützt das System vor Spannungsspitzen und Lastschwankungen, verhindert Schäden und gewährleistet einen stabilen Betrieb. In Industrieumgebungen mit schwankenden Stromnetzen ist dieser Schutz unerlässlich, um unerwartete Ausfälle und Störungen zu vermeiden.\nEs ist für die Integration in verschiedenen Sektoren konzipiert, von Klimaanlagen bis hin zu schweren Maschinen. In der Logistik und im Transportwesen optimiert es die Leistung von Förderbändern und sorgt für einen effizienten Materialfluss.\n\n## Torivac ist ein Unternehmen, das sich auf die Entwicklung und Herstellung von Ringkerntransformatoren und Antrieben mit variabler Spannung spezialisiert hat.\n\nWir verfügen über eine fast 60-jährige Erfahrung in diesem Sektor, die es uns ermöglicht hat, in mehr als 30 Ländern präsent zu sein.\nWir verfügen über ein technisches Team, das die Herstellung von hochpräzisen und effizienten Geräten garantiert. Unsere Arbeitsmethodik ermöglicht es uns, in jeder Phase eines Projekts fortschrittliche Simulationen durchzuführen, um zu gewährleisten, dass jedes Bauteil, von Ringkernspannungswandlern, Regeltransformatoren, Batterieentladern, Potentiometern und Ringbandkernen, den höchsten Standards der Branche entspricht.\nWir arbeiten eng mit Unternehmen zusammen, die über eine große Infrastruktur verfügen, um maßgeschneiderte und effiziente Lösungen zu gewährleisten. Wir sind bestrebt, auf die Anforderungen von Branchen wie Technologie, Energie und Automobil zu reagieren. Unser Ziel ist es, weiterhin innovativ zu sein, strategische Allianzen zu stärken und unsere globale Reichweite zu erweitern, wobei wir stets das Gütesiegel für Qualität und Exzellenz beibehalten, das uns seit unseren Anfängen auszeichnet."
+   },
+   "spec_tables": [],
+   "attributes": [],
+   "images": [
+    {
+     "src": "https://grupotorivac.com/wp-content/uploads/2022/12/TRIFASICO-MOTORIZADO.jpg",
+     "alt": {
+      "es": "Variador de tensión trifásico Torivac, diseñado para maquinaria pesada, reduciendo el consumo eléctrico y optimizando el rendimiento del motor.",
+      "en": "Variador de tensión trifásico Torivac, diseñado para maquinaria pesada, reduciendo el consumo eléctrico y optimizando el rendimiento del motor.",
+      "fr": "Variador de tensión trifásico Torivac, diseñado para maquinaria pesada, reduciendo el consumo eléctrico y optimizando el rendimiento del motor.",
+      "de": "Variador de tensión trifásico Torivac, diseñado para maquinaria pesada, reduciendo el consumo eléctrico y optimizando el rendimiento del motor."
+     },
+     "id": 1071
+    }
+   ],
+   "pdf_links": [
+    {
+     "url": "https://grupotorivac.com/wp-content/uploads/2023/02/Variador-tension-trifasico-regulacion-motorizada-1.pdf",
+     "label": "Ver ficha técnica",
+     "labels": {
+      "es": "Ver ficha técnica",
+      "en": "See technical data sheet",
+      "fr": "Voir la fiche technique",
+      "de": "Siehe technisches Datenblatt"
+     },
+     "found_in": [
+      "es",
+      "en",
+      "fr",
+      "de"
+     ]
+    }
+   ],
+   "voltage_mentions": [],
+   "power_mentions": [],
+   "variation_axes_hint": [
+    "Potencia (VA) (no figura en la web; ver ficha técnica PDF)",
+    "Tensión de entrada/salida trifásica (no figura en la web; ver ficha técnica PDF)",
+    "Modelo estabilizado con electrónica propia, precisión del 2 % (solo bajo demanda)",
+    "Accesorios de control (el texto remite a ellos con '(link a accesorios de control)', sin enlace real)"
+   ],
+   "orderable_items": [],
+   "extra_sections": [
+    {
+     "title": "CONTACTA CON NOSOTROS",
+     "text": "¿Necesita asesoramiento técnico o un presupuesto?\n Escríbenos y te la resolveremos\n\nEn Torivac encontrareis una amplia gama de productos especializados para la regulación de la tensión, diseñados para ofrecer el máximo rendimiento en aplicaciones industriales y sistemas eléctricos de alta exigencia. Disponemos de múltiples medidas y formatos, además de opciones de fabricación a medida que garantizan una solución adaptada a cada necesidad. Nuestro equipo de expertos está preparado para asesorarle en la mejor elección para su proyecto.\n\nPor favor, activa JavaScript en tu navegador para completar este formulario.\n\n*\nHe leído y acepto la política de privacidad\nEnviar\n\nEste sitio está protegido por reCAPTCHA y se aplican la Política de Privacidad y los Términos del Servicio de Google.",
+     "lang": "es",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explora productos similares",
+     "text": "- Comunicación MODBUS\n- Accesorios de regulacion\n- Variador Doble manual\n- Variador Monofásico motorizado",
+     "lang": "es",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACT WITH US",
+     "text": "Do you need technical advice or a quotation?\n Write us and we will solve it for you\n\nIn Torivac you will find a wide range of specialized products for voltage regulation, designed to offer maximum performance in industrial applications and high demanding electrical systems. We have multiple sizes and formats, as well as custom manufacturing options that guarantee a solution adapted to every need. Our team of experts is ready to advise you on the best choice for your project. \n\nPlease enable JavaScript in your browser to complete this form.\n\n*\nI agree to the privacy policy\nSend\n\nThis site is protected by reCAPTCHA and Google’s Privacy Policy and Terms of Service apply.",
+     "lang": "en",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Explore similar products",
+     "text": "- Control accessories\n- MODBUS communication\n- Regulating accessories\n- Dual motorized variator",
+     "lang": "en",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "CONTACTEZ-NOUS",
+     "text": "Vous avez besoin d'un conseil technique ou d'un devis ?\n Écrivez-nous et nous résoudrons le problème pour vous.\n\nChez Torivac, vous trouverez une large gamme de produits spécialisés pour la régulation de la tension, conçus pour offrir des performances maximales dans les applications industrielles et les systèmes électriques très exigeants. Nous disposons d’une large gamme de tailles et de formats, ainsi que d’options de fabrication sur mesure qui garantissent une solution adaptée à chaque besoin. Notre équipe d’experts est prête à vous conseiller sur le meilleur choix pour votre projet. \n\nVeuillez activer JavaScript dans votre navigateur pour remplir ce formulaire.\n\n*\nIl a accepté et accepté la politique de confidentialité\nEnvoyer\n\nCe site est protégé par reCAPTCHA et les règles de confidentialité et les conditions d’utilisation de Google s’appliquent.",
+     "lang": "fr",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Découvrez des produits similaires",
+     "text": "- Accessoires de contrôle\n- Accessoires de régulation\n- Double variateur manuel\n- Double inverseur motorisé",
+     "lang": "fr",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    },
+    {
+     "title": "KONTAKT US",
+     "text": "Benötigen Sie eine technische Beratung oder ein Angebot?\n Schreiben Sie uns und wir werden es für Sie lösen\n\nBei Torivac finden Sie eine große Auswahl an spezialisierten Produkten für die Spannungsregelung, die für maximale Leistung in industriellen Anwendungen und sehr anspruchsvollen elektrischen Systemen entwickelt wurden. Wir verfügen über eine große Auswahl an Größen und Formaten sowie über kundenspezifische Fertigungsmöglichkeiten, die Ihnen eine an jeden Bedarf angepasste Lösung garantieren. Unser Expertenteam berät Sie gerne bei der Auswahl der besten Lösung für Ihr Projekt. \n\nBitte aktiviere JavaScript in deinem Browser, um dieses Formular fertigzustellen.\n\n*\nHij gaat akkoord met het privacybeleid.\nVersturen\n\nDiese Seite ist durch reCAPTCHA geschützt und es gelten die Datenschutzbestimmungen und Nutzungsbedingungen von Google.",
+     "lang": "de",
+     "source": "web:pagina bloque CTA (plantilla común de contacto/presupuesto)"
+    },
+    {
+     "title": "Ähnliche Produkte erkunden",
+     "text": "- Zubehör kontrollieren\n- Zubehör zum Regulieren\n- Doppelter manueller Variator\n- Einphasiger motorisierter Wechselrichter",
+     "lang": "de",
+     "source": "web:pagina productos relacionados (generado por WooCommerce)"
+    }
+   ],
+   "seo": {
+    "es": {
+     "title": "Variador Trifasico motorizado - Torivac",
+     "meta_description": "los variadores trifásicos motorizados de Torivac controlan la velocidad de los motores de inducción monofásicos y trifásicos.",
+     "og_title": "Variador Trifasico motorizado - Torivac",
+     "og_description": "los variadores trifásicos motorizados de Torivac controlan la velocidad de los motores de inducción monofásicos y trifásicos.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/12/TRIFASICO-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/product/variador-trifasico-motorizado/",
+     "focus_keyword": "variador trifásico motorizado",
+     "modified": "2026-10-14T07:04:01",
+     "source": "rest/product.es.json yoast_head_json"
+    },
+    "en": {
+     "title": "Motorized three-phase inverter - Torivac",
+     "meta_description": "Torivac's three-phase motorized drives control the speed of single-phase and three-phase induction motors.",
+     "og_title": "Motorized three-phase inverter - Torivac",
+     "og_description": "Torivac's three-phase motorized drives control the speed of single-phase and three-phase induction motors.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/12/TRIFASICO-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/en/product/variador-trifasico-motorizado/",
+     "focus_keyword": "three-phase motorized drive",
+     "modified": "2026-10-16T12:06:02",
+     "source": "rest/product.en.json yoast_head_json"
+    },
+    "fr": {
+     "title": "Inverseur motorisé triphasé - Torivac",
+     "meta_description": "Les onduleurs motorisés triphasés de Torivac contrôlent la vitesse des moteurs à induction monophasés et triphasés.",
+     "og_title": "Inverseur motorisé triphasé - Torivac",
+     "og_description": "Les onduleurs motorisés triphasés de Torivac contrôlent la vitesse des moteurs à induction monophasés et triphasés.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/12/TRIFASICO-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/fr/product/variador-trifasico-motorizado/",
+     "focus_keyword": "variateur de vitesse motorisé triphasé",
+     "modified": "2026-10-16T12:06:24",
+     "source": "rest/product.fr.json yoast_head_json"
+    },
+    "de": {
+     "title": "Dreiphasiger motorisierter Wechselrichter - Torivac",
+     "meta_description": "Die dreiphasigen Motorumrichter von Torivac steuern die Drehzahl von einphasigen und dreiphasigen Induktionsmotoren.",
+     "og_title": "Dreiphasiger motorisierter Wechselrichter - Torivac",
+     "og_description": "Die dreiphasigen Motorumrichter von Torivac steuern die Drehzahl von einphasigen und dreiphasigen Induktionsmotoren.",
+     "og_image": "https://grupotorivac.com/wp-content/uploads/2022/12/TRIFASICO-MOTORIZADO.jpg",
+     "canonical": "https://grupotorivac.com/de/product/variador-trifasico-motorizado/",
+     "focus_keyword": "Dreiphasen-Motorantrieb mit variabler Geschwindigkeit",
+     "modified": "2026-10-16T12:06:25",
+     "source": "rest/product.de.json yoast_head_json"
+    }
+   },
+   "translation_status": {
+    "en": "ok",
+    "fr": "ok",
+    "de": "ok"
+   },
+   "quality_flags": [
+    "sin_modelos",
+    "duplicado_posible",
+    "typo",
+    "texto_interno_visible",
+    "contenido_por_verificar",
+    "terminologia_dudosa",
+    "texto_en_idioma_incorrecto",
+    "descripcion_no_renderizada_en_traduccion",
+    "sin_h1_en_traducciones",
+    "sku_no_comercial"
+   ],
+   "gaps": [
+    "Única descripción larga del lote (3.809 caracteres HTML en ES; EN 3.491, FR 4.232, DE 4.004). Estructura: H2 'Aportes del variador trifásico motorizado Torivac' y tres H3 ('¿Para qué sirve un variador de trifásico motorizado?', 'Aporta estabilidad y una mejor sincronización en procesos operativos de grandes industrias energéticas', 'Torivac es una compañía especialista en diseño y fabricación de transformadores toroidales y variadores de tensión'). En description_text todos los encabezados van como '## ' (se pierde h2/h3; el outline original está en data/analysis/pages/es/product__variador-trifasico-motorizado.json). Las líneas de '¿Para qué sirve...?' son líneas separadas por <br>, no una lista <ul>.",
+    "Las páginas renderizadas EN, FR y DE NO muestran la descripción larga (solo la corta y el bloque de contacto, sin H2/H3 del producto), aunque la Store API y la REST la devuelven en los 3 idiomas; la página ES sí la muestra. El texto se conserva íntegro desde la Store API. Revisar si la omisión es intencionada (plantilla de traducción distinta) antes de dar por buena la versión pública.",
+    "Texto interno visible en la descripción corta de los 4 idiomas: '(link a accesorios de control)' / '(link to control accessories)' / '(lien vers les accessoires de contrôle)' / '(Link zum Kontrollzubehör)'. Es una nota de edición sin enlace real; se conserva tal cual.",
+    "Typos ES (se conservan): nombre 'Variador Trifasico motorizado' sin tilde (el hermano 326 lleva 'Trifásico'); 'variador de trifásico motorizado' (H3 y título del bloque); 'garantiza la fabricación dispositivos' (falta 'de'); 'Fuentes de alimentación senoidal de gran potencia' (concordancia). La meta description de Yoast ES empieza en minúscula ('los variadores trifásicos motorizados de Torivac controlan la velocidad…').",
+    "Contenido por verificar (no se corrige): el texto describe el aparato como 'ubicado entre el motor y la fuente de tensión del equipo', que 'alimenta, regula y controla un motor de corriente alterna' con 'eficiencia entre el 95% y 98%', y la meta description de ES/EN/FR/DE dice que 'controlan la velocidad de los motores de inducción monofásicos y trifásicos' (palabras clave de Yoast: EN 'three-phase motorized drive', FR 'variateur de vitesse motorisé triphasé', DE 'Dreiphasen-Motorantrieb mit variabler Geschwindigkeit'). Eso describe un variador de velocidad, mientras que la ficha PDF se titula 'Variador tensión trifásico regulación motorizada' y el resto del lote regula tensión. Confirmar con Torivac antes de reutilizar esas frases. El 95 %/98 % es eficiencia, no tensión; el 2 % es precisión.",
+    "Terminología dudosa en las traducciones: nombre EN 'Motorized three-phase inverter' (texto: 'inverter' y 'drive'), FR 'Inverseur motorisé triphasé' (texto: 'onduleur', 'entraînement', 'variateur'), DE 'Dreiphasiger motorisierter Wechselrichter' (texto: 'Motorwechselrichter', 'Dreiphasenantrieb'). Mezclan inversor, accionamiento y variador. Se conserva tal cual.",
+    "El slug 'variador-trifasico-motorizado' es el mismo (español) en los 4 idiomas, y es el único producto del lote cuyo canonical de Yoast en EN/FR/DE es la URL del propio idioma (los demás apuntan a la URL española).",
+    "Imagen (id 1071, TRIFASICO-MOTORIZADO.jpg): el alt de la biblioteca es el mismo texto español de 143 caracteres ('Variador de tensión trifásico Torivac, diseñado para maquinaria pesada, reduciendo el consumo eléctrico y optimizando el rendimiento del motor.') en los 4 idiomas, y las páginas EN/FR/DE lo muestran en español (texto en idioma incorrecto). Es el único alt descriptivo del lote.",
+    "La ficha PDF enlazada es 'Variador-tension-trifasico-regulacion-motorizada-1.pdf' (con '-1'); pdf-index.json la marca duplicada byte a byte de 'Variador-tension-trifasico-regulacion-motorizada.pdf', que la web no enlaza.",
+    "Sin tabla ni modelos en la web (spec_tables=[], orderable_items=[]). La ficha PDF enlazada (data/analysis/pdf-text/Variador-tension-trifasico-regulacion-motorizada-1/p001.txt, 1 pág., texto extraíble) contiene dos tablas por rango '480 VA – 12000 VA' (Entrada/Input 400V, Salida/Output 400/430V) y '15000 VA – 33000 VA' (Entrada/Input 400V, Salida/Output 400/430V), con columnas VA, intensidades In, dimensiones y peso. NO se incorpora aquí (fuente PDF, no web; sesión de PDFs) y no se ha verificado su coherencia interna. pdf-index.json marca como duplicado byte a byte Variador-tension-trifasico-regulacion-motorizada.pdf.",
+    "Sin menciones numéricas de tensión ni de potencia (V, kV, VA, kVA, W) en nombre, descripción corta, descripción, página renderizada ni SEO de ningún idioma (solo 95 %, 98 % y 2 %, que son eficiencia y precisión); en la descripción solo hay referencias cualitativas ('tensión de salida', 'sub o sobre tensión', 'gran potencia'). Las cifras (entrada 400 V, salida 400/430 V, 480-33000 VA) solo existen en el PDF. voltage_mentions=[] y power_mentions=[].",
+    "Las páginas EN, FR y DE no renderizan ningún <h1> (el outline empieza en el h3 'Products' / 'Produits' / 'Produkte' del menú lateral); la página ES sí lo hace (h1 = nombre del producto).",
+    "SKU 'c7c4551cd46b' (12 caracteres hexadecimales) parece un hash generado por la importación, no una referencia comercial; la Store API lo repite igual en las traducciones. No hay referencia de fabricante en las fuentes.",
+    "Precio: la Store API devuelve price '0' y price_html vacío en todos los idiomas existentes (catálogo sin precios); no hay ningún dato de precio en las fuentes.",
+    "Plantilla de página con textos mal traducidos o en idioma equivocado (afecta a todas las páginas de producto del lote; se guarda tal cual en extra_sections): ES 'encontrareis' sin tilde en el párrafo del bloque de contacto; EN título del bloque de contacto 'CONTACT WITH US'; FR casilla de privacidad 'Il a accepté et accepté la politique de confidentialité'; DE 'KONTAKT US', casilla de privacidad en neerlandés ('Hij gaat akkoord met het privacybeleid.', botón 'Versturen').",
+    "El bloque 'productos similares' de la página lo genera WooCommerce y cambia entre idiomas (otros productos de otros lotes); se conserva en extra_sections y no se usa para voltage_mentions/power_mentions."
+   ]
+  }
+ ]
+}

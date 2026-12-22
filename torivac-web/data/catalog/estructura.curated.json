@@ -1,0 +1,642 @@
+{
+ "_doc": "Cambios de ESTRUCTURA del catálogo (21-22 dic 2026): se aplican en memoria al compilar (site/lib/structure.mjs) y se revierten borrando la regla; los JSON de data/catalog no se tocan. `moves` cambia el padre de una categoría (0 = principal), `unassign` quita una categoría de una ficha, `images` cambia la foto de la tarjeta de una categoría y `heroes` la foto grande de su página (archivos que ya estén en site/), `layout` coloca la categoría en el orden de «Original» (tarjetas de Productos, menú flotante y subcategorías; sin esto la categoría nueva existe pero no se ve), `texts` usa el mismo motor y formato que terminology/wording (nombres y textos) y `paths` el de las URL renombradas (site/lib/terminology.mjs › applyPathFixes: la ruta nueva sale en menú, sitemap, hreflang y enlaces, y la antigua queda como redirección 301). Caso actual (reunión con el cliente): «Resistencias | Bancos de carga» pasa a TRES categorías principales: «Resistencias» (helicoidales, cementadas, en caja, arranque y frenado), «Resistencias de puesta a tierra» (la resistencia en neutro) y «Bancos de carga». Prueba: scripts/test-estructura.mjs. Ojo: en la compilación «Original» (la de producción) una categoría hoja con UN solo producto redirige a ese producto, como la web actual. Bancos de carga conserva su foto actual (documento del cliente, punto 2: «dejar la foto que está»): por eso no lleva regla de foto.",
+ "moves": [
+  {
+   "category": 93,
+   "parent": 0,
+   "why": "«Resistencias | Bancos de carga» juntaba dos tipos de producto. Bancos de carga pasa a categoría principal (reunión con el cliente, 21 dic 2026)."
+  },
+  {
+   "category": 95,
+   "parent": 0,
+   "why": "«Resistencias de puesta a tierra» (la resistencia en neutro) pasa a categoría principal, separada de las demás resistencias (reunión con el cliente, 22 dic 2026)."
+  }
+ ],
+ "unassign": [
+  {
+   "product": 964,
+   "categories": [
+    88
+   ],
+   "why": "La ficha «Resistencias – Banco de carga» solo debe colgar de Bancos de carga; con las dos, su ruta de navegación seguiría diciendo Resistencias."
+  },
+  {
+   "product": 966,
+   "categories": [
+    88
+   ],
+   "why": "La ficha solo debe colgar de «Resistencias de puesta a tierra»; con las dos, seguiría contando como una resistencia más y su ruta de navegación diría Resistencias."
+  }
+ ],
+ "images": [
+  {
+   "category": 95,
+   "image": {
+    "file": "assets/media/foto-966-88b67e33.webp",
+    "thumb": "assets/media/foto-966-88b67e33-t.webp",
+    "w": 1200,
+    "h": 800
+   },
+   "why": "Documento del cliente (22 dic 2026), puntos 1 y último: la foto de la categoría es la nueva (armario con dos aisladores, 4Z0A4414), en lugar del armario abierto de 200 px."
+  },
+  {
+   "category": 88,
+   "image": {
+    "file": "assets/media/categoria-88-739f4a63.webp",
+    "thumb": "assets/media/categoria-88-739f4a63-t.webp",
+    "w": 520,
+    "h": 520
+   },
+   "why": "Documento del cliente, punto 3: las resistencias generales llevan la foto de «Resistencia en caja» (la misma, recortada al producto para que no salga pequeña en la tarjeta)."
+  }
+ ],
+ "heroes": [
+  {
+   "category": 88,
+   "hero": {
+    "file": "assets/img/original/resistencias-generales.jpg",
+    "w": 1200,
+    "h": 580
+   },
+   "why": "La foto grande de la página «Resistencias» enseñaba un banco de carga y la caja de puesta a tierra; ahora que son categorías aparte, lleva la «Resistencia en caja» (documento del cliente, punto 3)."
+  }
+ ],
+ "layout": [
+  {
+   "list": "shop",
+   "insert": 95,
+   "after": 122,
+   "why": "Petición del cliente (22 dic 2026): en la página de Productos, Resistencias de puesta a tierra va justo después de «Reostatos y potenciómetros bobinados»."
+  },
+  {
+   "list": "shop",
+   "insert": 93,
+   "after": 95,
+   "why": "Petición del cliente (22 dic 2026): Bancos de carga va después de Resistencias de puesta a tierra."
+  },
+  {
+   "list": "shop",
+   "insert": 88,
+   "after": 93,
+   "move": true,
+   "why": "Petición del cliente (22 dic 2026): Resistencias va después de Bancos de carga (sube desde el final de la lista)."
+  },
+  {
+   "list": "panel",
+   "insert": 95,
+   "after": 83,
+   "why": "Resistencias de puesta a tierra: categoría principal, antes de Resistencias (menú flotante)."
+  },
+  {
+   "list": "panel",
+   "insert": 93,
+   "after": 88,
+   "why": "Bancos de carga pasa a ser categoría principal: sale junto a Resistencias (menú flotante)."
+  },
+  {
+   "list": "sub",
+   "parent": 88,
+   "remove": 93,
+   "why": "Ya no es subcategoría de Resistencias."
+  },
+  {
+   "list": "sub",
+   "parent": 88,
+   "remove": 95,
+   "why": "Ya no es subcategoría de Resistencias."
+  }
+ ],
+ "texts": [
+  {
+   "scope": "category",
+   "id": 88,
+   "lang": "es",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Resistencias | Bancos de carga",
+     "Resistencias"
+    ]
+   ],
+   "why": "La madre ya no incluye los bancos de carga: se llama solo «Resistencias»."
+  },
+  {
+   "scope": "category",
+   "id": 88,
+   "lang": "en",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Resistors : Load banks",
+     "Resistors"
+    ]
+   ],
+   "why": "La madre ya no incluye los bancos de carga: se llama solo «Resistors»."
+  },
+  {
+   "scope": "category",
+   "id": 88,
+   "lang": "fr",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Résistances : bancs de charge",
+     "Résistances"
+    ]
+   ],
+   "why": "La madre ya no incluye los bancos de carga: se llama solo «Résistances»."
+  },
+  {
+   "scope": "category",
+   "id": 88,
+   "lang": "de",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Widerstände : Lastbänke",
+     "Widerstände"
+    ]
+   ],
+   "why": "La madre ya no incluye los bancos de carga: se llama solo «Widerstände»."
+  },
+  {
+   "scope": "page",
+   "path": "/productos/",
+   "lang": "es",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "Resistencias | Bancos de carga (7)",
+     "Resistencias (5)"
+    ]
+   ],
+   "why": "Tarjeta de la página de productos: sin los bancos de carga ni la puesta a tierra quedan 5 productos."
+  },
+  {
+   "scope": "page",
+   "path": "/en/torivac-products/",
+   "lang": "en",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "Resistors : Load banks (7)",
+     "Resistors (5)"
+    ]
+   ],
+   "why": "Tarjeta de la página de productos: sin los bancos de carga ni la puesta a tierra quedan 5 productos."
+  },
+  {
+   "scope": "page",
+   "path": "/fr/produits-torivac/",
+   "lang": "fr",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "Résistances : bancs de charge (7)",
+     "Résistances (5)"
+    ]
+   ],
+   "why": "Tarjeta de la página de productos: sin los bancos de carga ni la puesta a tierra quedan 5 productos."
+  },
+  {
+   "scope": "page",
+   "path": "/de/torivac-produkte/",
+   "lang": "de",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "Widerstände : Lastbänke (7)",
+     "Widerstände (5)"
+    ]
+   ],
+   "why": "Tarjeta de la página de productos: sin los bancos de carga ni la puesta a tierra quedan 5 productos."
+  },
+  {
+   "scope": "category",
+   "id": 92,
+   "lang": "es",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Cementadas",
+     "Resistencias cementadas"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 92,
+   "lang": "en",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Cemented",
+     "Cemented resistors"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 92,
+   "lang": "fr",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Cimenté",
+     "Résistances cimentées"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 92,
+   "lang": "de",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Zementiert",
+     "Zementierte Widerstände"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 120,
+   "lang": "es",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "En caja",
+     "Resistencia en caja"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 120,
+   "lang": "en",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Boxed",
+     "Boxed resistor"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 120,
+   "lang": "fr",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "En boîte",
+     "Résistance en boîte"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 120,
+   "lang": "de",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Boxen",
+     "Widerstand in Box"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 90,
+   "lang": "es",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Helicoidales",
+     "Resistencias helicoidales"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 90,
+   "lang": "en",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Helical",
+     "Helical resistors"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 90,
+   "lang": "fr",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Hélicoïdale",
+     "Résistances hélicoïdales"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "category",
+   "id": 90,
+   "lang": "de",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Wendel",
+     "Wendelwiderstände"
+    ]
+   ],
+   "why": "Documento del cliente (22 dic 2026): añadir la palabra «Resistencia» al título de estas subcategorías."
+  },
+  {
+   "scope": "product",
+   "id": 964,
+   "lang": "es",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Resistencias – Banco de carga",
+     "Banco de carga"
+    ]
+   ],
+   "why": "Petición del cliente (22 dic 2026): el nombre «Resistencias – Banco de carga» está mal; al ser Bancos de carga una categoría propia, la ficha se llama solo «Banco de carga»."
+  },
+  {
+   "scope": "product",
+   "id": 964,
+   "lang": "en",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Resistors – Load bank",
+     "Load bank"
+    ]
+   ],
+   "why": "Petición del cliente (22 dic 2026): el nombre «Resistors – Load bank» está mal; al ser Bancos de carga una categoría propia, la ficha se llama solo «Load bank»."
+  },
+  {
+   "scope": "product",
+   "id": 964,
+   "lang": "fr",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Résistances – Banc de charge",
+     "Banc de charge"
+    ]
+   ],
+   "why": "Petición del cliente (22 dic 2026): el nombre «Résistances – Banc de charge» está mal; al ser Bancos de carga una categoría propia, la ficha se llama solo «Banc de charge»."
+  },
+  {
+   "scope": "product",
+   "id": 964,
+   "lang": "de",
+   "fields": [
+    "name"
+   ],
+   "pairs": [
+    [
+     "Widerstände – Lastbank",
+     "Lastbank"
+    ]
+   ],
+   "why": "Petición del cliente (22 dic 2026): el nombre «Widerstände – Lastbank» está mal; al ser Bancos de carga una categoría propia, la ficha se llama solo «Lastbank»."
+  }
+ ],
+ "paths": [
+  {
+   "scope": "category",
+   "ids": [
+    93
+   ],
+   "lang": "es",
+   "pairs": [
+    [
+     "/resistencias/bancos-de-carga/",
+     "/bancos-de-carga/"
+    ]
+   ],
+   "why": "Bancos de carga deja de colgar de /resistencias/."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    93
+   ],
+   "lang": "en",
+   "pairs": [
+    [
+     "resistors-load-banks/load-banks",
+     "load-banks"
+    ]
+   ],
+   "why": "Bancos de carga deja de colgar de la categoría madre."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    88,
+    90,
+    92,
+    94,
+    120,
+    444
+   ],
+   "lang": "en",
+   "pairs": [
+    [
+     "resistors-load-banks",
+     "resistors"
+    ]
+   ],
+   "why": "La URL de Resistencias (y la de sus 6 subcategorías) ya no lleva «bancos de carga»."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    93
+   ],
+   "lang": "fr",
+   "pairs": [
+    [
+     "resistances-bancs-de-charge/bancs-de-charge",
+     "bancs-de-charge"
+    ]
+   ],
+   "why": "Bancos de carga deja de colgar de la categoría madre."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    88,
+    90,
+    92,
+    94,
+    120,
+    444
+   ],
+   "lang": "fr",
+   "pairs": [
+    [
+     "resistances-bancs-de-charge",
+     "resistances"
+    ]
+   ],
+   "why": "La URL de Resistencias (y la de sus 6 subcategorías) ya no lleva «bancos de carga»."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    93
+   ],
+   "lang": "de",
+   "pairs": [
+    [
+     "widerstande-lastbanke/ladebanke",
+     "ladebanke"
+    ]
+   ],
+   "why": "Bancos de carga deja de colgar de la categoría madre."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    88,
+    90,
+    92,
+    94,
+    120,
+    444
+   ],
+   "lang": "de",
+   "pairs": [
+    [
+     "widerstande-lastbanke",
+     "widerstande"
+    ]
+   ],
+   "why": "La URL de Resistencias (y la de sus 6 subcategorías) ya no lleva «bancos de carga»."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    95
+   ],
+   "lang": "es",
+   "pairs": [
+    [
+     "/resistencias/resistencias-de-puesta-a-tierra/",
+     "/resistencias-de-puesta-a-tierra/"
+    ]
+   ],
+   "why": "Resistencias de puesta a tierra deja de colgar de /resistencias/."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    95
+   ],
+   "lang": "en",
+   "pairs": [
+    [
+     "/resistors-load-banks/grounding-resistors/",
+     "/grounding-resistors/"
+    ]
+   ],
+   "why": "Resistencias de puesta a tierra deja de colgar de la categoría madre."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    95
+   ],
+   "lang": "fr",
+   "pairs": [
+    [
+     "/resistances-bancs-de-charge/resistances-de-mise-a-la-terre/",
+     "/resistances-de-mise-a-la-terre/"
+    ]
+   ],
+   "why": "Resistencias de puesta a tierra deja de colgar de la categoría madre."
+  },
+  {
+   "scope": "category",
+   "ids": [
+    95
+   ],
+   "lang": "de",
+   "pairs": [
+    [
+     "/widerstande-lastbanke/erdungswiderstande/",
+     "/erdungswiderstande/"
+    ]
+   ],
+   "why": "Resistencias de puesta a tierra deja de colgar de la categoría madre."
+  }
+ ]
+}

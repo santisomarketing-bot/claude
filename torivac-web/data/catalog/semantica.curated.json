@@ -1,0 +1,502 @@
+{
+ "_doc": "Reglas de redacción y metadatos de la ronda «esquema semántico» (18 dic 2026). Mismo motor y formato que wording.curated.json (site/lib/terminology.mjs), más `set` para escribir metadatos seo.* que faltaban. Se aplican en memoria al compilar; se revierten borrando la regla. Prueba: scripts/test-semantica.mjs",
+ "rules": [
+  {
+   "scope": "page",
+   "path": "/",
+   "lang": "es",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "encontrareis",
+     "encontraréis"
+    ]
+   ],
+   "why": "Errata: «encontrareis» lleva tilde (decisión del cliente, 18 dic 2026: corregir solo la errata)"
+  },
+  {
+   "scope": "page",
+   "path": "/contacto/",
+   "lang": "es",
+   "fields": [
+    "*"
+   ],
+   "pairs": [
+    [
+     "encontrareis",
+     "encontraréis"
+    ]
+   ],
+   "why": "Errata: «encontrareis» lleva tilde (decisión del cliente, 18 dic 2026: corregir solo la errata)"
+  },
+  {
+   "scope": "category",
+   "id": 56,
+   "lang": "es",
+   "fields": [
+    "description",
+    "seo.description"
+   ],
+   "pairs": [
+    [
+     "tansformadores",
+     "transformadores"
+    ]
+   ],
+   "why": "Errata: «tansformadores» → «transformadores» en la descripción de la categoría 56 (decisión del cliente, 18 dic 2026: corregir solo erratas)"
+  },
+  {
+   "scope": "product",
+   "id": 895,
+   "lang": "es",
+   "fields": [
+    "name",
+    "seo.title"
+   ],
+   "pairs": [
+    [
+     "Estabilizadores de tensión",
+     "Estabilizadores y variadores de tensión"
+    ]
+   ],
+   "why": "Ficha «Estabilizadores de tensión» (895): la categoría 60 se llama igual y compiten en Google; la ficha suma «variadores de tensión» como segunda palabra clave (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 895,
+   "lang": "en",
+   "fields": [
+    "name",
+    "seo.title"
+   ],
+   "pairs": [
+    [
+     "Voltage stabilizers",
+     "Voltage stabilizers and variators"
+    ]
+   ],
+   "why": "Ficha «Estabilizadores de tensión» (895): la categoría 60 se llama igual y compiten en Google; la ficha suma «variadores de tensión» como segunda palabra clave (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 895,
+   "lang": "fr",
+   "fields": [
+    "name",
+    "seo.title"
+   ],
+   "pairs": [
+    [
+     "Stabilisateurs de tension",
+     "Stabilisateurs et variateurs de tension"
+    ]
+   ],
+   "why": "Ficha «Estabilizadores de tensión» (895): la categoría 60 se llama igual y compiten en Google; la ficha suma «variadores de tensión» como segunda palabra clave (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "product",
+   "id": 895,
+   "lang": "de",
+   "fields": [
+    "name",
+    "seo.title"
+   ],
+   "pairs": [
+    [
+     "Spannungsstabilisatoren",
+     "Spannungsstabilisatoren und -variatoren"
+    ]
+   ],
+   "why": "Ficha «Estabilizadores de tensión» (895): la categoría 60 se llama igual y compiten en Google; la ficha suma «variadores de tensión» como segunda palabra clave (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 98,
+   "lang": "es",
+   "set": {
+    "seo.description": "Fuentes de alimentación de corriente continua de 150 A y 300 A fabricadas por Torivac, con departamento de ingeniería propio para tu proyecto."
+   },
+   "why": "Metadatos de la categoría «Fuentes de alimentación CC» (98): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 98,
+   "lang": "en",
+   "set": {
+    "seo.description": "DC power supplies of 150 A and 300 A made by Torivac, with our own engineering department to support your project."
+   },
+   "why": "Metadatos de la categoría «Fuentes de alimentación CC» (98): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 98,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Alimentations en courant continu de 150 A et 300 A fabriquées par Torivac, avec un bureau d’ingénierie propre pour votre projet."
+   },
+   "why": "Metadatos de la categoría «Fuentes de alimentación CC» (98): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 98,
+   "lang": "de",
+   "set": {
+    "seo.description": "DC-Stromversorgungen mit 150 A und 300 A, hergestellt von Torivac, mit eigener technischer Abteilung zur Unterstützung Ihres Projekts."
+   },
+   "why": "Metadatos de la categoría «Fuentes de alimentación CC» (98): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 101,
+   "lang": "es",
+   "set": {
+    "seo.description": "Fabricamos equipos electrónicos de control industrial: reguladores a tiristores y SAI para control industrial, con ingeniería propia. Mira el catálogo."
+   },
+   "why": "Metadatos de la categoría «Control industrial» (101): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 101,
+   "lang": "en",
+   "set": {
+    "seo.description": "We manufacture electronic industrial control equipment: thyristor regulators and UPS for industrial control, with in-house engineering. See the catalogue."
+   },
+   "why": "Metadatos de la categoría «Control industrial» (101): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 101,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Nous fabriquons des équipements électroniques de contrôle industriel : régulateurs à thyristors et onduleurs de secours, avec ingénierie propre."
+   },
+   "why": "Metadatos de la categoría «Control industrial» (101): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 101,
+   "lang": "de",
+   "set": {
+    "seo.description": "Wir fertigen elektronische Industriesteuerungen: Thyristorregler und USV für die industrielle Steuerung, mit eigener Entwicklung. Katalog ansehen."
+   },
+   "why": "Metadatos de la categoría «Control industrial» (101): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 100,
+   "lang": "es",
+   "set": {
+    "seo.description": "Optimizamos tus sistemas de energías renovables con nuestros equipos electrónicos: onduladores fotovoltaicos con y sin conexión a red y reguladores MPPT."
+   },
+   "why": "Metadatos de la categoría «Energías renovables» (100): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 100,
+   "lang": "en",
+   "set": {
+    "seo.description": "We optimise your renewable energy systems with our electronics: photovoltaic inverters with and without grid connection, and MPPT regulators."
+   },
+   "why": "Metadatos de la categoría «Energías renovables» (100): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 100,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Optimisez vos systèmes d’énergies renouvelables avec notre électronique : onduleurs photovoltaïques avec ou sans réseau et régulateurs MPPT."
+   },
+   "why": "Metadatos de la categoría «Energías renovables» (100): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 100,
+   "lang": "de",
+   "set": {
+    "seo.description": "Wir optimieren Ihre erneuerbaren Energien mit unserer Elektronik: Photovoltaik-Wechselrichter mit und ohne Netzanschluss sowie MPPT-Regler."
+   },
+   "why": "Metadatos de la categoría «Energías renovables» (100): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 22,
+   "lang": "en",
+   "set": {
+    "seo.description": "Need encapsulated coils? Rely on a specialist with over 60 years of experience in the energy sector."
+   },
+   "why": "Metadatos de la categoría «Bobinas encapsuladas» (22): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 22,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Besoin de bobines encapsulées ? Faites confiance à un spécialiste de plus de 60 ans d’expérience dans le secteur de l’énergie."
+   },
+   "why": "Metadatos de la categoría «Bobinas encapsuladas» (22): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 22,
+   "lang": "de",
+   "set": {
+    "seo.description": "Sie brauchen gekapselte Spulen? Vertrauen Sie einem Spezialisten mit über 60 Jahren Erfahrung in der Energiebranche."
+   },
+   "why": "Metadatos de la categoría «Bobinas encapsuladas» (22): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 60,
+   "lang": "en",
+   "set": {
+    "seo.description": "Need voltage stabilizers? Rely on a specialist with over 60 years of experience in the energy sector."
+   },
+   "why": "Metadatos de la categoría «Estabilizadores de tensión» (60): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 60,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Besoin de stabilisateurs de tension ? Faites confiance à un spécialiste de plus de 60 ans d’expérience dans le secteur de l’énergie."
+   },
+   "why": "Metadatos de la categoría «Estabilizadores de tensión» (60): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 60,
+   "lang": "de",
+   "set": {
+    "seo.description": "Sie brauchen Spannungsstabilisatoren? Vertrauen Sie einem Spezialisten mit über 60 Jahren Erfahrung in der Energiebranche."
+   },
+   "why": "Metadatos de la categoría «Estabilizadores de tensión» (60): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 51,
+   "lang": "en",
+   "set": {
+    "seo.description": "Discover our custom industrial transformers made in Barcelona: efficiency, quiet operation and reliability for your industrial projects."
+   },
+   "why": "Metadatos de la categoría «Transformadores» (51): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 51,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Découvrez nos transformateurs industriels sur mesure fabriqués à Barcelone : efficacité, silence et fiabilité pour vos projets industriels."
+   },
+   "why": "Metadatos de la categoría «Transformadores» (51): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 51,
+   "lang": "de",
+   "set": {
+    "seo.description": "Entdecken Sie unsere kundenspezifischen Industrietransformatoren aus Barcelona: Effizienz, Laufruhe und Zuverlässigkeit für Ihre Projekte."
+   },
+   "why": "Metadatos de la categoría «Transformadores» (51): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 122,
+   "lang": "en",
+   "set": {
+    "seo.description": "At Torivac you will find the best rheostats and coiled potentiometers, all made in-house and adapted to your specific needs."
+   },
+   "why": "Metadatos de la categoría «Reóstatos y potenciómetros bobinados» (122): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 122,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Chez Torivac, trouvez les meilleurs rhéostats et potentiomètres à boudin, tous de fabrication propre et adaptés à vos besoins spécifiques."
+   },
+   "why": "Metadatos de la categoría «Reóstatos y potenciómetros bobinados» (122): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 122,
+   "lang": "de",
+   "set": {
+    "seo.description": "Bei Torivac finden Sie die besten Rheostate und Spulenpotentiometer, alle in Eigenfertigung und auf Ihre spezifischen Anforderungen abgestimmt."
+   },
+   "why": "Metadatos de la categoría «Reóstatos y potenciómetros bobinados» (122): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 107,
+   "lang": "en",
+   "set": {
+    "seo.description": "At Torivac we have been making the best potentiometers for your business for years. Find the custom solution you need."
+   },
+   "why": "Metadatos de la categoría «Potenciómetros» (107): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 107,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Chez Torivac, nous fabriquons depuis des années les meilleurs potentiomètres pour votre entreprise. Trouvez la solution sur mesure qu’il vous faut."
+   },
+   "why": "Metadatos de la categoría «Potenciómetros» (107): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 107,
+   "lang": "de",
+   "set": {
+    "seo.description": "Torivac fertigt seit Jahren die besten Potentiometer für Ihr Unternehmen. Finden Sie die maßgeschneiderte Lösung, die Sie brauchen."
+   },
+   "why": "Metadatos de la categoría «Potenciómetros» (107): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 112,
+   "lang": "en",
+   "set": {
+    "seo.description": "Need ceramic rheostats? Take a look at our catalogue and find fully customised solutions made for you."
+   },
+   "why": "Metadatos de la categoría «Reóstatos cerámicos» (112): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 112,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Besoin de rhéostats en céramique ? Découvrez notre catalogue : des solutions entièrement personnalisées pour vous."
+   },
+   "why": "Metadatos de la categoría «Reóstatos cerámicos» (112): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 112,
+   "lang": "de",
+   "set": {
+    "seo.description": "Sie brauchen keramische Rheostate? Werfen Sie einen Blick in unseren Katalog: vollständig individuelle Lösungen für Sie."
+   },
+   "why": "Metadatos de la categoría «Reóstatos cerámicos» (112): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 56,
+   "lang": "en",
+   "set": {
+    "seo.description": "Conventional transformers can be designed by Torivac and made in Spain, with greater traceability, mechanical reliability and thermal control."
+   },
+   "why": "Metadatos de la categoría «Transformador convencional» (56): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 56,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Les transformateurs conventionnels peuvent être conçus par Torivac et fabriqués en Espagne : traçabilité, fiabilité mécanique et contrôle thermique."
+   },
+   "why": "Metadatos de la categoría «Transformador convencional» (56): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 56,
+   "lang": "de",
+   "set": {
+    "seo.description": "Konventionelle Transformatoren können von Torivac entwickelt und in Spanien gefertigt werden: Rückverfolgbarkeit, mechanische Zuverlässigkeit, Wärmekontrolle."
+   },
+   "why": "Metadatos de la categoría «Transformador convencional» (56): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 37,
+   "lang": "en",
+   "set": {
+    "seo.description": "Single-phase voltage variators for 230 V AC, output adjustable from 0 to 230 V AC; up to 0–260 V AC or for 127 V and 400 V on request."
+   },
+   "why": "Metadatos de la categoría «Variadores monofásicos» (37): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 37,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Variateurs de tension monophasés pour 230 V CA, sortie réglable de 0 à 230 V CA ; jusqu’à 0–260 V CA ou pour 127 V et 400 V sur demande."
+   },
+   "why": "Metadatos de la categoría «Variadores monofásicos» (37): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 37,
+   "lang": "de",
+   "set": {
+    "seo.description": "Einphasige Spannungsvariatoren für 230 V AC, Ausgang regelbar von 0 bis 230 V AC; auf Anfrage bis 0–260 V AC oder für 127 V und 400 V."
+   },
+   "why": "Metadatos de la categoría «Variadores monofásicos» (37): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 40,
+   "lang": "en",
+   "set": {
+    "seo.description": "Three-phase voltage variators for 3 x 400 V AC, output adjustable from 3 x 0 to 400 V AC; up to 3 x 0–450 V AC and special voltages on request."
+   },
+   "why": "Metadatos de la categoría «Variadores trifásicos» (40): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 40,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Variateurs de tension triphasés pour 3 x 400 V CA, sortie réglable de 3 x 0 à 400 V CA ; jusqu’à 3 x 0–450 V CA et tensions spéciales sur demande."
+   },
+   "why": "Metadatos de la categoría «Variadores trifásicos» (40): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 40,
+   "lang": "de",
+   "set": {
+    "seo.description": "Dreiphasige Spannungsvariatoren für 3 x 400 V AC, Ausgang regelbar von 3 x 0 bis 400 V AC; auf Anfrage bis 3 x 0–450 V AC und für Sonderspannungen."
+   },
+   "why": "Metadatos de la categoría «Variadores trifásicos» (40): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 83,
+   "lang": "fr",
+   "set": {
+    "seo.description": "Torivac fabrique ses propres prises de sécurité et garantit à votre entreprise la plus haute qualité du secteur."
+   },
+   "why": "Metadatos de la categoría «Hembrillas» (83): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 83,
+   "lang": "en",
+   "set": {
+    "seo.description": "Torivac manufactures its own safety sockets, giving you and your business the highest quality in the sector."
+   },
+   "why": "Metadatos de la categoría «Hembrillas» (83): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 83,
+   "lang": "de",
+   "set": {
+    "seo.description": "Torivac fertigt seine Sicherheitsbuchsen selbst und bietet Ihnen und Ihrem Unternehmen höchste Qualität in der Branche."
+   },
+   "why": "Metadatos de la categoría «Hembrillas» (83): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  },
+  {
+   "scope": "category",
+   "id": 24,
+   "lang": "de",
+   "set": {
+    "seo.description": "Metallhalter für 10-mm-LEDs aus Messing oder Duraluminium, mit verchromter, vernickelter oder schwarz eloxierter Oberfläche."
+   },
+   "why": "Metadatos de la categoría «Portaleds» (24): descripción propia en este idioma (antes: vacía, sin traducir o en otro idioma). Solo meta descripción; el texto visible no cambia (decisión del cliente, 18 dic 2026)"
+  }
+ ]
+}
