@@ -61,7 +61,11 @@ console.log('1) compilación (web estática sola, sin servidor)');
   ok(b.code === 0 && /GOOGLE: (?:sin IDs|solo verificación de Search Console \(sin medición ni aviso de cookies\))/.test(b.out), 'compila y lo dice: «sin IDs (no se carga nada de Google)»');
   { const cfgSc = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/google.config.json'), 'utf8')).searchConsole || {}; if (cfgSc.htmlFile) ok(rd(b, cfgSc.htmlFile) === `google-site-verification: ${cfgSc.htmlFile}`, `el archivo de verificación de Search Console (${cfgSc.htmlFile}) sale con el contenido exacto que Google exige`); }
   const home = rd(b, 'index.html');
-  ok(!/tv-google|consent\.js|tv-cookies|google-site-verification|data-cookie-settings/.test(home), 'la portada no lleva aviso, ni script, ni etiqueta, ni botón de cookies');
+  { const cfgSc = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/google.config.json'), 'utf8')).searchConsole || {};
+    ok(!/tv-google|consent\.js|tv-cookies|data-cookie-settings/.test(home), 'la portada no lleva aviso, ni script, ni botón de cookies');
+    const tags = home.match(/<meta name="google-site-verification"[^>]*>/g) || [];
+    ok(cfgSc.meta ? tags.length === 1 && tags[0].includes(`content="${cfgSc.meta}"`) : tags.length === 0, cfgSc.meta ? 'la portada lleva la etiqueta meta de verificación de Search Console de la configuración (una sola, solo verifica: no mide nada)' : 'la portada no lleva etiqueta de verificación (no hay token en la configuración)');
+    const otras = ['en', 'fr', 'de'].map((l) => rd(b, `${l}/index.html`)); ok(!cfgSc.meta || otras.every((h) => (h.match(/google-site-verification/g) || []).length === 1), 'y también las portadas de en, fr y de'); }
   ok(!GH.test(csp(b)) && !fs.existsSync(path.join(b.dir, 'assets/js/consent.js')) === false, 'la CSP no abre nada de Google (consent.js viaja en el paquete pero ninguna página lo carga)');
   let allClean = true; for (const l of LANGS) { const f = path.join(b.dir, COOKIEP[l], 'index.html'); const h = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; if (!h || /tv-google|consent\.js/.test(h)) allClean = false; }
   ok(allClean, 'la política de cookies existe en los 4 idiomas, en la misma dirección que la de la web original');
